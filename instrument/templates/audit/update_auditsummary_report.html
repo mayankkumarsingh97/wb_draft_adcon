@@ -1,0 +1,303 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<style>
+    table { width: 70%; }
+    table, th, td { border: solid 1px #DDD;
+        border-collapse: collapse; padding: 2px 3px; text-align: center;
+    }
+</style>
+<div class="content">
+
+       <div class="container-fluid">
+         <div class="row">
+
+           <div class="col-md-11 col-12 mr-auto ml-auto">
+             <form method="POST" enctype="multipart/form-data">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Audit Summary Report</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.audit_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.area|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.date_of_audit|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditor|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+
+                     </div>
+                   <div class="col-md-12">
+
+                      <div class="card-body ">
+                                        <div class="well clearfix">
+                                           <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Record</a>
+<!--                                        <h3 class="text-center">Internal Audit Plan</h3>-->
+                                         </div>
+
+
+                                           <table class="table table-bordered" id="tbl_posts">
+                                             <thead>
+                                               <tr>
+                                                 <th>NC No.</th>
+                                                 <th>Clause No.</th>
+                                                 <th>Non Conformance Details</th>
+                                                 <th>Action Decided and <br> Plan Date Of Completion</th>
+                                                 <th>Actual Date Of <br>Completion Action</th>
+                                                  <th>Remarks</th>
+                                                 <th>Action</th>
+                                               </tr>
+                                             </thead>
+                                             <tfoot>
+
+                     </tfoot>
+                                               {% for item in form2 %}
+                                             <tbody id="tbl_posts_body">
+
+                                               <tr id="rec-{{forloop.counter}}" class="item4">
+                                                 <td><span class="sn">{{forloop.counter}}</span>.</td>
+                                                 <td>
+                                                   {{item.clause_no|as_crispy_field }}
+                                               </td>
+                                               <td>{{item.nonconformence_details|as_crispy_field}}</td>
+                                               <td>{{item.action_decided|as_crispy_field}}</td>
+                                               <td>{{item.actualdateof_completion|as_crispy_field}}</td>
+                                               <td>{{item.remarks|as_crispy_field}}</td>
+
+
+
+                                                 <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>
+
+                                               </tr>
+
+
+
+
+
+
+                                             </tbody>
+                                               {% endfor %}
+                                           </table>
+                                         </div>
+                       <div style="display:none;">
+                                           <table id="sample_table">
+                                             <tr id="" class="item4 item33">
+                                              <td><span class="sn"></span>.</td>
+                                               <td>{{form3.clause_no|as_crispy_field}}</td>
+                                               <td>{{form3.nonconformence_details|as_crispy_field}}</td>
+                                               <td>{{form3.action_decided|as_crispy_field}}</td>
+                                               <td>{{form3.actualdateof_completion|as_crispy_field}}</td>
+                                               <td>{{form3.remarks|as_crispy_field}}</td>
+                                              <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                                               </tr>
+                                          </table>
+                                         </div>
+
+
+
+                            <div class="row">
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.quality_manager|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.prepared_by|as_crispy_field }}
+                   </div>
+                   </div>
+                    </div>
+
+
+
+                                       </div>
+
+
+
+
+                   </div>
+
+
+
+
+
+
+
+
+
+                 <div class="card-footer text-right">
+
+                   <button id="subMButt" type="button" class="btn btn-rose">submit</button>
+                 </div>
+               </div>
+
+<!--               </div>-->
+             <!-- </form> -->
+           </div>
+           </div>
+           </div>
+           <!-- </div> -->
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+
+<script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             e.preventDefault();
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+               // var abc = $('#valu1').clone()
+               // alert(abc);
+               var content = jQuery('#sample_table tr'),
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item item33 sumT');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+               });
+         </script>
+
+         <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+                     //alert(index);
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+         </script>
+
+
+
+
+         <script>
+
+
+
+            $("#subMButt").click(function( event ) {
+             alert('hi')
+            var arrayOI = []
+
+            $("#tbl_posts_body").find('tr.item33').each(function() {
+              var dictOI = {};
+              dictOI["clause_no"] = $(this).find('.clause_no').val();
+              dictOI["nonconformence_details"] = $(this).find(".nonconformence_details").val();
+              dictOI["action_decided"] = $(this).find(".action_decided").val();
+              dictOI["actualdateof_completion"] = $(this).find(".actualdateof_completion").val();
+              dictOI["remarks"] = $(this).find(".remarks").val();
+              if(dictOI["clause_no"] != '' && dictOI["nonconformence_details"]!= '' && dictOI["action_decided"]!= ''
+              && dictOI["actualdateof_completion"]!= '' && dictOI["remarks"]!= ''){
+              arrayOI.push(dictOI);
+
+            }
+
+              });
+
+
+
+              alert("Submit call")
+              alert(JSON.stringify(arrayOI))
+
+                $.ajax({
+                      type:'POST',
+                      url:'{% url "instrument:update_auditsummary_report" idNeed.id %}',
+                      data:{
+                          audit_no:$('#id_audit_no').val(),
+                          area:$('#id_area').val(),
+                          date_of_audit:$('#id_date_of_audit').val(),
+                          auditor:$('#id_auditor').val(),
+                          quality_manager:$('#id_quality_manager').val(),
+                          prepared_by:$('#id_prepared_by').val(),
+
+
+                          'arrayOID[]':  JSON.stringify(arrayOI),
+                           //'arrayOID2[]':  JSON.stringify(arrayOI2),
+
+                          csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                          action: 'post'
+                      },
+                      data_type : 'html',
+                      success: function (data) {
+                          window.location.href='{% url 'instrument:instrumentdashboard'  %}'
+                      },
+                      error: function (data) {
+                          console.log("Got an error dude " + data);
+                      }
+                  });
+
+            // alert( "Handler for .submit() called." );
+          });
+
+
+
+         </script>
+
+{% endblock %}

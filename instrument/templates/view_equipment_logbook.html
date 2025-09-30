@@ -1,0 +1,286 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<style>
+    table { width: 70%; }
+    table, th, td { border: solid 1px #DDD;
+        border-collapse: collapse; padding: 2px 3px; text-align: center;
+    }
+</style>
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+           <div class="col-md-11 col-12 mr-auto ml-auto">
+             <form method="POST" enctype="multipart/form-data">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Equipment Logbook</h4>
+                 </div>
+
+               <div class="card-body">
+                   <div class="row">
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.equipment_name|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.instrument_name|as_crispy_field }}
+                   </div>
+                   </div>
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.mfrs_sr_no|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.make|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.condition|as_crispy_field }}
+                   </div>
+                   </div>
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.date_of_purchase|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.date_of_placement_in_service|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.operational_manual|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.identification_no|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.size|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.location|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.name_of_service_agency|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.contact_person|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.contact_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.calibration_record|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.maintenance_record|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-8">
+                   <div class="form-group">
+                     {{ form.acceptance_criteria|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+
+                     </div>
+                   <div class="col-md-12">
+
+                      <div class="card-body ">
+                                        <div class="well clearfix">
+<!--                                           <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>-->
+                                        <h3 class="text-center">Maintenance Record</h3>
+                                         </div>
+
+
+                                           <table class="table table-bordered" id="tbl_posts">
+                                             <thead>
+                                               <tr>
+                                                 <th>S.No.</th>
+                                                 <th>Date</th>
+                                                 <th >Details Of Work Done</th>
+                                                 <th>Valid Upto</th>
+                                                 <th>Sign. And Date</th>
+<!--                                                 <th>Action</th>-->
+                                               </tr>
+                                             </thead>
+                                             <tfoot>
+
+
+                     </tfoot>
+                                               {% for item in form1%}
+                                             <tbody id="tbl_posts_body">
+
+                                               <tr id="rec-{{forloop.counter}}" class="item item4">
+                                                 <td>{{forloop.counter}}</td>
+                                                 <td>
+                                                   {{item.date|as_crispy_field }}
+                                               </td>
+                                               <td>{{item.details_of_work_done|as_crispy_field}}</td>
+                                               <td>{{item.valid_upto}}</td>
+                                               <td>{{item.sign}}</td>
+
+
+<!--                                                 <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>-->
+
+                                               </tr>
+
+
+
+                                             </tbody>
+                                               {% endfor %}
+                                           </table>
+                                         </div>
+
+
+
+
+                                       </div>
+
+                   </div>
+                   <div class="col-md-12">
+
+                      <div class="card-body ">
+                                        <div class="well clearfix">
+<!--                                           <a class="btn pull-right add1-record btn-success text-white" data-added="0">Add Instrument</a>-->
+                                        <h3 class="text-center">Calibration Record</h3>
+                                         </div>
+
+
+                                           <table class="table table-bordered" id="tbl1_posts">
+                                             <thead>
+                                               <tr>
+                                                 <th>S.No</th>
+                                                 <th>Date Of Calibration</th>
+                                                 <th>Calibration Certificate No.</th>
+                                                 <th>Calibrated By</th>
+                                                 <th>Calibration Valid Up To</th>
+                                                 <th>Acceptance Criteria Matched</th>
+                                                 <th>Date In Place At Service</th>
+                                                 <th>Approved By</th>
+<!--                                                 <th>Action</th>-->
+                                               </tr>
+                                             </thead>
+                                             <tfoot>
+
+                     </tfoot>
+                                               {% for item2 in form2 %}
+                                             <tbody id="tbl1_posts_body">
+
+                                               <tr id="rec-{{forloop.counter}}" class="item1 item5">
+                                                 <td>{{forloop.counter}}</td>
+
+                                               <td>{{item2.date_of_calibration|as_crispy_field}}</td>
+                                               <td>
+                                                   {{item2.calibration_certificate_no|as_crispy_field }}
+                                               </td>
+                                                   <td>{{item2.calibrated_by}}</td>
+                                               <td>{{item2.calibration_valid_upto}}</td>
+
+<!--                                               <td>{{form2.acceptance_criteria_matched}}</td>-->
+                                                   <td>    <select class="form-control acceptance" id="exampleFormControlSelect1">
+      <option>Yes</option>
+      <option>No</option>
+
+    </select></td>
+
+                                               <td>{{item2.date_in_place_at_service}}</td>
+                                               <td>{{item2.approved_by}}</td>
+
+
+<!--                                                 <td><a class="btn btn-xs delete1-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>-->
+
+                                               </tr>
+
+
+
+
+
+
+                                             </tbody>
+                                               {% endfor %}
+                                           </table>
+                                         </div>
+
+
+
+
+                                       </div>
+
+
+
+
+<!--                 <div class="card-footer text-right">-->
+
+<!--                   <button id="subMButt" type="button" class="btn btn-rose">submit</button>-->
+<!--                 </div>-->
+               </div>
+
+               </div>
+             <!-- </form> -->
+           </div>
+           </div>
+           </div>
+           <!-- </div> -->
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+
+
+
+
+{% endblock %}

@@ -1,0 +1,296 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<style>
+    table { width: 70%; }
+    table, th, td { border: solid 1px #DDD;
+        border-collapse: collapse; padding: 2px 3px; text-align: center;
+    }
+</style>
+<div class="content">
+
+       <div class="container-fluid">
+         <div class="row">
+
+           <div class="col-md-11 col-12 mr-auto ml-auto">
+             <form method="POST" enctype="multipart/form-data">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">View Internal Audit Non Conformity</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+
+
+                   <div class="col-sm-6">
+                   <div class="form-group">
+                     {{ form.date_of_audit|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+                   <div class="col-sm-6">
+                   <div class="form-group">
+                     {{ form.audit_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-6">
+                   <div class="form-group">
+                     {{ form.department|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-6">
+                   <div class="form-group">
+                     {{ form.area|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-6">
+                   <div class="form-group">
+                     {{ form.auditor|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-6">
+                   <div class="form-group">
+                     {{ form.auditee|as_crispy_field }}
+                   </div>
+                   </div>
+                       <div class="col-sm-12">
+                       <hr style="height:2px;border-width:0;color:black;background-color:black">
+                           <br>
+                       </div>
+
+                   <div class="col-sm-6">
+                       <h5 style="margin-bottom:-17px; font-weight: 600;">Non-Conformance Observed:</h5>
+                       <hr style="height:1px;border-width:0; width:247px;margin-right:251px;color:black;background-color:black">
+
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.nonconformence_clause_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditeesign|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditeesigndate|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditee|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditorsign|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditorsigndate|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditor|as_crispy_field }}
+                   </div>
+                   </div>
+
+                     <div class="col-sm-12">
+                       <hr style="height:2px;border-width:0;color:black;background-color:black">
+                           <br>
+                       </div>
+
+                       <div class="col-sm-12">
+                       <h5 style="margin-bottom:-17px; font-weight: 600;">Agreed Corrective Action:</h5>
+                       <hr style="height:1px;border-width:0; width:210px;margin-left:0px;color:black;background-color:black">
+                           <br>
+
+                   </div>
+
+<!--                   <div class="col-sm-12">-->
+<!--                       <h5 style="margin-bottom:-17px; font-weight: 600;">Agreed Corrective Action:</h5>-->
+<!--                       <hr style="height:2px;border-width:0;color:black;background-color:black">-->
+
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.date_of_completion|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditeesigndate|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditee|as_crispy_field }}
+                   </div>
+                   </div>
+
+                    <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditeesign|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-12">
+                       <hr style="height:2px;border-width:0;color:black;background-color:black">
+                           <br>
+                       </div>
+
+                       <div class="col-sm-12">
+                       <h5 style="margin-bottom:-17px; font-weight: 600;">Actual Corrective Action Taken:</h5>
+                       <hr style="height:1px;border-width:0; width:247px;;margin-left:0px;color:black;background-color:black">
+                           <br>
+
+                   </div>
+
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditeesign|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditeesigndate|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditee|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                    <div class="col-sm-12">
+                       <hr style="height:2px;border-width:0;color:black;background-color:black">
+                           <br>
+                       </div>
+
+                       <div class="col-sm-12">
+                       <h5 style="margin-bottom:-17px; font-weight: 600;">Verification of Action Taken:</h5>
+                       <hr style="height:1px;border-width:0; width:247px;;margin-left:0px;color:black;background-color:black">
+                           <br>
+
+                   </div>
+
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditeesign|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditeesigndate|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditee|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditorsign|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditorsigndate|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditor|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.prepared_by|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+                     </div>
+                   </div>
+
+
+
+
+
+<!--                 <div class="card-footer text-right">-->
+
+<!--                   <button id="subMButt" type="submit" class="btn btn-rose">submit</button>-->
+<!--                 </div>-->
+               </div>
+
+<!--               </div>-->
+             <!-- </form> -->
+           </div>
+           </div>
+           </div>
+           <!-- </div> -->
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,173 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<style>
+    table { width: 70%; }
+    table, th, td { border: solid 1px #DDD;
+        border-collapse: collapse; padding: 2px 3px; text-align: center;
+    }
+</style>
+<div class="content">
+
+       <div class="container-fluid">
+         <div class="row">
+
+           <div class="col-md-11 col-12 mr-auto ml-auto">
+             <form method="POST" enctype="multipart/form-data">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Audit Summary Report</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.audit_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.area|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.date_of_audit|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form1.auditor|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+
+                     </div>
+                   <div class="col-md-12">
+
+                      <div class="card-body ">
+                                        <div class="well clearfix">
+<!--                                           <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Record</a>-->
+<!--                                        <h3 class="text-center">Internal Audit Plan</h3>-->
+                                         </div>
+
+
+                                           <table class="table table-bordered" id="tbl_posts">
+                                             <thead>
+                                               <tr>
+                                                 <th>NC No.</th>
+                                                 <th>Clause No.</th>
+                                                 <th>Non Conformance Details</th>
+                                                 <th>Action Decided and <br> Plan Date Of Completion</th>
+                                                 <th>Actual Date Of <br>Completion Action</th>
+                                                  <th>Remarks</th>
+                                                 <th>Action</th>
+                                               </tr>
+                                             </thead>
+                                             <tfoot>
+
+                     </tfoot>
+                                               {% for item in form2 %}
+                                             <tbody id="tbl_posts_body">
+
+                                               <tr id="rec-{{forloop.counter}}" class="item4">
+                                                 <td><span class="sn">{{forloop.counter}}</span>.</td>
+                                                 <td>
+                                                   {{item.clause_no|as_crispy_field }}
+                                               </td>
+                                               <td>{{item.nonconformence_details|as_crispy_field}}</td>
+                                               <td>{{item.action_decided|as_crispy_field}}</td>
+                                               <td>{{item.actualdateof_completion|as_crispy_field}}</td>
+                                               <td>{{item.remarks|as_crispy_field}}</td>
+
+
+
+                                                 <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>
+
+                                               </tr>
+
+
+
+
+
+
+                                             </tbody>
+                                               {% endfor %}
+                                           </table>
+                                         </div>
+
+
+
+                            <div class="row">
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.quality_manager|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.prepared_by|as_crispy_field }}
+                   </div>
+                   </div>
+                    </div>
+
+
+
+                                       </div>
+
+
+
+
+                   </div>
+
+
+
+
+
+
+
+
+
+<!--                 <div class="card-footer text-right">-->
+
+<!--                   <button id="subMButt" type="button" class="btn btn-rose">submit</button>-->
+<!--                 </div>-->
+               </div>
+
+<!--               </div>-->
+             <!-- </form> -->
+           </div>
+           </div>
+           </div>
+           <!-- </div> -->
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+
+
+
+{% endblock %}

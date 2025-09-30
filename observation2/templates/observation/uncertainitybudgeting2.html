@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Uncertainity Budgeting</title>
+</head>
+
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+.row {
+  margin-left:-5px;
+  margin-right:-5px;
+}
+
+.column {
+  float: left;
+  width: 50%;
+  padding: 5px;
+}
+         #myStyledTable td {
+         padding: 50px;
+         }
+     @media print{@page {size: landscape}}
+      </style>
+
+<body>
+
+
+
+
+
+
+<div>
+   {% for item in parameters %}
+
+
+<h1> {{ item }} </h1>
+
+ <div class="row">
+  <div class="column">
+        <table width="100%" celllspacing="0" cellpadding="3" border="0" style="border-collapse: collapse;margin-top: 50px;">
+
+
+
+
+
+       <tr>
+
+          <td></td>
+          <td></td>
+
+          <td colspan="2" style="border:1px solid #000;text-align: center;">Accuracy
+       </td>
+          <td></td>
+
+       </tr>
+
+            <tr>
+
+               <td></td>
+               <td></td>
+
+               <td colspan="2" style="border:1px solid #000;text-align: center;">{{ item }} +- (%Measurement+ % of Range)
+            </td>
+               <td></td>
+
+            </tr>
+
+
+            {% for items in newtest.uucForCalibration.procedure_master.master_equipment.all %}
+
+            {% if items.etaccessorys.all %}
+
+            {% for itemd in items.etaccessorys.all %}
+
+            {% if item == itemd.parameters %}
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">{{ itemd.to_range }} {{ itemd.range_unit }}</td>
+               <td style="border:1px solid #000;text-align: center;">{{ itemd.a_uncertainity }} {{ itemd.a_uncertainity_unit }} + {{ itemd.b_uncertainity }}  {{ itemd.b_uncertainity_unit }}</td>
+               <td></td>
+
+               <td></td>
+
+
+
+            </tr>
+            {% endif %}
+
+
+            {% endfor %}
+            {% endif %}
+
+            {% endfor %}
+
+
+
+
+
+
+         </table>
+
+       </div>
+
+
+       <div class="column">     <table width="80%" celllspacing="0" cellpadding="3" border="0" style="border-collapse: collapse;margin-top: 50px;">
+
+
+           <tr>
+
+
+             <td></td>
+             <td></td>
+
+              <td colspan="6" style="border:1px solid #000;text-align: center;"> {{ item }} Calibration
+           </td>
+
+           </tr>
+
+
+        <tr>
+
+
+           <td></td>
+
+           <td></td>
+
+
+           <td colspan="2" style="border:1px solid #000;text-align: center;">Range</td>
+           <td colspan="2" style="border:1px solid #000;text-align: center;">Set Value on Standard</td>
+           <td colspan="2" style="border:1px solid #000;text-align: center;">Expanded Uncertainty ± (in %)</td>
+        </tr>
+
+
+
+
+             {% for items in newtest.uucForCalibration.procedure_master.master_equipment.all %}
+
+             {% if items.etaccessorys.all %}
+
+
+
+             {% for itemde in items.instrument_certificate.first.instru_cert_item.all %}
+
+
+
+               {% if item == itemde.parameter %}
+             <tr>
+
+
+
+               <td></td>
+                <td></td>
+                <td colspan="2" style="border:1px solid #000;text-align: center;">{{ itemde.range }} {{ itemde.range_unit }}
+                </td>
+                <td colspan="2" style="border:1px solid #000;text-align: center;"> {{ itemde.value_std }}  {{ itemde.value_std_unit }}
+                </td>
+                <td colspan="2" style="border:1px solid #000;text-align: center;">{{ itemde.uncertain }}
+                </td>
+             </tr>
+
+             {% endif %}
+
+             {% endfor %}
+             {% endif %}
+
+             {% endfor %}
+
+
+
+
+
+
+          </table>
+
+
+
+          </div>
+
+        </div>
+
+
+
+         <table class="myStyledTable" style="width: 90%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1" style="">
+            <tr>
+<!--                <td rowspan="4">-->
+<!--                  DC Voltage 0 to 300 mV-->
+<!--               </td>-->
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+
+             {% for items in newtest.et_observation.first.etItem.all %}
+            {% if items.type == item %}
+            <tr>
+               <td>{{items.nominal_value}}</td>
+               <td>{{items.least_count}}</td>
+               <td>---</td>
+               <td>{{items.etItemUncertainty.U|floatformat:2}}</td>
+               <td>{{items.observation_1}}</td>
+               <td>{{items.observation_2}}</td>
+               <td>{{items.observation_3}}</td>
+               <td>{{items.observation_4}}</td>
+               <td>{{items.observation_5}}</td>
+               <td>{{items.average}}</td>
+               <td>{{items.etItemUncertainty.ub1}}</td>
+               <td>{{items.etItemUncertainty.ub2}}</td>
+               <td>{{items.etItemUncertainty.ub3}}</td>
+               <td>{% if items.etItemUncertainty.ub4 %} {{items.etItemUncertainty.ub4}} {% else %} 0 {% endif %} </td>
+               <td>{{items.etItemUncertainty.uc}}</td>
+               <td>{{  items.etItemUncertainty.U }}</td>
+               <td>{{items.etItemUncertainty.Up}}</td>
+            </tr>
+             {% endif %}
+            {% endfor %}
+
+         </table>
+
+{% endfor %}
+
+</div>
+
+
+
+</body>
+
+
+
+
+
+<script type="text/javascript">
+      $( document ).ready(function() {
+              window.print();
+              // PrintPanel()
+
+               });
+   </script>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pressure Gauge Uncertainity</title>
+</head>
+
+
+<style>
+         #myStyledTable td {
+         padding: 50px;
+         }
+     @media print{@page {size: landscape}}
+      </style>
+
+<body>
+
+
+<table class="myStyledTable" style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1">
+            <tr>
+               <td>Ua</td>
+               <td>Ub1</td>
+               <td>Ub2</td>
+               <td>Uc</td>
+               <td>Veff.</td>
+               <td>Ue</td>
+
+            </tr>
+
+    {{ newtest.dimobservation }}
+    {% for items in newtest.dimobservation.first.dimItem.all %}
+
+
+
+            <tr>
+               <td>{{ items.nominal_value }}</td>
+               <td>{{ items.dimItemUncertainty.ub1|floatformat:2 }}</td>
+               <td>{{items.dimItemUncertainty.ub2|floatformat:2}}</td>
+               <td>{{ items.dimItemUncertainty.uc|floatformat:2 }}</td>
+               <td>{{ items.dimItemUncertainty.veff|floatformat:2 }}</td>
+               <td>{{ items.dimItemUncertainty.ue|floatformat:2 }}</td>
+
+            </tr>
+
+
+         </table>
+
+            {% endfor %}
+
+
+
+<div>
+   {% for item in parameters %}
+
+
+<h1> {{ item }} </h1>
+
+        <table width="80%" celllspacing="0" cellpadding="3" border="0" style="border-collapse: collapse;margin-top: 50px;">
+            <tr>
+
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;text-align: center;">% of output+µV
+            </td>
+               <td></td>
+               <td></td>
+
+               <td></td>
+
+
+               <td colspan="2" style="border:1px solid #000;text-align: center;">Uncertainty</td>
+            </tr>
+
+
+            {% for items in newtest.dimobservation.first.dimItem.all %}
+            {% if items.type == item %}
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">BLANk</td>
+               <td style="border:1px solid #000;text-align: center;">Blank 2</td>
+               <td></td>
+
+               <td></td>
+
+
+               <td></td>
+               <td style="border:1px solid #000;">{{ items.nominal_value }}
+               </td>
+               <td style="border:1px solid #000;"> {{ items.dimItemUncertainty.Up|floatformat:2 }} %
+               </td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+
+
+
+         </table>
+
+
+
+         <table class="myStyledTable" style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1" style="">
+            <tr>
+               <td>Source of Uncertainty Xi</td>
+               <td>Estimate xi</td>
+               <td>Limits ±ΔXi</td>
+               <td>Probability Distribution</td>
+               <td>Standard Uncertainty U (xi)</td>
+               <td>Sensitivity Coefficient</td>
+               <td>Uncertainty Contribution</td>
+               <td>Degree of freedom</td>
+            </tr>
+
+            <tr>
+               <td>Ua</td>
+               <td>{{items.least_count}}</td>
+               <td>{{items.dimItemUncertainty.U|floatformat:2}}</td>
+               <td>{{items.observation_1}}</td>
+               <td>{{items.observation_2}}</td>
+               <td>{{items.observation_3}}</td>
+               <td>{{items.observation_4}}</td>
+               <td>{{items.observation_5}}</td>
+            </tr>
+             <tr>
+               <td>Ub1</td>
+               <td>{{items.least_count}}</td>
+               <td>{{items.dimItemUncertainty.U|floatformat:2}}</td>
+               <td>{{items.observation_1}}</td>
+               <td>{{items.observation_2}}</td>
+               <td>{{items.observation_3}}</td>
+               <td>{{items.observation_4}}</td>
+               <td>{{items.observation_5}}</td>
+            </tr>
+             <tr>
+               <td>Ub2</td>
+               <td>{{items.least_count}}</td>
+               <td>{{items.dimItemUncertainty.U|floatformat:2}}</td>
+               <td>{{items.observation_1}}</td>
+               <td>{{items.observation_2}}</td>
+               <td>{{items.observation_3}}</td>
+               <td>{{items.observation_4}}</td>
+               <td>{{items.observation_5}}</td>
+            </tr>
+
+             <tr>
+                 <td> </td>
+             </tr>
+
+         </table>
+
+{% endfor %}
+
+
+
+    <table class="myStyledTable" style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1" style="">
+
+
+             {% for items in newtest.dimobservation.first.dimItem.all %}
+            {% if items.type == item %}
+            <tr>
+               <td>Uc</td>
+               <td>{{items.least_count}}</td>
+               <td>{{items.dimItemUncertainty.U|floatformat:2}}</td>
+               <td>{{items.observation_1}}</td>
+               <td>{{items.observation_2}}</td>
+
+            </tr>
+             {% endif %}
+            {% endfor %}
+             <tr>
+                 <td> </td>
+             </tr>
+
+         </table>
+    <table class="myStyledTable" style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1" style="">
+
+
+             {% for items in newtest.dimobservation.first.dimItem.all %}
+            {% if items.type == item %}
+            <tr>
+               <td>Veff.</td>
+               <td>{{items.least_count}}</td>
+               <td>{{items.dimItemUncertainty.U|floatformat:2}}</td>
+               <td>{{items.observation_1}}</td>
+
+            </tr>
+             {% endif %}
+            {% endfor %}
+             <tr>
+                 <td> </td>
+             </tr>
+
+         </table>
+
+
+    <table class="myStyledTable" style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1" style="">
+
+
+             {% for items in newtest.dimobservation.first.dimItem.all %}
+            {% if items.type == item %}
+            <tr>
+               <td>Ue</td>
+               <td>{{items.least_count}}</td>
+               <td>{{items.dimItemUncertainty.U|floatformat:2}}</td>
+               <td>{{items.observation_1}}</td>
+
+            </tr>
+             {% endif %}
+            {% endfor %}
+             <tr>
+                 <td> </td>
+             </tr>
+
+         </table>
+
+</div>
+
+
+
+</body>
+
+
+
+
+
+<script type="text/javascript">
+      $( document ).ready(function() {
+              window.print();
+              // PrintPanel()
+
+               });
+   </script>
+</html>

@@ -1,0 +1,268 @@
+{% extends 'home/base.html' %}
+
+
+{% block menu %}
+<div class="navbar-wrapper">
+  <ul class="navbar-nav">
+    <li class="nav-item dropdown">
+      <a class="nav-link" href="{% url 'instrument:addnewinstrumentmaster' %}" id="navbarDropdownMenuLink"
+        aria-haspopup="true" aria-expanded="false">
+        <i class="material-icons">add</i> New Instrument Master <b class="caret"></b>
+        <!-- <span class="notification">5</span> -->
+      </a>
+
+    </li>
+
+    <li class="nav-item dropdown">
+      <a class="nav-link" href="{% url 'uuc:createnewuuc' %}" id="navbarDropdownMenuLink" aria-haspopup="true"
+        aria-expanded="false">
+        <i class="material-icons">add</i> New UUC Master <b class="caret"></b>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+{% endblock %}
+{% block content %}
+{% load static %}
+<div class="content">
+  <div class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <!-- <input type="button" value="+" onclick="addRow()">
+<div id="content">
+</div> -->
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-warning card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">weekend</i>
+              </div>
+              <p class="card-category">Total Instrument</p>
+              <h3 class="card-title">{{total_instr}}</h3>
+            </div>
+            <div class="card-footer">
+              <div class="stats">
+                <!-- <i class="material-icons text-danger">warning</i>
+                      <a href="#pablo">Get More Space...</a> -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-rose card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">equalizer</i>
+              </div>
+              <p class="card-category">Instrument Checked</p>
+              <h3 class="card-title">{{checked_instr}}</h3>
+            </div>
+            <div class="card-footer">
+              <div class="stats">
+                <!-- <i class="material-icons">local_offer</i> Tracked from Google Analytics -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-success card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">store</i>
+              </div>
+              <p class="card-category">Calibrated</p>
+              <h3 class="card-title">{{calibrated_instr}}</h3>
+            </div>
+            <div class="card-footer">
+              <div class="stats">
+                <!-- <i class="material-icons">date_range</i> Last 24 Hours -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-info card-header-icon">
+              <div class="card-icon">
+                <i class="fa fa-twitter"></i>
+              </div>
+              <p class="card-category">Total UUCMaster</p>
+              <h3 class="card-title">{{total_uuc}}</h3>
+            </div>
+            <div class="card-footer">
+              <div class="stats">
+                <!-- <i class="material-icons">update</i> Just Updated -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header card-header-primary card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">assignment</i>
+              </div>
+              <h4 class="card-title">Instrument Master</h4>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <!--        Here you can write extra buttons/actions for the toolbar              -->
+              </div>
+              <div class="material-datatables">
+                <table id="datatables" class="table table-striped table-no-bordered table-hover" cellspacing="0"
+                  width="100%" style="width:100%">
+                  <thead>
+                    <tr>
+                      <th>S.No.</th>
+                      <th>Instrument Name</th>
+
+                      <th>Type</th>
+                      <th>Units</th>
+                      <th>Calibrated By</th>
+                      <th>Calibration Date</th>
+                      <th>Calibration Due Date</th>
+
+                      <th class="disabled-sorting text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for item in instr_master %}
+                    <tr>
+                      <td>{{forloop.counter}}.</td>
+                      <td>{{item.instrument_name}}</td>
+                      <td>{{item.type}}</td>
+                      <td>{{item.units}}</td>
+                      <td>{{item.calibrated_by}}</td>
+                      <td>{{item.calibration_date|date:"j/F/Y"}}</td>
+                      <td>{{item.calibration_due_date|date:"j/F/Y"}}</td>
+                      <td class="text-right">
+                        <a href="{% url 'instrument:viewinstrumentmaster' item.id %}" target="_self"
+                          class="btn btn-link btn-info btn-just-icon like"><i
+                            class="material-icons">remove_red_eye</i></a>
+                        <a href="{% url 'instrument:updateinstrumentmaster' item.id %}" target="_self"
+                          class="btn btn-link btn-primary btn-just-icon edit"><i
+                            class="material-icons">mode_edit</i></a>
+                        <a href="{% url 'instrument:deleteinstrumentmaster' item.id %}"
+                          class="btn btn-link btn-danger btn-just-icon remove"><i class="material-icons">close</i></a>
+
+                      </td>
+                    </tr>
+                    {% endfor %}
+
+                  </tbody>
+                </table>
+
+              </div>
+            </div>
+            <!-- end content-->
+          </div>
+          <!--  end card  -->
+        </div>
+        <!-- end col-md-12 -->
+      </div>
+
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header card-header-primary card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">assignment</i>
+              </div>
+              <h4 class="card-title">UUC Master</h4>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <!--        Here you can write extra buttons/actions for the toolbar              -->
+              </div>
+              <div class="material-datatables">
+                <table id="datatables" class="table table-striped table-no-bordered table-hover" cellspacing="0"
+                  width="100%" style="width:100%">
+                  <thead>
+                    <tr>
+                      <th>S.No.</th>
+                      <th>Instrument Name</th>
+
+                      <!--                            <th>Parameter</th>-->
+                      <!--                            <th>Lc Resolution</th>-->
+                      <th>Material Type</th>
+                      <th>Price</th>
+                      <th>Procedure Master</th>
+                      <!--                            <th>Size</th>-->
+
+                      <th class="disabled-sorting text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for item in uuc_instr %}
+                    <tr>
+                      <td>{{forloop.counter}}.</td>
+                      <td>{{item.instrument_name}}</td>
+                      <!--                            <td>{{item.parameter}}</td>-->
+                      <!--                            <td>{{item.lc_resolution}} </td>-->
+
+
+                      <td>{{item.material_type}}</td>
+                      <td>{{item.Price}}</td>
+                      <td>{{item.procedure_master}}</td>
+                      <!--                            <td>{{item.size}}</td>-->
+
+                      <td class="text-right">
+
+                        <a href="{% url 'uuc:viewuuc' item.id %}" target="_self"
+                          class="btn btn-link btn-info btn-just-icon like"><i
+                            class="material-icons">remove_red_eye</i></a>
+                        <a href="{% url 'uuc:updateuuc' item.id %}" target="_self"
+                          class="btn btn-link btn-primary btn-just-icon edit"><i
+                            class="material-icons">mode_edit</i></a>
+                        <a href="{% url 'uuc:deleteuuc' item.id %}"
+                          class="btn btn-link btn-danger btn-just-icon remove"><i class="material-icons">close</i></a>
+                        <!--                              <a href="{% url 'quotation:pushquotationtoworkorder' item.id %}" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">forward</i></a>-->
+
+                        <!--                              <a href="{% url 'quotation:sendquotation1' item.id %}" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">share</i></a>-->
+
+                      </td>
+                    </tr>
+                    {% endfor %}
+
+                  </tbody>
+                </table>
+
+              </div>
+            </div>
+            <!-- end content-->
+          </div>
+          <!--  end card  -->
+        </div>
+        <!-- end col-md-12 -->
+      </div>
+
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+
+
+  $(document).ready(function () {
+    $('#datatables').DataTable({
+      "pagingType": "full_numbers",
+      "lengthMenu": [
+        [10, 25, 50, -1],
+        [10, 25, 50, "All"]
+      ],
+      responsive: true,
+
+    });
+
+  });
+</script>
+{% endblock %}

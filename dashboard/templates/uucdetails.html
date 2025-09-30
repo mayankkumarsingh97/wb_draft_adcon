@@ -1,0 +1,542 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+      <link rel="apple-touch-icon" sizes="76x76" href="{% static '/assetsN/img/apple-icon.png' %}">
+      <link rel="icon" type="image/png" href="{% static '/assetsN/img/favicon.png' %}">
+      <title>
+         Material Dashboard PRO by Creative Tim
+      </title>
+      <!--     Fonts and icons     -->
+      <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900|Roboto+Slab:400,700" />
+      <!-- Nucleo Icons -->
+      <link href="{% static '/assetsN/css/nucleo-icons.css' %}" rel="stylesheet" />
+      <link href="{% static '/assetsN/css/nucleo-svg.css' %}" rel="stylesheet" />
+      <!-- Font Awesome Icons -->
+      <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+      <!-- Material Icons -->
+      <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+      <!-- CSS Files -->
+      <link id="pagestyle" href="{% static '/assetsN/css/material-dashboard.css' %}" rel="stylesheet" />
+   </head>
+   <style>
+      .ScrollStyle{
+      max-height: 150px;
+      overflow-y: scroll;
+      }
+      .dot {
+      height: 10px;
+      margin-top: 16px;
+      width: 10px;
+      background-color: #f44335;
+      border-radius: 100%;
+      display: inline-block;
+      }
+   </style>
+   <body class="g-sidenav-show bg-gray-100">
+      <div class="col-md-12 mt-3 mb-2">
+         <div class="row">
+            <div class="col-4 text-center">
+               <h5>Electro Technical</h5>
+            </div>
+            <div class="col-4 text-center">
+               <h5>Digital Multimeter</h5>
+            </div>
+            <div class="col-4 text-center">
+               <h5>Multiple</h5>
+            </div>
+         </div>
+      </div>
+      <main class="main-content max-height-vh-100 h-100">
+         <div class="container-fluid mt-4">
+            <div class="row align-items-center">
+               <div class="col-lg-4 col-sm-8">
+                  <div class="nav-wrapper position-relative end-0">
+                     <ul class="nav nav-pills nav-fill p-1" role="tablist">
+                        <li class="nav-item">
+                           <a class="nav-link mb-0 px-0 py-1 active " data-bs-toggle="tab" href="../../../examples/pages/account/settings.html" role="tab" aria-selected="true">
+                           Overview
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link mb-0 px-0 py-1  active " data-bs-toggle="tab" href="../../../examples/pages/account/billing.html" role="tab" aria-selected="false">
+                           Procedure Master
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link mb-0 px-0 py-1 " data-bs-toggle="tab" href="../../../examples/pages/account/invoice.html" role="tab" aria-selected="false">
+                           Uncertainity Equation
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link mb-0 px-0 py-1 " data-bs-toggle="tab" href="../../../examples/pages/account/security.html" role="tab" aria-selected="false">
+                           Certificate
+                           </a>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="container-fluid mt-4">
+            <div class="col-md-12">
+               <div class="row">
+                  <div class="col-md-8">
+                     <div class="row">
+                        <div class="col-md-3">
+                           <div class="card">
+                              <div class="card-header mx-4 p-3 text-center">
+                                 <div class="icon icon-shape icon-lg bg-gradient-primary shadow text-center border-radius-lg">
+                                    <i class="material-icons opacity-10">account_balance</i>
+                                 </div>
+                              </div>
+                              <div class="card-body pt-0 p-3 text-center">
+                                 <h6 class="text-center mb-0">Digital Multimeter</h6>
+                                 <span class="text-xs">Electro Tech..</span>
+                                 <hr class="horizontal dark my-3">
+                                 <h5 class="mb-0"> ₹ 200 </h5>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-md-6">
+                           <div class="card mt-4 mt-md-0">
+                              <div class="card-header pb-0 p-3">
+                                 <div class="d-flex align-items-center">
+                                    <h6>UUC Details</h6>
+                                    <button type="button" class="btn btn-icon-only btn-rounded btn-outline-success mb-0 ms-2 btn-sm d-flex align-items-center justify-content-center ms-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Data is based from sessions and is 100% accurate">
+                                    <i class="material-icons text-sm">done</i>
+                                    </button>
+                                 </div>
+                              </div>
+                              <div class="card-body px-3 pt-0 pb-4">
+                                 <div class="table-responsive p-0">
+                                    <table class="table align-items-center justify-content-center mb-0">
+                                       <tbody>
+                                          <tr>
+                                             <td>
+                                                <p class="text-sm font-weight-normal mb-0">Make Model</p>
+                                             </td>
+                                             <td>
+                                                <p class="text-sm font-weight-normal mb-0">12</p>
+                                             </td>
+                                          </tr>
+                                          <tr>
+                                             <td>
+                                                <p class="text-sm font-weight-normal mb-0">Range/Size</p>
+                                             </td>
+                                             <td>
+                                                <p class="text-sm font-weight-normal mb-0">5</p>
+                                             </td>
+                                          </tr>
+                                          <tr>
+                                             <td>
+                                                <p class="text-sm font-weight-normal mb-0">Ecentricity</p>
+                                             </td>
+                                             <td>
+                                                <p class="text-sm font-weight-normal mb-0">5</p>
+                                             </td>
+                                          </tr>
+                                          <tr>
+                                             <td>
+                                                <p class="text-sm font-weight-normal mb-0">Least Count/Resolution</p>
+                                             </td>
+                                             <td>
+                                                <p class="text-sm font-weight-normal mb-0">5</p>
+                                             </td>
+                                          </tr>
+                                       </tbody>
+                                    </table>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-md-3">
+                           <div class="card">
+                              <div class="card-header mx-4 p-3 text-center">
+                                 <div class="icon icon-shape icon-lg bg-gradient-primary shadow text-center border-radius-lg">
+                                    <i class="material-icons opacity-10">account_balance</i>
+                                 </div>
+                              </div>
+                              <div class="card-body pt-0 p-3 text-center">
+                                 <h6 class="text-center mb-0">Certificate View</h6>
+                                 <span class="text-xs">Sample Template</span>
+                                 <hr class="horizontal dark my-3">
+                                 <h5 class="mb-0"><i class="fa fa-eye" style="font-size:30px"></i></h5>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="row mt-1 p-3">
+                        <div class="card mb-4 ">
+                           <div class="d-flex">
+                              <h4 class="mt-3 mb-2 ms-4 ">Components</h4>
+                           </div>
+                           <div class="card-body p-3">
+                              <div class="row">
+                                 <div class="col-lg-12 col-md-12">
+                                    <div class="table-responsive">
+                                       <table class="table align-items-center ">
+                                          <tbody>
+                                             <tr>
+                                                <td class="w-30">
+                                                   <div class="d-flex px-2 py-1 align-items-center">
+                                                      <h6>Procedure Master</h6>
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div>
+                                                      <h6 class=" mb-0 "  >DigitalMultimeter</h6>
+<!--                                                      <h6 class="text-sm font-weight-normal mb-0 ">2</h6>-->
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div class="text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">View</p>
+                                                       <h5 class="mb-0"><i class="fa fa-eye" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                                <td class="align-middle text-sm">
+                                                   <div class="col text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">Edit</p>
+                                                      <h5 class="mb-0"><i class="fa fa-edit" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                             </tr>
+                                             <tr>
+                                                <td class="w-30">
+                                                   <div class="d-flex px-2 py-1 align-items-center">
+                                                      <h6>Instruments</h6>
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div>
+                                                      <h6 class=" font-weight-bold mb-0 ">MultiProduct Calibrator</h6>
+<!--                                                      <h6 class="text-sm font-weight-normal mb-0 ">3.900</h6>-->
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div class="text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">View</p>
+                                                      <h5 class="mb-0"><i class="fa fa-eye" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                                <td class="align-middle text-sm">
+                                                   <div class="col text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">Edit</p>
+                                                      <h5 class="mb-0"><i class="fa fa-edit" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                             </tr>
+                                             <tr>
+                                                <td class="w-30">
+                                                   <div class="d-flex px-2 py-1 align-items-center">
+                                                      <h6>Uncertainity Equation</h6>
+
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div >
+                                                      <h6 class=" font-weight-bold mb-0 ">MultiProduct Calibrator</h6>
+<!--                                                      <h6 class="text-sm font-weight-normal mb-0 ">1.400</h6>-->
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div class="text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">View</p>
+                                                      <h5 class="mb-0"><i class="fa fa-eye" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                                <td class="align-middle text-sm">
+                                                   <div class="col text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">Edit</p>
+                                                      <h5 class="mb-0"><i class="fa fa-edit" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                             </tr>
+                                             <tr>
+                                                <td class="w-30">
+                                                   <div class="d-flex px-2 py-1 align-items-center">
+                                                      <h6>Instruments Master Certificate</h6>
+
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div>
+                                                      <h6 class=" font-weight-bold mb-0 ">Et Master Certificate</h6>
+<!--                                                      <h6 class="text-sm font-weight-normal mb-0 ">562</h6>-->
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div class="text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">View</p>
+                                                      <h5 class="mb-0"><i class="fa fa-eye" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                                <td class="align-middle text-sm">
+                                                   <div class="col text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">Edit</p>
+                                                      <h5 class="mb-0"><i class="fa fa-edit" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                             </tr>
+
+                                          <tr>
+                                                <td class="w-30">
+                                                   <div class="d-flex px-2 py-1 align-items-center">
+                                                      <h6>UUC Dependencies</h6>
+
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div>
+                                                      <h6 class=" font-weight-bold mb-0 ">Et Specification Fluke</h6>
+<!--                                                      <h6 class="text-sm font-weight-normal mb-0 ">562</h6>-->
+                                                   </div>
+                                                </td>
+                                                <td>
+                                                   <div class="text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">View</p>
+                                                      <h5 class="mb-0"><i class="fa fa-eye" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                                <td class="align-middle text-sm">
+                                                   <div class="col text-center">
+                                                      <p class="text-xs font-weight-bold mb-0 ">Edit</p>
+                                                      <h5 class="mb-0"><i class="fa fa-edit" style="font-size:24px"></i></h5>
+                                                   </div>
+                                                </td>
+                                             </tr>
+                                          </tbody>
+                                       </table>
+                                    </div>
+                                 </div>
+
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-4">
+                     <div class="row">
+                        <div class="card">
+                           <div class="card-header pb-0 p-3">
+                              <h6 class="mb-0">Components Status</h6>
+                           </div>
+                           <div class="card-body p-3">
+                              <ul class="list-group">
+                                 <li class="list-group-item border-0 d-flex justify-content-between ps-0 mb-2 border-radius-lg">
+                                    <div class="d-flex align-items-center">
+                                       <div class="icon icon-shape icon-sm me-3 bg-gradient-dark shadow text-center">
+                                          <i class="material-icons opacity-10 pt-2">launch</i>
+                                       </div>
+                                       <div class="d-flex flex-column">
+                                          <h6 class="mb-1 text-dark text-sm">Procedure Master</h6>
+                                          <span class="text-xs">Not <span class="font-weight-bold">Ready</span></span>
+                                       </div>
+                                    </div>
+                                    <div class="d-flex">
+                                       <span class="dot"></span>
+                                       <button class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i class="ni ni-bold-right" aria-hidden="true"></i></button>
+                                    </div>
+                                 </li>
+                                 <li class="list-group-item border-0 d-flex justify-content-between ps-0 mb-2 border-radius-lg">
+                                    <div class="d-flex align-items-center">
+                                       <div class="icon icon-shape icon-sm me-3 bg-gradient-dark shadow text-center">
+                                          <i class="material-icons opacity-10 pt-2">book_online</i>
+                                       </div>
+                                       <div class="d-flex flex-column">
+                                          <h6 class="mb-1 text-dark text-sm">Instruments</h6>
+                                          <span class="text-xs">Not <span class="font-weight-bold">Ready</span></span>
+                                       </div>
+                                    </div>
+                                    <div class="d-flex">
+                                       <span class="dot"></span>
+                                       <button class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i class="ni ni-bold-right" aria-hidden="true"></i></button>
+                                    </div>
+                                 </li>
+                                 <li class="list-group-item border-0 d-flex justify-content-between ps-0 border-radius-lg">
+                                    <div class="d-flex align-items-center">
+                                       <div class="icon icon-shape icon-sm me-3 bg-gradient-dark shadow text-center">
+                                          <i class="material-icons opacity-10 pt-2">priority_high</i>
+                                       </div>
+                                       <div class="d-flex flex-column">
+                                          <h6 class="mb-1 text-dark text-sm">Uncertainity Equation</h6>
+                                          <span class="text-xs">Not <span class="font-weight-bold">Ready</span></span>
+                                       </div>
+                                    </div>
+                                    <div class="d-flex">
+                                       <span class="dot"></span>
+                                       <button class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i class="ni ni-bold-right" aria-hidden="true"></i></button>
+                                    </div>
+                                 </li>
+                                 <li class="list-group-item border-0 d-flex justify-content-between ps-0 mb-2 border-radius-lg">
+                                    <div class="d-flex align-items-center">
+                                       <div class="icon icon-shape icon-sm me-3 bg-gradient-dark shadow text-center">
+                                          <i class="material-icons opacity-10 pt-2">book_online</i>
+                                       </div>
+                                       <div class="d-flex flex-column">
+                                          <h6 class="mb-1 text-dark text-sm">Instruments Master Certificate</h6>
+                                          <span class="text-xs">Not <span class="font-weight-bold">Ready</span></span>
+                                       </div>
+                                    </div>
+                                    <div class="d-flex">
+                                       <span class="dot"></span>
+                                       <button class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i class="ni ni-bold-right" aria-hidden="true"></i></button>
+                                    </div>
+                                 </li>
+                                 <li class="list-group-item border-0 d-flex justify-content-between ps-0 mb-2 border-radius-lg">
+                                    <div class="d-flex align-items-center">
+                                       <div class="icon icon-shape icon-sm me-3 bg-gradient-dark shadow text-center">
+                                          <i class="material-icons opacity-10 pt-2">book_online</i>
+                                       </div>
+                                       <div class="d-flex flex-column">
+                                          <h6 class="mb-1 text-dark text-sm">UUC Dependencies</h6>
+                                          <span class="text-xs">Not <span class="font-weight-bold">Ready</span></span>
+                                       </div>
+                                    </div>
+                                    <div class="d-flex">
+                                       <span class="dot"></span>
+                                       <button class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i class="ni ni-bold-right" aria-hidden="true"></i></button>
+                                    </div>
+                                 </li>
+                              </ul>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="card mt-4">
+                        <div class="card-body px-3 pt-1">
+                           <div class="row">
+                              <div class="col-lg-5">
+                                 <span class="badge badge-dot d-block text-start pb-0 mt-3">
+                                 <i class="bg-gradient-info"></i>
+                                 <span class="text-muted">Done</span>
+                                 </span>
+                                 <span class="badge badge-dot d-block text-start">
+                                 <i class="bg-gradient-secondary"></i>
+                                 <span class="text-muted">In progress</span>
+                                 </span>
+                              </div>
+                              <div class="col-lg-7 my-auto">
+                                 <div class="chart ms-auto">
+                                    <canvas id="chart-bar" class="chart-canvas" height="300" width="380" style="display: block; box-sizing: border-box; height: 150px; width: 190.1px;"></canvas>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="container-fluid mb-5">
+            <div class="col-md-12">
+               <div class="row">
+                  <div class="col-md-3 col-3">
+                     <div class="card">
+                        <div class="card-body pt-2 p-3 text-center">
+                           <h4 class="text-center mb-0">Procedure Master</h4>
+                           <span class="text-xs">Instrument Type</span>
+                           <hr class="horizontal dark my-3">
+                           <div class="col-3 text-end">
+                              <a style="left: 236px;" class="btn bg-gradient-primary mb-0" href="javascript:;">
+                                 <div class="col-md-12">
+                                    <div class="row">
+                                       <div col-md-6>
+                                          <i class="fa fa-chevron-right" style="font-size:24px"></i>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-3 col-3">
+                     <div class="card">
+                        <div class="card-body pt-2 p-3 text-center">
+                           <h4 class="text-center mb-0">Instruments</h4>
+                           <span class="text-xs">Instrument Type</span>
+                           <hr class="horizontal dark my-3">
+                           <div class="col-3 text-end">
+                              <a style="left: 236px;" class="btn bg-gradient-primary mb-0" href="javascript:;">
+                                 <div class="col-md-12">
+                                    <div class="row">
+                                       <div col-md-6>
+                                          <i class="fa fa-chevron-right" style="font-size:24px"></i>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-3 col-3">
+                     <div class="card">
+                        <div class="card-body pt-2 p-3 text-center">
+                           <h4 class="text-center mb-0">Uncertainity Equation</h4>
+                           <span class="text-xs">Instrument Type</span>
+                           <hr class="horizontal dark my-3">
+                           <div class="col-3 text-end">
+                              <a style="left: 236px;" class="btn bg-gradient-primary mb-0" href="javascript:;">
+                                 <div class="col-md-12">
+                                    <div class="row">
+                                       <div col-md-6>
+                                          <i class="fa fa-chevron-right" style="font-size:24px"></i>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-3 col-3">
+                     <div class="card">
+                        <div class="card-body pt-2 p-3 text-center">
+                           <h4 class="text-center mb-0">Instrument Master Certificate</h4>
+                           <span class="text-xs">Instrument Type</span>
+                           <hr class="horizontal dark my-3">
+                           <div class="col-3 text-end">
+                              <a style="left: 236px;" class="btn bg-gradient-primary mb-0" href="javascript:;">
+                                 <div class="col-md-12">
+                                    <div class="row">
+                                       <div col-md-6>
+                                          <i class="fa fa-chevron-right" style="font-size:24px"></i>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <!--   Core JS Files   -->
+      <script src="../../../assets/js/core/popper.min.js"></script>
+      <script src="../../../assets/js/core/bootstrap.min.js"></script>
+      <script src="../../../assets/js/plugins/perfect-scrollbar.min.js"></script>
+      <script src="../../../assets/js/plugins/smooth-scrollbar.min.js"></script>
+      <!-- Kanban scripts -->
+      <script src="../../../assets/js/plugins/dragula/dragula.min.js"></script>
+      <script src="../../../assets/js/plugins/jkanban/jkanban.js"></script>
+      <script>
+         var win = navigator.platform.indexOf('Win') > -1;
+         if (win && document.querySelector('#sidenav-scrollbar')) {
+           var options = {
+             damping: '0.5'
+           }
+           Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+         }
+      </script>
+      <!-- Github buttons -->
+      <script async defer src="https://buttons.github.io/buttons.js"></script>
+      <!-- Control Center for Material Dashboard: parallax effects, scripts for the example pages etc -->
+      <script src="../../../assets/js/material-dashboard.min.js?v=3.0.0"></script>
+   </body>
+</html>

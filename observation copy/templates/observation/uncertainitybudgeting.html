@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Uncertainity Budgeting</title>
+</head>
+
+
+<style>
+         #myStyledTable td {
+         padding: 50px;
+         }
+     @media print{@page {size: landscape}}
+      </style>
+
+<body>
+
+
+
+
+
+
+<div>
+   {% for item in parameters %}
+
+
+<h1> {{ item }} </h1>
+
+        <table width="80%" celllspacing="0" cellpadding="3" border="0" style="border-collapse: collapse;margin-top: 50px;">
+            <tr>
+
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;text-align: center;">% of output+µV
+            </td>
+               <td></td>
+               <td></td>
+
+               <td></td>
+
+
+               <td colspan="2" style="border:1px solid #000;text-align: center;">Uncertainty</td>
+            </tr>
+
+
+            {% for items in newtest.et_observation.first.etItem.all %}
+            {% if items.type == item %}
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">__</td>
+               <td style="border:1px solid #000;text-align: center;">__</td>
+               <td></td>
+
+               <td></td>
+
+
+               <td></td>
+               <td style="border:1px solid #000;">{{ items.nominal_value }}
+               </td>
+               <td style="border:1px solid #000;"> {{ items.etItemUncertainty.U }} %
+               </td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+
+
+
+         </table>
+
+
+
+         <table class="myStyledTable" style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1" style="">
+            <tr>
+<!--                <td rowspan="4">-->
+<!--                  DC Voltage 0 to 300 mV-->
+<!--               </td>-->
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+
+             {% for items in newtest.et_observation.first.etItem.all %}
+            {% if items.type == item %}
+            <tr>
+               <td>{{items.nominal_value}}</td>
+               <td>{{items.least_count}}</td>
+               <td>---</td>
+               <td>{{items.etItemUncertainty.U|floatformat:2}}</td>
+               <td>{{items.observation_1}}</td>
+               <td>{{items.observation_2}}</td>
+               <td>{{items.observation_3}}</td>
+               <td>{{items.observation_4}}</td>
+               <td>{{items.observation_5}}</td>
+               <td>{{items.average}}</td>
+               <td>{{items.etItemUncertainty.ub1}}</td>
+               <td>{{items.etItemUncertainty.ub2}}</td>
+               <td>{{items.etItemUncertainty.ub3}}</td>
+               <td>{{items.etItemUncertainty.ub4}}</td>
+               <td>{{items.etItemUncertainty.uc}}</td>
+               <td>ue</td>
+               <td>{{items.etItemUncertainty.Up}}</td>
+            </tr>
+             {% endif %}
+            {% endfor %}
+
+         </table>
+
+{% endfor %}
+
+</div>
+
+
+
+</body>
+
+
+
+
+
+<script type="text/javascript">
+      $( document ).ready(function() {
+              window.print();
+              // PrintPanel()
+
+               });
+   </script>
+</html>

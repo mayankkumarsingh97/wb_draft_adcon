@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+   <head>
+      <meta charset="utf-8">
+      <!-- utf-8 works for most cases -->
+      <meta name="viewport" content="width=device-width">
+      <!-- Forcing initial-scale shouldn't be necessary -->
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <!-- Use the latest (edge) version of IE rendering engine -->
+      <meta name="x-apple-disable-message-reformatting">
+      <!-- Disable auto-scale in iOS 10 Mail entirely -->
+      <title>SRF</title>
+      <!-- The title tag shows in email notifications, like Android 4.4. -->
+      <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+      <!-- CSS Reset : BEGIN -->
+      <style>
+         .bg_white{
+         background: #ffffff;
+         }
+         .border{
+         border-radius: 5px;
+         border:1px solid black;
+         }
+         .mt-1{
+             margin-top: 10px;
+         }
+         p{
+             margin-top: 5px;
+             margin-bottom: 5px;
+             font-size: 12px;
+         }
+           .page-body {
+         page-break-after: always;
+         /* border-bottom: 1px solid #000 !important; */
+         }
+
+      </style>
+      <style>
+      .btn {
+        background-color: #4CAF50; /* Green */
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        border-radius:8px;
+      }
+      </style>
+   </head>
+   <body width="100%" style="margin: 0; padding: 0 !important; mso-line-height-rule: exactly; "onload="window.print()">
+      <center style="width: 100%; background-color: #f1f1f1;">
+         <div style="display: none; font-size: 1px;max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: sans-serif;">
+            &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+         </div>
+         <div style="max-width: 800px; margin: 0 auto;" class="email-container">
+            <!-- BEGIN BODY -->
+            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: auto;">
+               <tr>
+                  <td valign="top" class="bg_white border" style="padding: 15px;">
+                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                        <tr width="100%">
+                           <td width="65%">
+                              <img src="{% static 'img/quotation/email sign 2021.png' %}" alt="Logo" width="540px">
+                            </td>
+                           <td width="35%">
+                              <table border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                   <td>
+                                       <img src="{% static 'img/quotation/qr-code map.png' %}" alt="Logo" width="70px" style="float:right">
+                                   </td>
+                                   <td>
+                                       <img src="{% static 'img/quotation/NABL LOGO 3.5X4.5.png' %}" alt="Logo" width="90px">
+                                   </td>
+                                </tr>
+
+                              </table>
+                           </td>
+
+                        </tr>
+                        <tr style="width: 100%;">
+                           <td style="width: 50%;"></td>
+                            <td style="width: 50%;text-align: right; " align="right">Format No. 7.1 F-01</td>
+                        </tr>
+
+
+                     </table>
+                  </td>
+               </tr>
+               <tr>
+                  <td class="bg_white">
+                     <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                        <tr>
+                           <td>
+                              <div>
+                                 <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                    <tr style="width:100%">
+                                       <td style="width:55%"><p>S.R.F No. : {{quo.srfno}}</p></td>
+                                       <td style="width:45%"><p>Date : {{quo.applied_date|date:"j/M/Y"}} </p></td>
+
+                                    </tr>
+
+                                    <tr style="width:100%">
+                                       <td style="width:55%"><p>Customer Ref. : {{quo.customer_ref}}</p> </td>
+                                       <td style="width:45%"><p>Customer Ref. Date : {{quo.cust_date|date:"j/M/Y"}}</p></td>
+
+                                    </tr>
+                                 </table>
+                                 <table border="0" cellpadding="0" cellspacing="0" width="100%">
+
+                                    <tr style="width:100%">
+                                       <td style="width:100%"><p>Customer's Name M/s : {{quo.customer.company_name}}</p> </td>
+
+                                    </tr>
+
+                                  <tr style="width:100%">
+                                      <td style="width:100%"><p> Address: {{quo.customer.billing_address_line}},{{quo.customer.billing_street}},{{quo.customer.billing_city}} ,{{quo.customer.billing_state}}-{{quo.customer.billing_postcode}}</p>
+                                      </td>
+                                  </tr>
+                                  </table>
+                                  <table border="0" cellpadding="0" cellspacing="0" width="100%">
+
+                                  <tr style="width:100%">
+                                      <td  style="width:55%"><p>Contact Person : {{quo.contact_name}}</p></td>
+                                      <td style="width:45%"><p>Contact No. : {{quo.customer.phone}}</p></td>
+
+                                  </tr>
+
+
+                                 </table>
+                                 <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                       <td style="text-align: center;" width="50%">
+                                          <h3 style="font-weight: 600;"><u>Instrument Details :{{quo.first.instrument}}</u></h3>
+                                       </td>
+                                    </tr>
+                                 </table>
+                                 <table border="1" cellpadding="5" cellspacing="0" width="100%">
+                                    <thead>
+<!--                                       <th>S. No.</th>-->
+                                       <th>Job No.</th>
+                                       <th>Instrument(s) Name</th>
+                                       <th>Make / Model</th>
+                                       <th>Mfr. No.</th>
+                                       <th>Party I/D</th>
+                                       <th>Range</th>
+                                       <th>Resolution <br>/Least Count</th>
+                                       <th>Accuracy<br>/Specification</th>
+<!--                                       <th>Charges</th>-->
+                                       <th>Accessories Details</th>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in quo.instrument.all %}
+                                       <tr>
+                                          <td>{{forloop.counter}}</td>
+<!--                                          <td>{{item.job_no}}</td>-->
+                                          <td>{{item.instrument.instrument_name}}</td>
+                                          <td>{{item.make_model}}</td>
+                                          <td>{{item.mfrno}}</td>
+                                          <td>{{item.partyID}}</td>
+                                          <td>{{item.range}}</td>
+                                          <td>{{item.least_count}}</td>
+                                          <td>{{item.accuracy}}</td>
+                                          <td>{{item.accessories}}</td>
+                                       </tr>
+                                       {% endfor %}
+
+                                    </tbody>
+                                 </table>
+                                 <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top: 10px;">
+                                    <tr>
+
+                                       <td width="100%" style="padding:15px;">
+                                          <p align="left" class="info"><span style="border-bottom: 1px solid #000;">Decision Rule</span> : {{quo.decision_rule}}</p>
+                                          <p align="left"class="info"><span style="border-bottom: 1px solid #000;">Note 1</span> : Decision Rule if applicable : Statement of compliance is based on manufacturer specified limit only</p>
+                                          <p align="left" class="info"><span style="border-bottom: 1px solid #000;">Note 2</span> : Decision Rule if not applicable : Statement of compliance is not a part of calibration certificate.</p>
+                                          <p align="left" class="info"><span style="border-bottom: 1px solid #000;">Note 3</span> : I have read and understand all the terms and condition mentioned below, and I agreed with all points.</p>
+                                          <p align="left" class="info">Validity of calibration required <b> {{quo.validity_of_calibration}}</b></p>
+                                          <p align="left" class="info">Special Instructions : <b>{{quo.special_instructions}}</b></p>
+                                          <!-- <p align="left" class="info">Declarations : I have read and understand all the terms and condition mentioned in back page, and I agreed with all the points. </p> -->
+
+                                          <table style="width: 100%;">
+                                            <tr style="width:100%">
+                                              <td  style="width:50%"><p class="info">Expected date of delivery : {{quo.expected_date| date:"j/F/Y"}}</p></td>
+                                              <td  style="width:50%">  <p class="info">Customer Signature: __________</p></td>
+
+                                            </tr>
+                                          </table>
+                                       </td>
+<!--
+                                       <td style="width: 50%;padding:10px">
+                                          <table>
+                                              <tr>
+                                                 <p><b>For Office Use Only</b></p>
+                                                  <p>Assiging <span><b>{{quo.expected_date| date:"j/F/Y"}} </b></span>
+                                                <p>SRF prepared By <span>{{request.user.username}}</span>&nbsp;&nbsp;&nbsp;&nbsp; Reviewed By <span>__________</span></p>
+                                              </tr>
+                                          </table>
+                                       </td> -->
+                                    </tr>
+                                 </table>
+                              </div>
+                              <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                            <tr>
+                                <td><h4 align="center" style="margin-top: 25px;">General Information for Customer(s)</h4></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <p align="left" class="info">1. The entire item submitted for calibration is being checked for physical damage and ON/OFF checking. But further during calibration if found any internally damage or not working as per norms or specs then PMMPL is not responsible for these condition and same working condition will be informed to customer</p>
+                                    <p align="left"class="info">2. Type/ Model/ Manufacturer S.No. which are embossed/ engraved on equipment will only be reported in certificate.</p>
+                                    <p align="left" class="info">3. Customer has to provide the specs/ Manufacturer manual with equipment if necessary.</p>
+                                    <p align="left" class="info">4. Leads and probes submitted by customer will have to be mentioned in SRF otherwise PMMPL is not responsible for the misplacement or theft.</p>
+                                    <p align="left" class="info">5. Calibration charges are payable in advance through DD/ Cheque/ NEFT drawn in favour of Parshar Micro Measurement Pvt. Ltd. Payable at Noida.</p>
+                                    <p align="left" class="info">6. All possible care will be taken in handling of equipment, but the risk of damage in transit, calibration or due to natural calamity shall be borne by the customer.</p>
+                                    <p align="left" class="info">7. Calibration certificate is not be used for any legal purpose / and shall not be produced in the court of law.</p>
+                                    <!-- <p align="left" class="info">8. After calibration is not be used for any legal purpose/ and shall not be produced in the court of law.</p> -->
+                                    <p align="left" class="info">8. If customer requires duplicate copy of calibration certificate he has to pay extra charge.</p>
+                                    <p align="left" class="info">9. Feedback form provided with calibration certificate have submit back to Pmm.</p>
+                                    <p align="left" class="info">10. In case of ON-SITE calibration customer has to ensure following :</p>
+                                    <p align="left" class="info">(a) To provide safe and secure place for storing our calibration standards.</p>
+                                    <p align="left"class="info">(b) To make arrangement for accommodation of engineers deputed to execute work of calibration.</p>
+
+                                </td>
+                            </tr>
+
+                      </table>
+
+                           </td>
+                        </tr>
+                     </table>
+                  </td>
+               </tr>
+            </table>
+         </div>
+
+      </center>
+   </body>
+</html>

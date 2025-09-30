@@ -1,0 +1,1217 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Analyzer</title>
+    <style>
+    h1{
+    color: #2e5b5f;
+}
+    body,div,table,thead,tbody,tfoot,tr,th,td,p { font-family:"Arial"; font-size:small }
+      .header, .header-space,.footer2,
+      .footer, .footer-space {
+        height: 120px;
+      }
+      .header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        /* border-bottom: 1px solid black; */
+        background: #fff;
+      }
+      .footer {
+          position: fixed;
+        bottom: 0;
+        width: 100%;
+
+        background: #fff;
+
+      }
+      .footer2 {
+        position: fixed;
+        bottom:80px;
+        width: 100%;
+
+      }
+
+      * {
+          -webkit-print-color-adjust: exact !important;   /* Chrome, Safari */
+          color-adjust: exact !important;                 /*Firefox*/
+      }
+      @page {
+        margin: 2mm;
+
+      }
+      h5{
+          font-size: 10px;
+          color: #2e5b5f;
+      }
+      h2{
+          color: #2e5b5f;
+      }
+      h3{
+          color: #2e5b5f;
+      }
+      h4{
+          color: #2e5b5f;
+      }
+      p{
+          margin-top: -1px;
+          font-size: 7px;
+          color: #2e5b5f;
+          margin-bottom: 2px;
+      }
+      .para{
+          margin-top: -1px;
+          font-size: 10px;
+          color: #2e5b5f;
+          margin-bottom: 1px;
+          text-align: center;
+      }
+      .bg1{
+          background-image: url('{% static "img/certificate/Top03.jpg" %}');
+          background-size:cover;
+          position: fixed;
+          background-position: center;
+
+          background-color: #ffff;
+          top: 0;
+          width: 100%;
+          height: 125px;
+          margin-bottom: 20px;
+      }
+      .bg2{
+          background-image: url('{% static "img/certificate/bottom01.jpg" %}');
+          background-size:cover;
+          position: fixed;
+          background-color: #ffff;
+          bottom: 0;
+          background-position: center;
+          /* border-bottom: 1px solid #2e5b5f; */
+          /* width: 100%; */
+          height: 125px;
+      }
+      .bg3{
+
+          background-image :url('{% static "img/certificate/mid06.jpg" %}');
+          background-size:cover;
+          background-position: center;
+          height: 100%;
+          background-repeat: repeat-x;
+          /* border-bottom: 2px solid #2e5b5f; */
+          /* position: fixed; */
+          /* background-color: #ffff;
+          left: 0px;
+          right: 0px; */
+      }
+
+      .content{
+          margin-left: auto;
+          margin-right: auto;
+      }
+    </style>
+</head>
+<body onload="window.print();">
+  <table class="bg3">
+      <thead><tr><td>
+        <div class="header-space">&nbsp;</div>
+      </td></tr></thead>
+      <tbody><tr><td>
+        <div class="content">
+
+          <table cellspacing="0" style="width: 100% ; margin-left:9%; display:block; margin-right:auto;" border="0">
+              <colgroup width="29"></colgroup>
+              <colgroup width="30"></colgroup>
+              <colgroup width="54"></colgroup>
+              <colgroup width="22"></colgroup>
+              <colgroup width="15"></colgroup>
+              <colgroup width="27"></colgroup>
+              <colgroup width="37"></colgroup>
+              <colgroup width="15"></colgroup>
+              <colgroup width="26"></colgroup>
+              <colgroup width="25"></colgroup>
+              <colgroup width="37"></colgroup>
+              <colgroup width="30"></colgroup>
+              <colgroup width="15"></colgroup>
+              <colgroup width="35"></colgroup>
+              <colgroup width="26"></colgroup>
+              <colgroup width="22"></colgroup>
+              <colgroup width="21"></colgroup>
+              <colgroup width="60"></colgroup>
+              <colgroup width="32"></colgroup>
+              <colgroup width="29"></colgroup>
+              <colgroup width="21"></colgroup>
+              <colgroup width="19"></colgroup>
+              <colgroup width="52"></colgroup>
+              <colgroup width="40"></colgroup>
+              <colgroup width="23"></colgroup>
+              <colgroup width="10"></colgroup>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=22 height="22" align="left" valign=middle><b><font size=3 color="#000000">ULR - CC279521000001846F</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center"><b><font color="#000000">Page 1 of 2</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=17 height="18" align="left"><b><font color="#000000">Certificate Number : PMM|{{certi.draft.cal_observation_number}}</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left"><b><font color="#000000">UUC Received on</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 height="17" align="left"><b><font color="#000000">Calibrated For</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=13 align="left"><font color="#000000">M/s. {{certi.draft.parent_srf.srfIt.first.customer}} </font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left"><b><font color="#000000">Calibrated on</font></b></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 height="17" align="center"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=13 align="left"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left"><b><font color="#000000">Valid Upto</font></b></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 height="18" align="center"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=13 align="left"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left"><b><font color="#000000">Cert. Issue Date</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="24" align="center" valign=middle><b><font color="#000000">Description of Equipments</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000" colspan=6 height="37" align="left" valign=middle><b><font color="#000000">Nomenclature</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.instrument_name}}</font></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left" valign=middle><b><font color="#000000">Accuracy/Class</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">As Per Manual</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=6 height="23" align="left" valign=middle><b><font color="#000000">Range</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.size}}</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left" valign=middle><b><font color="#000000">Condition of UUC</font></b></td>
+                  <td style="border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.uuc_condtion}}</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=6 height="17" align="left" valign=middle><b><font color="#000000">Resolution / Least Count</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.lc_resolution}}</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left" valign=middle><b><font color="#000000">Serial No.</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.serial_no}}</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=6 height="17" align="left" valign=middle><b><font color="#000000">Make &amp; Model No.</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.make}}</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left" valign=middle><b><font color="#000000">Party ID Mark No.</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.id_mark}}</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=6 height="18" align="left" valign=middle><b><font color="#000000">Material / Type</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="left" valign=middle sdnum="1033;0;0"><font color="#000000">{{certi.draft.uucForCalibration.material_type}}</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="left" valign=middle><b><font color="#000000">Location</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">--------</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="26" align="center" valign=middle><b><font color="#000000">Master Equipment / Standard Used</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="38" align="left" valign=middle><b><font color="#000000">Sr.No.</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" valign=middle><b><font color="#000000">Nomenclature</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" valign=middle><b><font color="#000000">Make &amp; Model</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" valign=middle><b><font color="#000000">Serial No. /                        I/D Mark</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="center" valign=middle><b><font color="#000000">Calibrated From</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="center" valign=middle><b><font color="#000000">Certificate No.</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" valign=middle><b><font color="#000000">Due Date of Calibration</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="45" align="center" valign=middle sdval="1" sdnum="1033;"><font color="#000000">1</font></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.instrument_name}}</font></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.make}} </font></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.serial_no}}</font></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="center" valign=middle><font color="#000000">{{certi.draft.location}}</font></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=5 align="center" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.procedure_master.master_equipment.first.cert_no}}</font></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" valign=middle sdnum="1033;0;M/D/YYYY"><font color="#000000">1{{certi.draft.uucForCalibration.procedure_master.master_equipment.first.cert_no}}</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000" colspan=26 height="18" align="left"><font color="#000000">The Reference Standard having National traceability through unbroken chain of calibrations.</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 height="22" align="left" valign=middle><b><font color="#000000">Calibration Performed at</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">{{certi.draft.calibration_performed_at}}</font></td>
+                  <td style="border-top: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="left" valign=middle><b><font color="#000000">Environmental </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">Temperature = {{certi.draft.uucForCalibration.procedure_master.environmental_condition_temp}}</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 height="22" align="left" valign=middle><b><font color="#000000">Calibration Procedure No.</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.procedure_master.section_no}}</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="left" valign=middle><b><font color="#000000">Condition(s)</font></b></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">Humidity = {{certi.draft.uucForCalibration.procedure_master.environmental_condition_humidity}}</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 height="21" align="left" valign=middle><b><font color="#000000">Reference Standard / Guideline</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="left" valign=middle><font color="#000000">{{certi.draft.uucForCalibration.procedure_master.ref_standard}}</font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="left" valign=middle><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=7 align="center" valign=middle><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="27" align="left" valign=middle><b><font color="#000000">Electrotechnical Calibration</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="22" align="center" valign=middle><b><font color="#000000">CALIBRATION RESULTS (AC Voltage) (At 50 Hz)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><b><font color="#000000">Sr.</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">Nominal Value </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=9 align="center" sdnum="1033;0;0"><b><font color="#000000">Actual Observed Value in UUC (in Volt)</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="center" sdnum="1033;0;0.0"><b><font color="#000000">Error (in Volt)</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">± Uncertainty in </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="20" align="center"><b><font color="#000000">No.</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">in Std. (in Volt)</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">Measurement (in %)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="1" sdnum="1033;"><font color="#000000">1</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="1" sdnum="1033;0;0.000"><font color="#000000">1.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="1.002" sdnum="1033;0;0.000"><font color="#000000">1.002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="1.001" sdnum="1033;0;0.000"><font color="#000000">1.001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="1.004" sdnum="1033;0;0.000"><font color="#000000">1.004</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.002" sdnum="1033;0;0.000"><font color="#000000">0.002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.00099999999999989" sdnum="1033;0;0.000"><font color="#000000">0.001</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.004" sdnum="1033;0;0.000"><font color="#000000">0.004</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.07" sdnum="1033;0;0.00"><font color="#000000">0.07</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="2" sdnum="1033;"><font color="#000000">2</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="10" sdnum="1033;0;0.000"><font color="#000000">10.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="10.001" sdnum="1033;0;0.000"><font color="#000000">10.001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="9.999" sdnum="1033;0;0.000"><font color="#000000">9.999</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="9.998" sdnum="1033;0;0.000"><font color="#000000">9.998</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.000999999999999446" sdnum="1033;0;0.000"><font color="#000000">0.001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="-0.000999999999999446" sdnum="1033;0;0.000"><font color="#000000">-0.001</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.00200000000000067" sdnum="1033;0;0.000"><font color="#000000">-0.002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.04" sdnum="1033;0;0.00"><font color="#000000">0.04</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="3" sdnum="1033;"><font color="#000000">3</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="100" sdnum="1033;0;0.000"><font color="#000000">100.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="99.939" sdnum="1033;0;0.000"><font color="#000000">99.939</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="99.918" sdnum="1033;0;0.000"><font color="#000000">99.918</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="99.907" sdnum="1033;0;0.000"><font color="#000000">99.907</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.0610000000000071" sdnum="1033;0;0.000"><font color="#000000">-0.061</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="-0.0819999999999936" sdnum="1033;0;0.000"><font color="#000000">-0.082</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.0930000000000035" sdnum="1033;0;0.000"><font color="#000000">-0.093</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.04" sdnum="1033;0;0.00"><font color="#000000">0.04</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="4" sdnum="1033;"><font color="#000000">4</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="300" sdnum="1033;0;0.00"><font color="#000000">300.00</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="299.89" sdnum="1033;0;0.00"><font color="#000000">299.89</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="299.74" sdnum="1033;0;0.00"><font color="#000000">299.74</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="299.64" sdnum="1033;0;0.00"><font color="#000000">299.64</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.110000000000014" sdnum="1033;0;0.00"><font color="#000000">-0.11</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="-0.259999999999991" sdnum="1033;0;0.00"><font color="#000000">-0.26</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.360000000000014" sdnum="1033;0;0.00"><font color="#000000">-0.36</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.04" sdnum="1033;0;0.00"><font color="#000000">0.04</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="5" sdnum="1033;"><font color="#000000">5</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="590" sdnum="1033;0;0.00"><font color="#000000">590.00</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="589.51" sdnum="1033;0;0.00"><font color="#000000">589.51</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="589.41" sdnum="1033;0;0.00"><font color="#000000">589.41</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="589.23" sdnum="1033;0;0.00"><font color="#000000">589.23</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.490000000000009" sdnum="1033;0;0.00"><font color="#000000">-0.49</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="-0.590000000000032" sdnum="1033;0;0.00"><font color="#000000">-0.59</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.769999999999982" sdnum="1033;0;0.00"><font color="#000000">-0.77</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.06" sdnum="1033;0;0.00"><font color="#000000">0.06</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td colspan=26 height="17" align="left"><font color="#000000">UUC :- Unit Under Calibration</font></td>
+                  </tr>
+              <tr>
+                  <td height="17" colspan="20" align="left"><font color="#000000">Std.:-Standard Instrument</font></td>
+
+              </tr>
+              <tr>
+                  <td height="17" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="18" align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left" colspan="15"><font color="#000000">Calibrated By : Ravinder Yadav</font></td>
+
+                  <td align="left" colspan="20"><font color="#000000">Approved By : Jai Prakash</font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left" colspan="15"><font color="#000000">Designation   : Calibration Engineer</font></td>
+
+                  <td align="left" colspan="20 "><font color="#000000">Designation  : Tech. Manager / Auth. Sign.</font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+                  <td align="center" sdnum="1033;0;0.00000"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td height="18" align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+                  <td align="left"><font color="#000000"><br></font></td>
+              </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=17 height="18" align="left"><b><font color="#000000">Certificate Number : PMM/</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=9 align="center"><b><font color="#000000">Page 2 of 2</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="22" align="center" valign=middle><b><font color="#000000">CALIBRATION RESULTS (AC Current) (At 50 Hz)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><b><font color="#000000">Sr.</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">Nominal Value </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=9 align="center" sdnum="1033;0;0"><b><font color="#000000">Actual Observed Value in UUC (in Amp.) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="center" sdnum="1033;0;0.0"><b><font color="#000000">Error (in Amp.) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">± Uncertainty in </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="20" align="center"><b><font color="#000000">No.</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">in Std. (in Amp.) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">Measurement (in %)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="1" sdnum="1033;"><font color="#000000">1</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="1" sdnum="1033;0;0.000"><font color="#000000">1.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="1.001" sdnum="1033;0;0.000"><font color="#000000">1.001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="1" sdnum="1033;0;0.000"><font color="#000000">1.000</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="1.002" sdnum="1033;0;0.000"><font color="#000000">1.002</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.00099999999999989" sdnum="1033;0;0.000"><font color="#000000">0.001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0" sdnum="1033;0;0.000"><font color="#000000">0.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.002" sdnum="1033;0;0.000"><font color="#000000">0.002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.1" sdnum="1033;0;0.00"><font color="#000000">0.10</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="2" sdnum="1033;"><font color="#000000">2</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="5" sdnum="1033;0;0.000"><font color="#000000">5.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="5.003" sdnum="1033;0;0.000"><font color="#000000">5.003</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="5.002" sdnum="1033;0;0.000"><font color="#000000">5.002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="5.003" sdnum="1033;0;0.000"><font color="#000000">5.003</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.00300000000000011" sdnum="1033;0;0.000"><font color="#000000">0.003</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.00199999999999978" sdnum="1033;0;0.000"><font color="#000000">0.002</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.00300000000000011" sdnum="1033;0;0.000"><font color="#000000">0.003</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.12" sdnum="1033;0;0.00"><font color="#000000">0.12</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="3" sdnum="1033;"><font color="#000000">3</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="10" sdnum="1033;0;0.000"><font color="#000000">10.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="10.008" sdnum="1033;0;0.000"><font color="#000000">10.008</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="10.007" sdnum="1033;0;0.000"><font color="#000000">10.007</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="10.008" sdnum="1033;0;0.000"><font color="#000000">10.008</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.00799999999999912" sdnum="1033;0;0.000"><font color="#000000">0.008</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.00699999999999967" sdnum="1033;0;0.000"><font color="#000000">0.007</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.00799999999999912" sdnum="1033;0;0.000"><font color="#000000">0.008</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.09" sdnum="1033;0;0.00"><font color="#000000">0.09</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="4" sdnum="1033;"><font color="#000000">4</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="15" sdnum="1033;0;0.000"><font color="#000000">15.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="15.014" sdnum="1033;0;0.000"><font color="#000000">15.014</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="15.018" sdnum="1033;0;0.000"><font color="#000000">15.018</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="15.015" sdnum="1033;0;0.000"><font color="#000000">15.015</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.0139999999999993" sdnum="1033;0;0.000"><font color="#000000">0.014</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.0180000000000007" sdnum="1033;0;0.000"><font color="#000000">0.018</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.0150000000000006" sdnum="1033;0;0.000"><font color="#000000">0.015</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.18" sdnum="1033;0;0.00"><font color="#000000">0.18</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="5" sdnum="1033;"><font color="#000000">5</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="20" sdnum="1033;0;0.000"><font color="#000000">20.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="20.023" sdnum="1033;0;0.000"><font color="#000000">20.023</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="20.026" sdnum="1033;0;0.000"><font color="#000000">20.026</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="20.024" sdnum="1033;0;0.000"><font color="#000000">20.024</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.0229999999999997" sdnum="1033;0;0.000"><font color="#000000">0.023</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.0259999999999998" sdnum="1033;0;0.000"><font color="#000000">0.026</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.0240000000000009" sdnum="1033;0;0.000"><font color="#000000">0.024</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.17" sdnum="1033;0;0.00"><font color="#000000">0.17</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="22" align="center" valign=middle><b><font color="#000000">CALIBRATION RESULTS (AC Power) (At 50 Hz)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><b><font color="#000000">Sr.</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">Nominal Value </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=9 align="center" sdnum="1033;0;0"><b><font color="#000000">Actual Observed Value in UUC (in Watt) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="center" sdnum="1033;0;0.0"><b><font color="#000000">Error (in Watt) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">± Uncertainty in </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="20" align="center"><b><font color="#000000">No.</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">in Std. (in Watt) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">Measurement (in %)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="1" sdnum="1033;"><font color="#000000">1</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="1" sdnum="1033;0;0.000"><font color="#000000">1.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="1.001" sdnum="1033;0;0.000"><font color="#000000">1.001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="1.002" sdnum="1033;0;0.000"><font color="#000000">1.002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="1" sdnum="1033;0;0.000"><font color="#000000">1.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.00099999999999989" sdnum="1033;0;0.000"><font color="#000000">0.001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.002" sdnum="1033;0;0.000"><font color="#000000">0.002</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0" sdnum="1033;0;0.000"><font color="#000000">0.000</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.23" sdnum="1033;0;0.00"><font color="#000000">0.23</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="2" sdnum="1033;"><font color="#000000">2</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="10" sdnum="1033;0;0.000"><font color="#000000">10.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="10.003" sdnum="1033;0;0.000"><font color="#000000">10.003</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="10.003" sdnum="1033;0;0.000"><font color="#000000">10.003</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="10.001" sdnum="1033;0;0.000"><font color="#000000">10.001</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.00300000000000011" sdnum="1033;0;0.000"><font color="#000000">0.003</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.00300000000000011" sdnum="1033;0;0.000"><font color="#000000">0.003</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.000999999999999446" sdnum="1033;0;0.000"><font color="#000000">0.001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.21" sdnum="1033;0;0.00"><font color="#000000">0.21</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="3" sdnum="1033;"><font color="#000000">3</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="100" sdnum="1033;0;0.0"><font color="#000000">100.0</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="100.2" sdnum="1033;0;0.0"><font color="#000000">100.2</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="100.3" sdnum="1033;0;0.0"><font color="#000000">100.3</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="100.2" sdnum="1033;0;0.0"><font color="#000000">100.2</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.200000000000003" sdnum="1033;0;0.0"><font color="#000000">0.2</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.299999999999997" sdnum="1033;0;0.0"><font color="#000000">0.3</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.200000000000003" sdnum="1033;0;0.0"><font color="#000000">0.2</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.2" sdnum="1033;0;0.00"><font color="#000000">0.20</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="4" sdnum="1033;"><font color="#000000">4</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="500" sdnum="1033;0;0.0"><font color="#000000">500.0</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="500.5" sdnum="1033;0;0.0"><font color="#000000">500.5</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="500.7" sdnum="1033;0;0.0"><font color="#000000">500.7</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="500.4" sdnum="1033;0;0.0"><font color="#000000">500.4</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.5" sdnum="1033;0;0.0"><font color="#000000">0.5</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.699999999999989" sdnum="1033;0;0.0"><font color="#000000">0.7</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.399999999999977" sdnum="1033;0;0.0"><font color="#000000">0.4</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.2" sdnum="1033;0;0.00"><font color="#000000">0.20</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="5" sdnum="1033;"><font color="#000000">5</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="1000" sdnum="1033;0;0.0"><font color="#000000">1000.0</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000">1.0017 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000">1.0020 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000">1.0011 k</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000">0.0017 k</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><font color="#000000">0.0020 k</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000">0.0011 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.2" sdnum="1033;0;0.00"><font color="#000000">0.20</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="6" sdnum="1033;"><font color="#000000">6</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="5000" sdnum="1033;0;0"><font color="#000000">5000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">5.0038 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">5.0045 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">5.0027 k</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">0.0038 k</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0"><font color="#000000">0.0045 k</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">0.0027 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.2" sdnum="1033;0;0.00"><font color="#000000">0.20</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center" sdval="7" sdnum="1033;"><font color="#000000">7</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="12000" sdnum="1033;0;0"><font color="#000000">12000</font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">12.005 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">12.006 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">12.004 k</font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">0.005 k</font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0"><font color="#000000">0.006 k</font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><font color="#000000">0.004 k</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.2" sdnum="1033;0;0.00"><font color="#000000">0.20</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="22" align="center" valign=middle><b><font color="#000000">CALIBRATION RESULTS (Power Factor) </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><b><font color="#000000">Sr.</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">Nominal Value </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=9 align="center" sdnum="1033;0;0"><b><font color="#000000">Actual Observed Value in UUC (in Lag) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="center" sdnum="1033;0;0.0"><b><font color="#000000">Error (in Lag) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">± Uncertainty in </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="20" align="center"><b><font color="#000000">No.</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">in Std. (in Lag) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">Measurement (in %)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="1" sdnum="1033;"><font color="#000000">1</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="0.5" sdnum="1033;0;0.000"><font color="#000000">0.500</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.4999" sdnum="1033;0;0.0000"><font color="#000000">0.4999</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.5002" sdnum="1033;0;0.0000"><font color="#000000">0.5002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.5001" sdnum="1033;0;0.0000"><font color="#000000">0.5001</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.000099999999999989" sdnum="1033;0;0.0000"><font color="#000000">-0.0001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.000199999999999978" sdnum="1033;0;0.0000"><font color="#000000">0.0002</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.000099999999999989" sdnum="1033;0;0.0000"><font color="#000000">0.0001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.0026" sdnum="1033;0;0.0000"><font color="#000000">0.0026</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="2" sdnum="1033;"><font color="#000000">2</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="0.8" sdnum="1033;0;0.000"><font color="#000000">0.800</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.7998" sdnum="1033;0;0.0000"><font color="#000000">0.7998</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.8003" sdnum="1033;0;0.0000"><font color="#000000">0.8003</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.8002" sdnum="1033;0;0.0000"><font color="#000000">0.8002</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.000200000000000089" sdnum="1033;0;0.0000"><font color="#000000">-0.0002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0.000299999999999967" sdnum="1033;0;0.0000"><font color="#000000">0.0003</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.000199999999999978" sdnum="1033;0;0.0000"><font color="#000000">0.0002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.001" sdnum="1033;0;0.000"><font color="#000000">0.001</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="22" align="center" valign=middle><b><font color="#000000">CALIBRATION RESULTS (Power Factor) </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><b><font color="#000000">Sr.</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">Nominal Value </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=9 align="center" sdnum="1033;0;0"><b><font color="#000000">Actual Observed Value in UUC (in Lead) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="center" sdnum="1033;0;0.0"><b><font color="#000000">Error (in Lead) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">± Uncertainty in </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="20" align="center"><b><font color="#000000">No.</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">in Std. (in Lead) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">Measurement (in %)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="1" sdnum="1033;"><font color="#000000">1</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="0.5" sdnum="1033;0;0.000"><font color="#000000">0.500</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.5001" sdnum="1033;0;0.0000"><font color="#000000">0.5001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.4999" sdnum="1033;0;0.0000"><font color="#000000">0.4999</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.5" sdnum="1033;0;0.0000"><font color="#000000">0.5000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.000099999999999989" sdnum="1033;0;0.0000"><font color="#000000">0.0001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="-0.000099999999999989" sdnum="1033;0;0.0000"><font color="#000000">-0.0001</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0" sdnum="1033;0;0.0000"><font color="#000000">0.0000</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.0026" sdnum="1033;0;0.0000"><font color="#000000">0.0026</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="2" sdnum="1033;"><font color="#000000">2</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="0.8" sdnum="1033;0;0.000"><font color="#000000">0.800</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.8002" sdnum="1033;0;0.0000"><font color="#000000">0.8002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.7998" sdnum="1033;0;0.0000"><font color="#000000">0.7998</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.7999" sdnum="1033;0;0.0000"><font color="#000000">0.7999</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.000199999999999978" sdnum="1033;0;0.0000"><font color="#000000">0.0002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="-0.000200000000000089" sdnum="1033;0;0.0000"><font color="#000000">-0.0002</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.000099999999999989" sdnum="1033;0;0.0000"><font color="#000000">-0.0001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.001" sdnum="1033;0;0.000"><font color="#000000">0.001</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=26 height="22" align="center" valign=middle><b><font color="#000000">CALIBRATION RESULTS (Power Factor) </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><b><font color="#000000">Sr.</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">Nominal Value </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=9 align="center" sdnum="1033;0;0"><b><font color="#000000">Actual Observed Value in UUC (in PF) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=8 align="center" sdnum="1033;0;0.0"><b><font color="#000000">Error (in PF) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">± Uncertainty in </font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="20" align="center"><b><font color="#000000">No.</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0"><b><font color="#000000">in Std. (in PF) </font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH1</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><b><font color="#000000">PH2</font></b></td>
+                  <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0"><b><font color="#000000">PH3</font></b></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><b><font color="#000000">Measurement (in %)</font></b></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.000"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0000"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0000"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0000"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0000"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0000"><font color="#000000"><br></font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0000"><font color="#000000"><br></font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.0000"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="center" sdval="1" sdnum="1033;"><font color="#000000">1</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdval="1" sdnum="1033;0;0.000"><font color="#000000">1.000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="0.9999" sdnum="1033;0;0.0000"><font color="#000000">0.9999</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="1" sdnum="1033;0;0.0000"><font color="#000000">1.0000</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=3 align="center" sdval="0.9998" sdnum="1033;0;0.0000"><font color="#000000">0.9998</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.000099999999999989" sdnum="1033;0;0.0000"><font color="#000000">-0.0001</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=2 align="center" sdval="0" sdnum="1033;0;0.0000"><font color="#000000">0.0000</font></td>
+                  <td style="border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdval="-0.000199999999999978" sdnum="1033;0;0.0000"><font color="#000000">-0.0002</font></td>
+                  <td style="border-right: 1px solid #000000" colspan=4 align="center" sdval="0.0006" sdnum="1033;0;0.0000"><font color="#000000">0.0006</font></td>
+                  </tr>
+              <tr>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="18" align="center"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" sdnum="1033;0;0.0"><font color="#000000"><br></font></td>
+                  <td style="border-bottom: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" sdnum="1033;0;0.00"><font color="#000000"><br></font></td>
+                  </tr>
+              <tr>
+                  <td colspan=26 height="17" align="left"><font color="#000000">UUC :- Unit Under Calibration</font></td>
+                  </tr>
+              <tr>
+                  <td height="17" align="left" colspan="20"><font color="#000000">Std.:-Standard Instrument</font></td>
+
+              </tr>
+              <tr>
+                  <td height="17" align="left" colspan="20"><font color="#000000" >Uncertainty of Measurement (at approx 95% Confidence Level with Coverage factor k = 2) </font></td>
+
+              </tr>
+              <tr>
+                  <td height="17" align="left" colspan="15"><font color="#000000">Calibrated By : Ravinder Yadav</font></td>
+
+                  <td align="left" colspan="20"><font color="#000000">Approved By : Jai Prakash</font></td>
+              </tr>
+              <tr>
+                  <td height="17" align="left" colspan="15"><font color="#000000">Designation   : Calibration Engineer</font></td>
+
+                  <td align="left" colspan="20 "><font color="#000000">Designation  : Tech. Manager / Auth. Sign.</font></td>
+              </tr>
+
+
+    </table>
+
+        </div>
+      </td></tr></tbody>
+      <tfoot><tr><td>
+        <div class="footer-space">&nbsp;</div>
+      </td></tr></tfoot>
+    </table>
+      <div class="header bg1">
+        <table style="width:100%;padding: 12px;text-align: center;">
+            <tr>
+             <td width="20%"><img src="{% static 'img/certificate/Logo01.jpg' %}" style="width: 75px;height: 65px;margin-left: 22%;margin-top: 10px;">
+             </td>
+             <td style="width: 60%;">
+                 <table style="margin-left:auto;margin-right:auto;">
+                     <tr>
+                        <td width="100%"> <h1 style="text-align: center; margin-bottom: -20px; margin-top: 28px;">Parashar Micro Measurement Pvt. Ltd.</h1>
+                         <h5 style="text-align: center;margin-bottom: -17px;">B-59, SECTOR- 64, NOIDA,(U.P) 201 307, India</h5>
+                         <h5 style="text-align: center;margin-bottom: -17px;">PH. 0120-4252360, Email : pmmpl.india@gmail.com</h5>
+                         <h5 style="text-align: center;margin-bottom: -17px;">Website: www.pmmpl.in, www.parashar.info</h5>
+                         <h5 style="text-align: center;margin-bottom: -17px;">(NABL ACCREDITED LABRORATORY)</h5>
+                         <h4><i><u>Calibration Certificate</u></i></h4>
+                       </td>
+                       <!-- <td><img src="logo2.png" style="width: 80px;height: 80px;"></td> -->
+                     </tr>
+                 </table>
+             </td>
+             <td style="width: 20%;margin-left: -30px ;"><img src="{% static 'img/certificate/logo2.png' %}" style="width: 52px;margin-right: 102px;
+                margin-top: 10px;"></td>
+            </tr>
+       </table>
+    </div>
+
+      <div class="footer bg2">
+               <table cellspacing="0" style="margin-left: 9%;">
+                   <tr>
+                       <td style="width: 25%;">
+                           <table>
+                               <tr colspan="30"><font color="#000000">Calibrated By : Pankaj Yadav</font></tr><br>
+                               <tr colspan="30"><font color="#000000">Approved By : Jai Prakash</font></tr>
+                           </table>
+
+                       </td>
+                       <td style="width: 10%;">
+                               <img src="{% static 'img/certificate/qr.png' %}" style="width: 50px;height: 30px;margin-left: auto;margin-right: auto;">
+                           </td>
+                       <td style="width: 35%;margin-right: 20%;">
+                           <table>
+                               <tr colspan="50"><font color="#000000">Designation   : Calibration Engineer</font></tr><br>
+                               <tr colspan="50" ><font color="#000000">Designation  : Tech Manager / Auth. Sign.</font></tr>
+                           </table>
+
+                       </td>
+                   </tr>
+               </table>
+               <table><tr><i><p class="para" style="margin-top: 6px;">Conditions : 1. This certificate refers only to the particular item submitted for calibration.</p></i></tr>
+                   <tr><i><p class="para">2. This calibration result reported in this certificate are valid at the time of and under stated conditions of measurement.</p></i></tr>
+                   <tr><i><p class="para">3. This particular certificate can not be reproduced except in full, without prior permission of chief executive officer of the lab. </p></i></tr>
+               </table>
+             </div>
+
+</body>
+</html>

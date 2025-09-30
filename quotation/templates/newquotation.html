@@ -1,0 +1,937 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<style>
+    table { width: 70%; }
+    table, th, td { border: solid 1px #DDD;
+        border-collapse: collapse; padding: 2px 3px; text-align: center;
+    }
+</style>
+<div class="content">
+
+       <div class="container-fluid">
+         <div class="row">
+
+           <!-- <div class="col-md-4 col-12 mr-auto ml-auto"> -->
+
+              <!-- end col-md-12 -->
+           <!-- </div> -->
+
+
+           <div class="col-md-11 col-12 mr-auto ml-auto">
+             <form method="POST">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Add New Quotation Here</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.ref_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.account|as_crispy_field }}
+
+                   </div>
+                   </div>
+
+
+
+                                      <div class="col-sm-4">
+                                      <div class="form-group" id="coolAddress">
+
+                                        <label for="sel1">Calibration Address</label>
+                <select class="form-control" id="sel1">
+                  <option>------</option>
+
+                </select>
+
+                                      </div>
+                                      </div>
+
+
+
+
+                  <!-- <div class="ms-3">
+                    <div class="numbers">
+                      <h6 class="mb-1 text-dark text-sm">Instrument Name</h6>
+                      <span class="text-sm">{{ quolist.account.calibration_address }}</span>
+                    </div>
+                  </div> -->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.work_date|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+<!--
+                   <div class="col-sm-6">
+                   <div class="form-group", id="contact_person">
+                     {{ form.contact_name|as_crispy_field }}
+
+                   </div>
+                   </div> -->
+
+                   <div class="col-md-12">
+
+                     <div class="card-body ">
+                                       <div class="well clearfix">
+                                           <a class="btn pull-left add-new-record btn-danger text-white" data-added="0">Add New Instrument</a>
+                                          <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>
+                                        </div>
+
+
+                                          <table class="table table-bordered" id="tbl_posts">
+                                            <thead>
+                                              <tr>
+                                                <th>S.No.</th>
+                                                <th>Item Name</th>
+                                                <th >Qty(Units)</th>
+                                                <th>Unit Price</th>
+                                                <th>Total Price</th>
+                                                <th>Action</th>
+                                              </tr>
+                                            </thead>
+                                            <tfoot>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">SUBTOTAL</td>
+                             <td><input type="number" disabled class="subTotal form-control" value=0> </input></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="1" input type="text">Discount</td>
+                             <td><input type="number"  class="discT form-control" value=0> </input></td>
+                           <td><input type="number" disabled class="discedT form-control" value=0> </input></td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">Conveyance Charges</td>
+                             <td><input type="text" class="abc form-control" value=0> </input></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">Total Amount</td>
+                             <td><input type="number" disabled class="Tamount form-control" value=0> </input></td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">GST 18%</td>
+                             <td><input type="number" disabled class="gstT form-control" value=0> </input></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">GRAND TOTAL</td>
+                             <td><input type="number" disabled class="grandT form-control" value=0> </input></td>
+                        </tr>
+                    </tfoot>
+                                            <tbody id="tbl_posts_body">
+
+                                              <tr id="rec-{{forloop.counter}}" class="item sumT ">
+                                                <td><span class="sn">1</span>.</td>
+                                                <td class="instr instrumentE" width="35%">
+
+                                                  <select name="itemName" type="select" class="selectpicker form-control wo_uuc bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+                                                    {% for item in ints %}
+                                                        <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                        {% endfor %}
+                                                      </select>
+
+                                                </td>
+                                                <td>
+                                                  {{form1.qty|as_crispy_field }}
+
+
+                                              </td>
+                                              <td>{{form1.unit_price|as_crispy_field}}</td>
+                                                 <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+
+
+                                                <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>
+                                              </tr>
+
+
+
+
+
+
+
+                                            </tbody>
+
+                                          </table>
+
+                                          <div class="row">
+                                             <div class="col-sm-12">
+                                                <div class="form-group bmd-form-group">
+                                                   <div id="div_id_remarks" class="control-group">
+                                                      <label for="id_remarks" class="control-label ">
+                                                      Remarks
+                                                      </label>
+                                                      <div class="controls">
+                                                         <textarea name="remarks" cols="40" rows="10" class="form-control textarea" id="id_remarks"></textarea>
+                                                      </div>
+                                                   </div>
+                                                </div>
+                                             </div>
+
+                                          </div>
+                                        </div>
+
+                                        <div style="display:none;">
+                                          <table id="sample_table">
+                                            <tr id="" class="sumT">
+                                             <td><span class="sn"></span>.</td>
+                                             <td>  <select name="itemName" type="select" class="form-select wo_uuc  form-control bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+
+                                                 {% for item in ints %}
+                                                     <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                     {% endfor %}
+                                                   </select>
+
+                                                 </td>
+                                             <td>{{form1.qty|as_crispy_field}}</td>
+                                             <td>{{form1.unit_price|as_crispy_field}}</td>
+                                                 <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+                                             <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                                              </tr>
+
+                                         </table>
+                                        </div>
+
+                                        <div style="display:none;">
+                                          <table id="sample_table2">
+
+                                              <tr id="" class="sumTT instrumentE ">
+                                               <td><span class="sn"></span>.</td>
+                                               <td class="rahul">
+                                                 <input type="text" class="instrumentE form-control" label="Instrument Name" > </input>
+                                                   </td>
+                                               <td>{{form1.qty|as_crispy_field}}</td>
+                                               <td>{{form1.unit_price|as_crispy_field}}</td>
+                                                   <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+                                               <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                                                </tr>
+                                         </table>
+                                        </div>
+                                      </div>
+
+
+
+
+
+                     </div>
+
+<!--
+ <div class="col-md-12">
+
+   <div class="card-body ">
+                     <div class="well clearfix">
+                        <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>
+                      </div>
+
+
+                        <table class="table table-bordered" id="tbl_posts">
+                          <thead>
+                            <tr>
+                              <th>S.No.</th>
+                              <th>Item Name</th>
+                              <th >Qty(Units)</th>
+                              <th>Unit Price</th>
+                              <th>Total Price</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+                          <tfoot>
+
+  </tfoot>
+                          <tbody id="tbl_posts_body">
+
+                            <tr id="rec-1" class="item">
+                              <td><span class="sn">1</span>.</td>
+                              <td class="instr" width="35%">
+
+                                <select name="itemName" type="select" class="selectpicker form-control wo_uuc bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+                                  {% for item in ints %}
+                                      <option value="{{ item.id }}">{{item}}</option>
+
+
+                                      {% endfor %}
+                                    </select>
+
+                              </td>
+                              <td>
+                                {{form1.qty|as_crispy_field }}
+
+
+                            </td>
+                            <td>{{form1.unit_price|as_crispy_field}}</td>
+                            <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+
+
+                              <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+                            </tr>
+
+
+
+
+
+
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div style="display:none;">
+                        <table id="sample_table">
+                          <tr id="" class="item">
+                           <td><span class="sn"></span>.</td>
+                           <td>  <select name="itemName" type="select" class="form-select wo_uuc  form-control bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+
+                               {% for item in ints %}
+                                   <option value="{{ item.id }}">{{item}}</option>
+
+
+                                   {% endfor %}
+                                 </select>
+
+                               </td>
+                           <td>{{form1.qty|as_crispy_field}}</td>
+                           <td>{{form1.unit_price|as_crispy_field}}</td>
+                         <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+                           <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                            </tr>
+                       </table>
+                      </div>
+
+
+                    </div> -->
+
+<div class="row">
+                     <!-- <div class=" col-md-6">
+                         <div class="form-group">
+                             <input type="text" class="form-control" id="form-input-col-xs-3" placeholder="Discount" />
+
+                         </div>
+                         </div>
+                         <div class=" col-md-6">
+                             <div class="form-group">
+                                 <input type="text" class="form-control" id="form-input-col-xs-3" placeholder="Total" />
+
+                             </div>
+                             </div> -->
+                             </div>
+                   <!-- <div class="col-sm-12">
+
+                     <div class="form-group">
+                       {{ form.comment|as_crispy_field }}
+                     </div>
+                   </div> -->
+
+
+
+                   </div>
+
+                   <!-- <div class="row"> -->
+                   <!-- </div> -->
+
+
+                 <div class="card-footer text-right">
+
+                   <button class="button" id="subMButt" type="submit" class="btn btn-rose">submit</button>
+                     <div class="main">
+  <button class="button">Send</button>
+
+
+  <div class="loader">
+    <div class="check">
+      <span class="check-one"></span>
+      <span class="check-two"></span>
+    </div>
+  </div>
+
+</div>
+                 </div>
+               </div>
+
+               </div>
+             <!-- </form> -->
+           </div>
+           </div>
+           </div>
+           <!-- </div> -->
+
+
+
+
+
+{% endblock %}
+{% block script %}
+ <script>
+
+
+     // alert($("#satish").children('tr').eq(1).text());
+     $('#datatables').DataTable({
+       "pagingType": "full_numbers",
+       "lengthMenu": [
+         [10, 25, 50, -1],
+         [10, 25, 50, "All"]
+       ],
+       responsive: true,
+
+     });
+
+     var table = $('#datatables').DataTable();
+
+     // Edit record
+
+
+
+
+ </script>
+
+   <!-- <script>
+   var temp = '<div class="row form-group" id="child_div_append"><hr><div class="col-xs-12 col-lg-3"><div class="input-group" style=""><select class="form-control " id="employeetype"><option value="" disabled="" selected=""  >Select Job Type</option><option value="10">1</option><option value="10">2</option><option value="10">3</option> </select></div></div><div class="col-xs-12 col-lg-3" ><div class="input-group" ><input type="text" class="form-control" id="form-input-col-xs-3" placeholder="DD/MM/YYYY" /><span class="input-group-addon"><i class="glyphicon glyphicon-th"></i></span></div></div><div class="col-xs-12 col-lg-3"><div class="input-group" ><input type="text" class="form-control" id="form-input-col-xs-4" placeholder=".00" /><span class="input-group-addon"><i class="glyphicon glyphicon-usd">2</i></span></div></div><button  onclick="remove(this)" type="button">Remove</button></div>';
+   document.getElementById("create_button").onclick = function() {
+        document.getElementById("parent_div1").innerHTML = document.getElementById("parent_div1").innerHTML + temp;
+   }
+   function remove(e) {
+       e.parentNode.remove();
+   }
+   </script> -->
+
+   <script>
+          // var temp = '<tr class="form-group" id="child_div_append"><hr><td><div class="input-group" style=""><select class="form-control w-100" id="employeetype"><option value="" disabled="" selected=""  >Instrument</option><option value="10">1</option><option value="10">2</option><option value="10">3</option> </select></div></td><td><div class="input-group" ><input type="text" class="form-control" id="form-input-col-xs-3" placeholder="DD/MM/YYYY" /><span class="input-group-addon"><i class="glyphicon glyphicon-th"></i></span></div></td><td><div class="input-group" ><input type="text" class="form-control" id="form-input-col-xs-4" placeholder=".00" /><span class="input-group-addon"><i class="material-icons">2</i></span></div></td><button  onclick="remove(this)" class="btn btn-rose" type="button">X</button></tr>';
+          // document.getElementById("create_button").onclick = function() {
+          //      document.getElementById("parent_div1").innerHTML = document.getElementById("parent_div1").innerHTML + temp;
+          // }
+          // function remove(e) {
+          //     e.parentNode.remove();
+          // }
+
+
+
+
+
+
+          </script>
+
+ <script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             e.preventDefault();
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+               // var abc = $('#valu1').clone()
+               // alert(abc);
+               var content = jQuery('#sample_table tr'),
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item sumT');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+               });
+         </script>
+          <script>
+
+                   jQuery(document).delegate('a.add-new-record', 'click', function(e) {
+                     e.preventDefault();
+
+                     $('#tbl_posts').append($('#step_table tr:last td:last').html());
+                       // var abc = $('#valu1').clone()
+                       // alert(abc);
+                       var content = jQuery('#sample_table2 tr');
+                       size = jQuery('#tbl_posts >tbody >tr').length + 1,
+                       element = null,
+                       element = content.clone(true);
+                       element.attr('id', 'rec-'+size);
+                       element.attr('class', ' sumTT');
+
+                       element.find('.delete-record').attr('data-id', size);
+                       element.appendTo('#tbl_posts_body');
+                       element.find('.sn').html(size);
+
+                       });
+                 </script>
+         <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+                     //alert(index);
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+         </script>
+
+         <!-- <script>
+           $("#submit").click(function( event ) {
+
+           var arrayOI = []
+           $("tr.item").each(function() {
+             var dictOI = {};
+             alert($(this).find('#id_calibratedBy').val());
+             dictOI["itemName"] = $(this).find("#id_itemName").val();
+             dictOI["qty"] = $(this).find("input#id_qty").val();
+             dictOI["unit_price"] = $(this).find("input#id_unit_price").val();
+
+
+             // alert(JSON.stringify(arrayOI));alert(arrayOI);
+             arrayOI.push(dictOI);
+
+
+             });
+
+
+             alert(JSON.stringify(arrayOI));
+               $.ajax({
+                     type:'POST',
+                     url:'',
+                     data:{
+                         ref_no:$('#id_ref_no').val(),
+                         oppr:$('#id_opportunity').val(),
+                         work_date:$('#id_work_date').val(),
+                         contact:$('#id_contact_person').val(),
+                         comment:$('#id_comment').val(),
+
+                         'arrayOID[]':  JSON.stringify(arrayOI),
+
+                         csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                         action: 'post'
+                     },
+                     data_type : 'html',
+                     success: function (data) {
+                         console.log(data);
+                         bindButtonClick();
+                     },
+                     error: function (data) {
+                         console.log("Got an error dude " + data);
+                     }
+                 });
+
+           // alert( "Handler for .submit() called." );
+         });
+
+         // $(".changing").on("input", function() {
+         //
+         //   var qty = $(this).find("input#id_qty").val()
+         //   var unitprice = $("input#id_unit_price").val()
+         //
+         //   alert(JSON.stringify(this))
+         // });
+         </script> -->
+
+          <script>
+
+var valTotal=0;
+var subTotal = 0;
+$('.subTotal').val(0)
+           $( ".qtyE" ).change(function() {
+
+             abc = $(this).val();
+             valPr = $(this).closest("tr").find(".upE").val()
+             valTotal = parseInt(abc)*parseInt(valPr);
+
+             $(this).closest("tr").find(".totalE").val(valTotal);
+
+updateSubTotal()
+});
+
+$( ".upE" ).change(function() {
+
+ abc = $(this).val();
+ valPr = $(this).closest("tr").find(".qtyE").val()
+ valTotal = parseInt(abc)*parseInt(valPr);
+
+ $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+updateSubTotal()
+
+
+
+
+});
+ $( ".upEE" ).change(function() {
+
+  abc = $(this).val();
+  valPr = $(this).closest("tr").find(".qtyE").val()
+  valTotal = parseInt(abc)*parseInt(valPr);
+
+  $(this).closest("tr").find(".totalE").val(valTotal);
+
+ updateSubTotal()
+
+ });
+
+
+function updateSubTotal(){
+subTotal=0
+
+  $(".sumT").each(function() {
+  subTotal += parseFloat($(this).find(".totalE").val());
+
+
+
+    });
+     $(".sumTT").each(function() {
+     subTotal += parseFloat($(this).find(".totalE").val());
+
+
+
+       });
+
+    $(".subTotal").val(subTotal);
+
+
+var discountT = $('.discT').val()
+var abd = $('.abc').val()
+discountTT = discountT*subTotal/100
+
+discedAMt = subTotal-discountTT
+abc =  parseFloat(abd) + parseFloat(discedAMt)
+gst =abc*18/100
+discAmt = $('.discedT').val(discountTT)
+// discAmt = $('.cT').val(abd)
+discAmt = $('.Tamount').val(abc)
+discAmt = $('.gstT').val(gst)
+
+totalAmt = parseFloat(gst) + parseFloat(abc)
+
+totalTAMT = $('.grandT').val(totalAmt)
+}
+
+$( "input" ).change(function() {
+
+updateSubTotal()
+
+});
+$( ".gstT" ).change(function() {
+
+ updateSubTotal()
+
+});
+$( ".grandT" ).change(function() {
+
+ updateSubTotal()
+
+});
+
+           // fromValidate();
+           $("#subMButt").click(function( event ) {
+
+           var arrayOI = []
+           $("tr.item").each(function() {
+             var dictOI = {};
+             //alert($(this).find('#id_calibratedBy').val());
+             // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+             dictOI["itemName"] = $(this).find('.wo_uuc option:selected').val();
+             dictOI["qty"] = $(this).find("input.qtyE").val();
+             dictOI["unit_price"] = $(this).find("input.upE").val();
+             if(dictOI["itemName"] != '' && dictOI["qty"]!= '' && dictOI["unit_price"]!=''){
+             arrayOI.push(dictOI);
+             // alert(dictOI["itemName"])
+           }
+
+             });
+
+             var arrayOIN = []
+             $("tr.sumTT").each(function() {
+               var dictOI = {};
+                // alert($(this).find('#id_calibratedBy').val());
+                // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+               dictOI["itemName"] = $(this).find('input.instrumentE').val();
+
+               dictOI["qty"] = $(this).find("input.qtyE").val();
+               dictOI["unit_price"] = $(this).find("input.upE").val();
+               if(dictOI["itemName"] != '' && dictOI["qty"]!= '' && dictOI["unit_price"]!=''){
+               arrayOIN.push(dictOI);
+             }
+
+               });
+             // alert(JSON.stringify(arrayOI,arrayOIN))
+
+               if(validate()){
+               $.ajax({
+                     type:'POST',
+                     url:'',
+                     data:{
+                         ref_no:$('#id_ref_no').val(),
+                         working_status:$('#id_working_status').val(),
+                         priorities:$('#id_priorities').val(),
+                         account:$('#id_account').val(),
+
+                         contact:$('#id_contact_person').val(),
+                         comment:$('#id_comment').val(),
+                         assigned_to: $('#id_assigned_to').val(),
+                         quotation: $('#id_quotation').val(),
+                         work_date: $('#id_work_date').val(),
+                         calibration_address: $('#id_calibration_address').val(),
+                         remarks:$('#id_remarks').val(),
+                         discount: $('.discT ').val(),
+                         conveyance: $('.abc ').val(),
+
+
+                         'arrayOID[]':  JSON.stringify(arrayOI),
+                         'arrayOIN[]':  JSON.stringify(arrayOIN),
+
+
+                         csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                         action: 'post'
+                     },
+                     data_type : 'html',
+                     success: function (data) {
+                           window.location.href='{% url 'quotation:quotationdashboard'  %}'
+                     },
+                     error: function (data) {
+                         window.location.href='{% url 'dashboard:dashboard'  %}'
+                     }
+                 });
+           }
+           // alert( "Handler for .submit() called." );
+         });
+
+            function validate(){
+
+                var isValid = true;
+                if (!$('#id_ref_no').val()){
+                    isValid = false
+                }
+                if (!$('#id_work_date').val()){
+                     isValid = false
+                 }
+                // else{
+                //    if(!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test($('#id_email').val()))){
+                //         isValid = false;
+                //     }
+                // }
+                // if (!$('#id_country').val()){
+                //     isValid = false
+                // }
+                // if (!$('#id_password').val()){
+                //     isValid = false
+                // }
+                return isValid;
+            }
+      //    function formValidate(){
+      //
+      //     var ref_no = $('#id_ref_no').val();
+      //     $('.error-message').hide();
+      //
+      //        if(inputValue[0] == ""){
+      //            $('#id_fullname').after('<span class="error-message"> Please enter your ' + inputMessage[0] + '</span>');
+      //        }
+      //     // var email = $('#id_email').val();
+      //
+      //
+      //
+      //
+      // }
+      //
+      // });
+
+         // $(".changing").on("input", function() {
+         //
+         //   var qty = $(this).find("input#id_qty").val()
+         //   var unitprice = $("input#id_unit_price").val()
+         //
+         //   alert(JSON.stringify(this))
+         // });
+
+
+       //     $.ajax({
+       //           type:'POST',
+       //           url:'',
+       //           data:{
+       //               ref_no:$('#id_ref_no').val(),
+       //               working_status:$('#id_working_status').val(),
+       //               priorities:$('#id_priorities').val(),
+       //               account:$('#id_account').val(),
+       //
+       //               contact:$('#id_contact_person').val(),
+       //               comment:$('#id_comment').val(),
+       //               assigned_to: $('#id_assigned_to').val(),
+       //               quotation: $('#id_quotation').val(),
+       //               work_date: $('#id_work_date').val(),
+       //               discount: $('.discT ').val(),
+       //
+       //
+       //
+       //               'arrayOID[]':  JSON.stringify(arrayOIN),
+       //
+       //               csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+       //               action: 'post'
+       //           },
+       //           data_type : 'html',
+       //           success: function (data) {
+       //                 window.location.href='{% url 'quotation:quotationdashboard'  %}'
+       //           },
+       //           error: function (data) {
+       //               window.location.href='{% url 'dashboard:dashboard'  %}'
+       //           }
+       //       });
+       //
+       //
+       //
+       //
+       //   // alert( "Handler for .submit() called." );
+       // });
+
+         </script>
+
+                   <!-- <script>
+
+
+
+                     $( ".qtyE" ).change(function() {
+
+                       abc = $(this).val();
+                       valPr = $(this).closest("tr").find(".upE").val()
+                       valTotal = parseInt(abc)*parseInt(valPr);
+
+                       $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+
+         });
+
+         $( ".upE" ).change(function() {
+
+           abc = $(this).val();
+           valPr = $(this).closest("tr").find(".qtyE").val()
+           valTotal = parseInt(abc)*parseInt(valPr);
+
+           $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+
+         });
+
+                     $("#subMButt").click(function( event ) {
+
+                     var arrayOI = []
+                     $("tr.item").each(function() {
+                       var dictOI = {};
+                       // alert($(this).find('#id_calibratedBy').val());
+                       // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                       dictOI["itemName"] = $(this).find('.wo_uuc option:selected').val();
+                       dictOI["qty"] = $(this).find("input.qtyE").val();
+                       dictOI["unit_price"] = $(this).find("input.upE").val();
+                       if(dictOI["itemName"] != '' && dictOI["qty"]!= '' && dictOI["unit_price"]!=''){
+                       arrayOI.push(dictOI);
+                     }
+
+                       });
+                       // alert($("#id_ref_no").val())
+                         $.ajax({
+                               type:'POST',
+                               url:'{% url "quotation:newQuotation" %}',
+                               data:{
+                                   ref_no:$('#id_ref_no').val(),
+
+                                   work_date:$('#id_work_date').val(),
+                                   account:$('#id_account').val(),
+                                   contact:$('#id_contact').val(),
+                                   comment:$('#id_comment').val(),
+                                   // assigned_to: $('#id_assigned_to').val(),
+                                   // quotation: $('#id_quotation').val(),
+
+
+                                   'arrayOID[]':  JSON.stringify(arrayOI),
+
+                                   csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                                   action: 'post'
+                               },
+                               data_type : 'html',
+                               success: function (data) {
+                                   window.location.href='{% url 'quotation:quotationdashboard'  %}'
+                               },
+                               error: function (data) {
+                                    window.location.href='{% url 'dashboard:dashboard'  %}'
+                               }
+                           });
+
+                     // alert( "Handler for .submit() called." );
+                   });
+
+                   // $(".changing").on("input", function() {
+                   //
+                   //   var qty = $(this).find("input#id_qty").val()
+                   //   var unitprice = $("input#id_unit_price").val()
+                   //
+                   //   alert(JSON.stringify(this))
+                   // });
+                   </script> -->
+
+
+
+                              <script>
+
+                                $("[name='account'").change(function () {
+                                  // alert('hi')
+                                // var url = $("#personForm").attr("data-cities-url");  // get the url of the `load_cities` view
+                                var countryId = $(this).val();  // get the selected country ID from the HTML input
+
+                                $.ajax({                       // initialize an AJAX request
+                                  url: '{% url 'quotation:getContact' %}',                    // set the url of the request (= localhost:8000/hr/ajax/load-cities/)
+                                  data: {
+                                    'countryId': countryId       // add the country id to the GET parameters
+                                  },
+                                  success: function (data) {
+                                    console.log(data)  // `data` is the return of the `load_cities` view function
+                                    $("#coolAddress").html(data);  // replace the contents of the city input with the data that came from the server
+                                  }
+                                });
+
+                              });
+                              </script>
+{% endblock %}

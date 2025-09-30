@@ -1,0 +1,305 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+{% load crispy_forms_tags %}
+<div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-8 col-12 mr-auto ml-auto">
+              <form id="RegisterValidation" action="" method="">
+                <div class="card ">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">mail_outline</i>
+                    </div>
+                    <h4 class="card-title">Add your new Client here</h4>
+                  </div>
+
+                  <div class="card-body ">
+                   <div class="row">
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+
+
+
+    <div id="div_id_cal" class="control-group">
+
+            <label for="id_cal" class="control-label requiredField">
+                Cal<span class="asteriskField">*</span>
+            </label>
+
+            <div class="controls">
+
+                    <input type="text" name="cal" class="form-control textinput textInput" required id="id_cal">
+                              </div>
+
+    </div>
+
+
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+
+
+
+    <div id="div_id_pages_no" class="control-group">
+
+            <label for="id_pages_no" class="control-label requiredField">
+                Pages no<span class="asteriskField">*</span>
+            </label>
+
+            <div class="controls">
+
+                    <input type="text" name="pages_no" class="form-control textinput textInput" required id="id_pages_no">
+                              </div>
+
+    </div>
+
+
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+
+
+
+    <div id="div_id_calibration_performed_at" class="control-group">
+
+            <label for="id_calibration_performed_at" class="control-label requiredField">
+                Calibration performed at<span class="asteriskField">*</span>
+            </label>
+
+            <div class="controls">
+
+                    <input type="text" name="calibration_performed_at" class="form-control textinput textInput" required id="id_calibration_performed_at">
+                              </div>
+
+    </div>
+
+
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+
+                     <div class="form-group">
+
+
+
+    <div id="div_id_ref_standard" class="control-group">
+
+            <label for="id_ref_standard" class="control-label requiredField">
+                Ref standard<span class="asteriskField">*</span>
+            </label>
+
+            <div class="controls">
+
+                    <input type="text" name="ref_standard" class="form-control textinput textInput" required id="id_ref_standard">
+                              </div>
+
+    </div>
+
+
+                     </div>
+                   </div>
+                   <div class="col-sm-4">
+
+                     <div class="form-group">
+
+
+
+    <div id="div_id_environmental_condition" class="control-group">
+
+            <label for="id_environmental_condition" class="control-label requiredField">
+                Environmental condition<span class="asteriskField">*</span>
+            </label>
+
+            <div class="controls">
+
+                    <input type="text" name="environmental_condition" class="form-control textinput textInput" required id="id_environmental_condition">
+                              </div>
+
+    </div>
+
+
+                     </div>
+                   </div>
+                   <div class="col-sm-4">
+
+                     <div class="">
+
+
+
+    <div id="div_id_calibrated_by" class="control-group">
+
+            <label for="select-source" class="control-label requiredField">
+                Calibrated by<span class="asteriskField">*</span>
+            </label>
+
+            <div class="controls">
+
+                    <select name="calibrated_by" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true" required>
+  <option value="" selected>---------</option>
+
+                      {%for item in assigned %}
+                      {% if item in observation.calibrated_by.all  %}
+                      <option value="{{item.id}}" selected>{{item}}</option>
+                        {% else %}
+                          <option value="{{item.id}}">{{item}}</option>
+                        {% endif %}
+
+
+                      {% endfor %}
+
+</select>
+            </div>
+
+    </div>
+
+
+                     </div>
+                   </div>
+                   <div class="col-sm-4">
+
+                     <div class="">
+
+
+
+    <div id="div_id_checked_by" class="control-group">
+
+            <label for="select-source" class="control-label requiredField">
+                Checked by<span class="asteriskField">*</span>
+            </label>
+
+            <div class="controls">
+
+                    <select name="checked_by" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true" required>
+                        <option value="" selected>---------</option>
+                        {%for item in assigned %}
+                        {% if item in observation.checked_by.all  %}
+                        <option value="{{item.id}}" selected>{{item}}</option>
+                          {% else %}
+                            <option value="{{item.id}}">{{item}}</option>
+                          {% endif %}
+
+
+                        {% endfor %}
+
+</select>
+            </div>
+
+    </div>
+
+
+                     </div>
+                     </div>
+                     <div class="col-sm-4">
+                     <div class="form-group">
+
+
+
+    <div id="div_id_jobitems" class="control-group">
+
+            <label for="select-source" class="control-label requiredField">
+                Jobitems<span class="asteriskField">*</span>
+            </label>
+
+            <div class="controls">
+
+                    <select name="jobitems" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true" required>
+                      <option value="" selected>---------</option>
+                    {%for item in jobss %}
+                    {% if item in opportunity.jobitems.all  %}
+                    <option value="{{item.id}}" selected>{{item}}</option>
+                      {% else %}
+                        <option value="{{item.id}}">{{item}}</option>
+                      {% endif %}
+
+
+                    {% endfor %}
+</select>
+            </div>
+
+    </div>
+
+
+
+                     </div>
+
+                     <a href="" id="jobitems">  <i class="material-icons">add</i></a>
+                     </div>
+
+                   </div>
+
+                   <!-- <div class="row"> -->
+                   <!-- </div> -->
+
+
+                 <div class="card-footer text-right">
+
+                   <button type="submit" class="btn btn-rose">submit</button>
+                 </div>
+               </div>
+
+               </div>
+             </form>
+           </div>
+           </div>
+           </div>
+           </div>
+
+
+
+{% endblock %}
+{% block script %}
+
+  <script>
+    $(document).ready(function() {
+      $('#datatables').DataTable({
+        "pagingType": "full_numbers",
+        "lengthMenu": [
+          [10, 25, 50, -1],
+          [10, 25, 50, "All"]
+        ],
+        responsive: true,
+
+      });
+
+      var table = $('#datatables').DataTable();
+
+      // Edit record
+      $('#contacts').click(function() {
+
+
+        window.open ("{% url 'leads:addcontact' %}",
+        "mycotactwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+      // Edit record
+      $('#teams').click(function() {
+
+
+        window.open ("{% url 'leads:addteam' %}",
+        "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+      $('#tags').click(function() {
+
+
+        window.open ("{% url 'leads:addtag' %}",
+        "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+
+
+    });
+  </script>
+  <script>
+      $(document).ready(function() {
+        // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+        demo.initCharts();
+        });
+  </script>
+{% endblock %}

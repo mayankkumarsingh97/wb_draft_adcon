@@ -1,0 +1,385 @@
+
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+
+           <div class="card-body ">
+             <div class="row">
+               <div class="col-md-12">
+
+                 <div class="card-body ">
+                                   <div class="well clearfix">
+                                      <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Observation Record</a>
+                                    </div>
+
+                                    <div class="row">
+
+                                    <div class="col-sm-6">
+                                    <div class="form-group">
+                                      {{ Volumetric1.starting_temp|as_crispy_field }}
+                                    </div>
+                                    </div>
+
+
+
+
+                                    <div class="col-sm-6">
+                                    <div class="form-group">
+                                      {{ Volumetric1.ending_temp|as_crispy_field }}
+                                    </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                    <div class="form-group">
+                                      {{ Volumetric1.water_temp|as_crispy_field }}
+                                    </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                    <div class="form-group">
+                                      {{ Volumetric1.humidity|as_crispy_field }}
+                                    </div>
+                                    </div>
+
+
+
+
+                                    </div>
+                                      <table class="table table-bordered" id="tbl_posts">
+                                        <thead>
+                                          <tr>
+                                            <th>S.No.</th>
+                                            <th>UUC Value in </th>
+
+                                              <th class="text-center">
+
+                                                 Actual Observation Value(Std Value) (in ----)
+                                                 <table style="border:none; width: 100%;">
+                                                    <thead>
+
+                                                      <tr>
+                                                        <td>X1</td>
+                                                        <td>X2</td>
+                                                        <td>X3</td>
+                                                        <td>X4</td>
+                                                          <td>X5</td>
+                                                        </tr>
+                                                    </thead>
+                                                 </table>
+
+                                                 </th>
+
+
+                                                     <th>Average  </th>
+                                                        <th>Average at twin </th>
+                                                        <th>Error UUC-Std </th>
+                                                        <th>Average at 27°C in </th>
+
+
+
+
+
+                                            <th>Action</th>
+                                          </tr>
+                                        </thead>
+                                        <tfoot>
+
+                </tfoot>
+                                        <tbody id="tbl_posts_body">
+
+                                          <tr id="rec-1" class="item">
+                                            <td class="sno"><span class="sn">1</span>.</td>
+                                            <td class="instr" >
+
+                                              {{ observIt.nominal_value }}
+
+                                            </td>
+                                            <td class="obsin">
+                                              <table>
+                                                <tr>
+                                                  <td>{{ observIt.observation_1 }}</td>
+                                                  <td>{{ observIt.observation_2 }}</td>
+                                                  <td>{{ observIt.observation_3 }}</td>
+                                                  <td>{{ observIt.observation_4 }}</td>
+                                                  <td>{{ observIt.observation_5 }}</td>
+
+
+
+                                              </tr>
+                                              </table>
+                                          </td>
+                                          <td><input class="form-control totalE" disabled value="0"></td>
+                                          <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+                                          <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+
+
+
+                                            <td> <input type="number" disabled class="errorE form-control" value=0> </input>  </td>
+                                            <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                          </tr>
+
+
+
+
+
+
+                                        </tbody>
+                                      </table>
+
+
+
+
+
+
+                                      <div class="row">
+                                      <div class="col-sm-12">
+
+                                        <div class="form-group bmd-form-group">
+
+
+
+                       <div id="div_id_remarks" class="control-group">
+
+                               <label for="id_remarks" class="control-label ">
+                                   Remarks
+                               </label>
+
+
+
+
+
+
+
+                               <div class="controls">
+
+                                       <textarea name="remarks" cols="40" rows="10" class="form-control textarea" id="id_remarks"></textarea>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                               </div>
+
+                       </div>
+
+
+                                        </div>
+
+                                      </div>
+                          </div>
+                          </div>
+                          <div class="card-footer text-right">
+                                        <div class="col-sm-12">
+                                      <button type="button" id="subMButt" class="btn btn-rose">Submit</button>
+                                      </div>
+
+                                    </div>
+
+                                    <div style="display:none;">
+                                      <table id="sample_table">
+                                        <tr id="" class="item">
+                                          <td class="sno"> <span class="sn">1</span>.</td>
+                                          <td class="instr" >
+
+                                            {{ observIt.nominal_value }}
+
+                                          </td>
+                                          <td class="obsin">
+                                            <table>
+                                              <tr>
+                                                <td>{{ observIt.observation_1 }}</td>
+                                                <td>{{ observIt.observation_2 }}</td>
+                                                <td>{{ observIt.observation_3 }}</td>
+                                                <td>{{ observIt.observation_4 }}</td>
+                                                <td>{{ observIt.observation_5 }}</td>
+
+
+
+
+                                            </tr>
+                                            </table>
+                                        </td>
+                                        <td><input class="form-control totalE" disabled value="0"></td>
+                                        <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+                                        <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+
+
+
+                                          <td> <input type="number" disabled class="errorE form-control" value=0> </input>  </td>
+                                          <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                        </tr>
+                                     </table>
+                                    </div>
+
+
+                                  </div>
+           </div>
+           </div>
+         </div>
+         </div>
+         </div>
+
+
+
+
+
+
+<script src="{% static 'js/core/jquery.min.js' %}"></script>
+
+ <script>
+     $(document).ready(function() {
+       $( ".obsN " ).change(function() {
+
+         val1 = $(this).closest("tr").find(".obs1").val();
+         val2 = $(this).closest("tr").find(".obs2").val();
+         val3 = $(this).closest("tr").find(".obs3").val();
+         val4 = $(this).closest("tr").find(".obs4").val();
+         val5 = $(this).closest("tr").find(".obs5").val();
+
+
+         averageVale = (parseFloat(val1) + parseFloat(val2) + parseFloat(val3) + parseFloat(val4) + parseFloat(val5))/5
+
+
+
+        abc = $(this).closest("tr").parent().closest('tr').find(".totalE").val(averageVale);
+
+        initVal = parseFloat($(this).closest("tr").parent().closest('tr').find(".nomVal").val());
+
+        calcVal = (initVal-averageVale)
+
+        $(this).closest("tr").parent().closest('tr').find(".errorE").val(calcVal);
+
+
+
+
+
+});
+
+
+ });
+ </script>
+
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             // e.preventDefault();
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+
+               var content = jQuery('#sample_table > tbody > tr').not("#tbl_posts tbody tr table ");
+
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+
+
+
+               });
+              //  $( document ).ready(function() {
+              //
+              //     alert(idns)
+              // });
+         </script>
+         <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+
+
+               $("#subMButt").click(function( event ) {
+
+
+                 // alert("hello")
+
+               var arrayOI = []
+               $("tr.item").each(function() {
+                 var dictOI = {};
+                 // alert($(this).find('#id_calibratedBy').val());
+                 // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                 dictOI['sn'] = $(this).find('.sn').text();
+                 dictOI["uuc"] = $(this).find('.nomVal').val();
+                 dictOI["x1"] = $(this).find('table').find('.obs1').val();
+                 dictOI["x2"] = $(this).find('table').find('.obs2').val();
+                 dictOI["x3"] = $(this).find('table').find('.obs3').val();
+                 dictOI["x4"] = $(this).find('table').find('.obs4').val();
+                 dictOI["x5"] = $(this).find('table').find('.obs5').val();
+
+
+
+                 if(dictOI["sn"] != '' && dictOI["uuc"]!= '' && dictOI["x1"]!='' && dictOI["x2"]!='' && dictOI["x3"]!='' && dictOI["x4"]!='' && dictOI["x5"]!=''){
+                 arrayOI.push(dictOI);
+
+               }
+
+
+
+                 });
+                    // xyz= "Pressure-Gauge-Certificate/" + {{certi.id}}
+                   $.ajax({
+                         type:'POST',
+                         url:'{% url "leads:pressuregauge" idn %}',
+                         data:{
+                             env_cond:$('#id_environmental_condition').val(),
+                             start_temp:$('#id_starting_temp').val(),
+                             end_temp:$('#id_ending_temp').val(),
+                             remarks:$('#id_remarks').val(),
+                             calibration_performed_at: $('#calibration_performed_at').val(),
+
+                             'arrayOID[]':  JSON.stringify(arrayOI),
+
+                             csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                             action: 'post'
+                         },
+                         data_type : 'html',
+                         success: function (data) {
+                           // location.reload();
+
+                             window.location.href = "/Certificate-Dashboard";
+                         },
+                         error: function (data) {
+                             console.log("Got an error dude " + data);
+                         }
+                     });
+
+               // alert( "Handler for .submit() called." );
+             });
+
+
+         </script>
+
+{% endblock %}

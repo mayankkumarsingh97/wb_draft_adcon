@@ -1,0 +1,298 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+<style>
+  .bmd-form-group1 .form-control, .bmd-form-group1 label, .bmd-form-group1 input::placeholder {
+      line-height: 1.1;
+  }
+</style>
+
+
+<div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-8 col-12 mr-auto ml-auto">
+              <form id="RegisterValidation" action="" method="POST">
+                {% csrf_token %}
+                <div class="card ">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">mail_outline</i>
+                    </div>
+                    <h4 class="card-title">Add your new opportunity here</h4>
+                  </div>
+
+                <div class="card-body ">
+                    <div class="row">
+
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.company_name|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.email|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.phone|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.status|as_crispy_field }}
+                    </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                    <div class="form-group pt-3">
+                      {{ form.address_line|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.street|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.city|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.state|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.postcode|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.country|as_crispy_field }}
+                    </div>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        {{ form.stage|as_crispy_field }}
+
+
+                      </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                    <div class="form-group">
+                      {{ form.currency|as_crispy_field }}
+                    </div>
+                    </div>
+
+
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.amount|as_crispy_field }}
+
+                    </div>
+                    </div>
+
+
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.probability|as_crispy_field }}
+
+                    </div>
+                    </div>
+
+
+
+
+
+
+
+
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+                        {{ form.assigned_to|as_crispy_field }}
+                      </div>
+                      </div>
+
+
+
+
+
+
+
+
+
+                    <div class="col-sm-4 sat">
+
+                      <div class="form-group">
+                        {{ form.closed_by|as_crispy_field }}
+                      </div>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="col-sm-4" >
+                      <div class="form-group">
+                        {{ form.closed_on|as_crispy_field }}
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+                        {{ form.is_active|as_crispy_field }}
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+
+                      <div class="form-group">
+                        {{ form.description|as_crispy_field }}
+                      </div>
+                    </div>
+
+                      <div class="col-sm-4">
+
+                        <div class="form-group">
+                          {{ form.contact_name|as_crispy_field }}
+                          <!-- <a id="contacts" href=""  ><i class="material-icons">add</i></a> -->
+
+                        </div>
+                      </div>
+
+
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+                      {{ form.tags|as_crispy_field }}
+                      <a href="" id="tags">  <i class="material-icons">add</i></a>
+
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+                      {{ form.teams|as_crispy_field }}
+                      <a href="" id="teams">  <i class="material-icons">add</i></a>
+
+                    </div>
+                  </div>
+
+                    </div>
+
+                    <!-- <div class="row"> -->
+                    <!-- </div> -->
+
+
+                  <div class="card-footer text-right">
+
+                    <button type="submit" class="btn btn-rose">submit</button>
+                  </div>
+                </div>
+
+                </div>
+              </form>
+            </div>
+            </div>
+            </div>
+            </div>
+{% endblock %}
+{% block script %}
+
+  <script>
+    $(document).ready(function() {
+      $('#datatables').DataTable({
+        "pagingType": "full_numbers",
+        "lengthMenu": [
+          [10, 25, 50, -1],
+          [10, 25, 50, "All"]
+        ],
+        responsive: true,
+
+      });
+
+      var table = $('#datatables').DataTable();
+
+      $('#contacts').click(function() {
+
+
+        window.open ("",
+        "mycotactwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+      // Edit record
+      $('#teams').click(function() {
+
+
+        window.open ("",
+        "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+      $('#tags').click(function() {
+
+
+        window.open ("",
+        "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+    });
+  </script>
+  <script>
+      $(document).ready(function() {
+        // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+        demo.initCharts();
+        });
+  </script>
+{% endblock %}

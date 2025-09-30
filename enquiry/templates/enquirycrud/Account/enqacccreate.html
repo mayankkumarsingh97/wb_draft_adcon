@@ -1,0 +1,107 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+           <div class="col-md-8 col-12 mr-auto ml-auto">
+             <form method="POST">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Add your new enquiry here</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+
+                   <!-- </div>
+
+                   <div class="row "> -->
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.Account|as_crispy_field }}
+
+                   </div>
+                   </div>
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.JobItems|as_crispy_field }}
+                     <a href="" id="jobitems">  <i class="material-icons">add</i></a>
+
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.is_active|as_crispy_field }}
+
+                   </div>
+                   </div>
+
+                   </div>
+
+                   <!-- <div class="row"> -->
+                   <!-- </div> -->
+
+
+                 <div class="card-footer text-right">
+
+                   <button type="submit" class="btn btn-rose">submit</button>
+                 </div>
+               </div>
+
+               </div>
+             </form>
+           </div>
+           </div>
+           </div>
+           </div>
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+ <script>
+   $(document).ready(function() {
+     $('#datatables').DataTable({
+       "pagingType": "full_numbers",
+       "lengthMenu": [
+         [10, 25, 50, -1],
+         [10, 25, 50, "All"]
+       ],
+       responsive: true,
+
+     });
+
+     var table = $('#datatables').DataTable();
+
+     // Edit record
+
+     $('#jobitems').click(function() {
+
+
+       window.open ("",
+       "mycotactwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+     });
+
+
+
+   });
+ </script>
+ <script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+
+{% endblock %}

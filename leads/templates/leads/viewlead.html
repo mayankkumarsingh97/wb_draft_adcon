@@ -1,0 +1,745 @@
+
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-8 col-12 mr-auto ml-auto">
+              <form method="POST">
+                {% csrf_token %}
+                <div class="card ">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">mail_outline</i>
+                    </div>
+                    <h4 class="card-title">View your  lead here</h4>
+                  </div>
+
+                  <div class="card-body ">
+                    <div class="row">
+
+                    <div class="col-sm-4">
+                    <div class="form-group">
+
+
+
+    <div id="div_id_company_name" class="control-group">
+
+            <label for="id_company_name" class="control-label requiredField">
+                Company Name<span class="asteriskField">*</span>
+            </label>
+            <div class="controls">
+
+                    <input type="text" name="company_name" class="form-control textinput textInput" value="{{lead.company_name}}" disabled required id="id_company_name">
+
+            </div>
+
+    </div>
+
+
+                    </div>
+                    </div>
+
+
+                    <!-- </div>
+
+                    <div class="row "> -->
+                    <div class="col-sm-4">
+                    <div class="form-group">
+
+
+
+    <div id="div_id_email" class="control-group">
+
+            <label for="id_email" class="control-label ">
+                Email
+            </label>
+            <div class="controls">
+
+                    <input type="email" name="email" class="form-control textinput textInput"  value="{{lead.email}}"  id="id_email" disabled>
+            </div>
+
+    </div>
+
+
+
+                    </div>
+                    </div>
+
+
+                    <div class="col-sm-4 ">
+                    <div class="form-group">
+
+
+
+    <div id="div_id_phone" class="control-group">
+
+            <label for="id_phone" class="control-label ">
+                Phone
+            </label>
+
+            <div class="controls">
+
+                    <input type="text" name="phone" class="form-control textinput textInput" id="id_phone" value="{{lead.phone}}"  disabled>
+
+
+            </div>
+
+    </div>
+
+
+                    </div>
+                    </div>
+                    <!-- </div>
+
+                    <div class="row "> -->
+
+
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+                        <div id="div_id_status" class="control-group">
+
+                          <label for="id_status" class="control-label requiredField">
+                            Status<span class="asteriskField">*</span>
+                          </label>
+                          <div class="controls">
+
+                            <select name="status" type="select" class="selectpicker form-control"
+                              data-style="select-with-transition" id="id_status">
+                              {% for key, value in leadstatus %}
+
+                              {% if key in account.status %}
+                              <option value="{{key}}" selected>{{value}}</option>
+                              {% else %}
+                              <option value="{{key}}">{{value}}</option>
+
+                              {% endif %}
+                              {% endfor %}
+
+
+                            </select>
+                          </div>
+
+                        </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+
+
+
+    <div id="div_id_source" class="control-group">
+
+            <label for="id_source" class="control-label ">
+                Source
+            </label>
+
+
+            <div class="controls">
+
+                    <input type="text" name="source" class="form-control textinput textInput" value="{{lead.source}}" disabled id="id_source">
+
+
+            </div>
+
+    </div>
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+    <div id="div_id_assigned_to" class="control-group">
+
+            <label for="select-source" class="control-label ">
+                Assigned to
+
+            </label>
+            <div class="controls">
+
+                    <select name="assigned_to" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" id="select-source" disabled  data-live-search="true" multiple="multiple">
+                      {%for item in assigned %}
+                      {% if item in lead.assigned_to.all  %}
+                      <option value="{{item.id}}" selected>{{item}}</option>
+                        {% else %}
+                          <option value="{{item.id}}">{{item}}</option>
+                        {% endif %}
+
+
+                      {% endfor %}
+  <!-- <option value="2">atul.dev@dreambox.cloud</option>
+
+  <option value="3">ysatishkumar001@gmail.com</option> -->
+
+</select>
+
+
+
+            </div>
+
+    </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-12">
+
+                      <div class="form-group">
+
+
+
+    <div id="div_id_address_line" class="control-group">
+
+            <label for="id_address_line" class="control-label ">
+                Address line
+            </label>
+
+
+            <div class="controls">
+
+                    <input type="text" name="address_line" class="form-control textinput textInput" id="id_address_line" disabled value="{{lead.address_line}}">
+
+
+            </div>
+
+    </div>
+
+
+                      </div>
+                    </div>
+
+
+
+
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+    <div id="div_id_street" class="control-group">
+
+            <label for="id_street" class="control-label ">
+                Street
+            </label>
+            <div class="controls">
+
+                    <input type="text" name="street" class="form-control textinput textInput" id="id_street" disabled value="{{lead.street}}">
+
+            </div>
+
+    </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+    <div id="div_id_city" class="control-group">
+
+            <label for="id_city" class="control-label ">
+                City
+            </label>
+            <div class="controls">
+
+                    <input type="text" name="city" class="form-control textinput textInput" id="id_city" disabled value="{{lead.city}}">
+
+            </div>
+
+    </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+    <div id="div_id_state" class="control-group">
+
+            <label for="id_state" class="control-label ">
+                State
+            </label>
+            <div class="controls">
+
+                    <input type="text" name="state" class="form-control textinput textInput" id="id_state" disabled value="{{lead.state}}">
+
+            </div>
+
+    </div>
+
+
+                      </div>
+                      </div>
+
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+    <div id="div_id_postcode" class="control-group">
+
+            <label for="id_postcode" class="control-label ">
+                Postcode
+            </label>
+
+            <div class="controls">
+
+                    <input type="text" name="postcode" class="form-control textinput textInput" id="id_postcode" disabled value="{{lead.postcode}}">
+
+            </div>
+
+    </div>
+
+
+                      </div>
+                  </div>
+
+
+                                    <div class="col-sm-4">
+
+                                      <div class="form-group">
+
+
+
+                      <div id="div_id_country" class="control-group">
+
+                              <label for="select-source" class="control-label ">
+                                  Country
+                              </label>
+
+
+
+
+
+
+
+                              <div class="controls">
+
+                                      <select name="country" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" disabled data-size="10" id="select-source" data-live-search="true">
+                                        {% for key, value in country %}
+
+                                        {% if key in lead.country %}
+                                        <option value="{{key}}" selected>{{value}}</option>
+                                        {% else %}
+                                        <option value="{{key}}">{{value}}</option>
+
+                                        {% endif %}
+                                        {% endfor %}
+
+                  </select>
+
+
+                      </div>
+
+                      </div>
+
+
+                                      </div>
+                                    </div>
+                  <div class="col-sm-4">
+
+                   <div class="form-group">
+
+
+
+             <div id="div_id_website" class="control-group">
+
+             <label for="id_website" class="control-label ">
+               Website
+             </label>
+
+             <div class="controls">
+
+                   <input type="text" name="website" class="form-control textinput textInput" id="id_website" disabled value="{{lead.website}}">
+             </div>
+
+             </div>
+
+
+                   </div>
+                 </div>
+                 <div class="col-sm-12">
+
+                   <div class="form-group">
+
+
+
+   <div id="div_id_description" class="control-group">
+
+           <label for="id_description" class="control-label ">
+               Description
+           </label>
+
+           <div class="controls">
+
+                   <textarea name="description" cols="40" rows="5" class="form-control textarea" id="id_description" readonly value="">{{lead.description}}
+</textarea>
+
+           </div>
+
+   </div>
+
+
+                   </div>
+                 </div>
+                   <div class="col-sm-4">
+
+                    <div class="form-group">
+
+                  <div id="div_id_opportunity_amount" class="control-group">
+
+                  <label for="id_opportunity_amount" class="control-label ">
+                  Opportunity amount
+                  </label>
+                  <div class="controls">
+
+                    <input type="number" name="opportunity_amount" class="form-control textinput textInput" id="id_opportunity_amount" disabled value="{{lead.opportunity_amount}}">
+
+                  </div>
+
+                  </div>
+
+
+                    </div>
+                  </div>
+
+
+
+
+
+
+
+
+                  <!-- <div class="col-sm-6">
+
+                    <div class="form-group">
+
+
+
+    <div id="div_id_account_name" class="control-group">
+
+            <label for="id_account_name" class="control-label ">
+                Account name
+            </label>
+            <div class="controls">
+
+                    <input type="text" name="account_name" class="form-control textinput textInput" id="id_account_name" disabled  value="{{lead.account_name}}">
+            </div>
+
+    </div>
+
+
+                    </div>
+                  </div> -->
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+      <div id="div_id_enquiry_type" class="control-group">
+
+            <label for="id_enquiry_type" class="control-label ">
+                Enquiry type
+            </label>
+
+
+
+
+
+
+
+            <div class="controls">
+
+                    <input type="text" name="enquiry_type" class="form-control textinput textInput" id="id_enquiry_type" disabled value="{{lead.enquiry_type}}">
+
+            </div>
+
+      </div>
+
+
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+      <div id="div_id_contact_name" class="control-group">
+
+            <label for="id_contact_name" class="control-label ">
+                Contact Name
+            </label>
+
+
+
+
+
+
+
+            <div class="controls">
+
+                    <input type="text" name="contact_name" class="form-control textinput textInput" id="id_contact_name" disabled value="{{lead.contact_name}}">
+
+            </div>
+
+      </div>
+
+
+                    </div>
+                  </div>
+                  <!-- <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+    <div id="div_id_contacts" class="control-group">
+
+            <label for="select-source" class="control-label requiredField">
+                Contacts<span class="asteriskField">*</span>
+            </label>
+            <div class="controls">
+
+                    <select name="contacts" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" disabled id="select-source" data-live-search="true" multiple="multiple">
+                      {% for item in contact %}
+                      {% if item in lead.contacts.all  %}
+                      <option value="{{item.id}}" selected>{{item}}</option>
+                        {% else %}
+                          <option value="{{item.id}}">{{item}}</option>
+                        {% endif %}
+
+
+                      {% endfor %}
+
+</select>
+          </div>
+
+    </div>
+
+
+                       <a id="contacts" href=""  ><i class="material-icons">add</i></a>
+                    </div>
+                  </div> -->
+
+                  <div class="col-sm-4">
+
+                   <div class="form-group">
+
+
+
+   <div id="div_id_is_active" class="control-group">
+
+           <label for="id_is_active" class="control-label ">
+               Is active
+           </label>
+   <div class="controls">
+
+                   <input type="checkbox" name="is_active" class="textinput textInput" id="id_is_active" disabled checked="{{lead.is_active}}">
+
+           </div>
+
+   </div>
+
+
+                   </div>
+                 </div>
+
+                  <!-- <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+    <div id="div_id_created_from_site" class="control-group">
+
+            <label for="id_created_from_site" class="control-label ">
+                Created from site
+            </label>
+
+            <div class="controls">
+
+                    <input type="checkbox" name="created_from_site" class="textinput textInput" id="id_created_from_site" disabled checked="{{lead.created_from_site}}">
+
+            </div>
+
+    </div>
+
+
+                    </div>
+                  </div> -->
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+    <div id="div_id_tags" class="control-group">
+
+            <label for="select-source" class="control-label ">
+                Tags
+            </label>
+
+            <div class="controls">
+
+                    <select name="tags" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" disabled id="select-source" data-live-search="true" multiple="multiple">
+                      {%for item in tags %}
+                      {% if item in lead.tags.all  %}
+                      <option value="{{item.id}}" selected>{{item}}</option>
+                        {% else %}
+                          <option value="{{item.id}}">{{item}}</option>
+                        {% endif %}
+
+
+                      {% endfor %}
+</select>
+
+            </div>
+
+    </div>
+
+
+                      <!-- <a href="" id="tags">  <i class="material-icons">add</i></a> -->
+
+
+                    </div>
+                  </div>
+
+                  <!-- <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+    <div id="div_id_teams" class="control-group">
+
+            <label for="select-source" class="control-label requiredField">
+                Teams<span class="asteriskField">*</span>
+            </label>
+
+
+
+
+
+
+
+            <div class="controls">
+
+                    <select name="teams" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" disabled id="select-source" data-live-search="true" multiple="multiple">
+                      {% for item in team %}
+                      {% if item in lead.teams.all  %}
+                      <option value="{{item.id}}" selected>{{item}}</option>
+                        {% else %}
+                          <option value="{{item.id}}">{{item}}</option>
+                        {% endif %}
+
+
+                      {% endfor %}
+
+</select>
+
+
+            </div>
+
+    </div> -->
+
+
+                    <!-- <a href="" id="teams">  <i class="material-icons">add</i></a> -->
+
+                    <!-- </div>
+                  </div> -->
+                    </div>
+
+                    <!-- <div class="row"> -->
+                    <!-- </div> -->
+
+
+                  <div class="card-footer text-right" >
+
+                    <button type="submit" class="btn btn-rose" disabled>submit</button>
+                  </div>
+                </div>
+
+                </div>
+              </form>
+            </div>
+            </div>
+            </div>
+            </div>
+
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+  <script>
+    $(document).ready(function() {
+      $(".form-control").attr('disabled', true);
+      $(".textinput").attr('disabled', true);
+      $('#datatables').DataTable({
+        "pagingType": "full_numbers",
+        "lengthMenu": [
+          [10, 25, 50, -1],
+          [10, 25, 50, "All"]
+        ],
+        responsive: true,
+
+      });
+
+      var table = $('#datatables').DataTable();
+
+      // Edit record
+
+      $('#contacts').click(function() {
+
+
+        window.open ("",
+        "mycotactwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+
+
+      $('#teams').click(function() {
+
+
+        window.open ("",
+        "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+
+      $('#tags').click(function() {
+
+
+        window.open ("",
+        "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+    });
+  </script>
+  <script>
+      $(document).ready(function() {
+        // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+        demo.initCharts();
+        });
+  </script>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pressure Gauge Uncertainity</title>
+</head>
+
+
+<style>
+         #myStyledTable td {
+         padding: 50px;
+         }
+     @media print{@page {size: landscape}}
+      </style>
+
+<body>
+
+
+<table class="myStyledTable" style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1">
+            <tr>
+               <td>Ua</td>
+               <td>Ub1</td>
+               <td>Ub2</td>
+               <td>Uc</td>
+               <td>Veff.</td>
+               <td>Ue</td>
+
+            </tr>
+
+
+    {% for items in newtest.pressure_observation.first.pressure_item.all %}
+
+
+
+            <tr>
+               <td>{{ items.nominal_value }}</td>
+               <td>{{ items.pr_ItemUncertainty.ub1|floatformat:2 }}</td>
+               <td>{{items.pr_ItemUncertainty.ub2|floatformat:2}}</td>
+               <td>{{ items.pr_ItemUncertainty.uc|floatformat:2 }}</td>
+               <td>{{ items.pr_ItemUncertainty.veff|floatformat:2 }}</td>
+               <td>{{ items.pr_ItemUncertainty.ue|floatformat:2 }}</td>
+
+            </tr>
+
+
+         </table>
+
+            {% endfor %}
+
+
+
+
+
+
+
+</body>
+
+
+
+
+
+<script type="text/javascript">
+      $( document ).ready(function() {
+              window.print();
+              // PrintPanel()
+
+               });
+   </script>
+</html>

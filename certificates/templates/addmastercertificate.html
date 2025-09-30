@@ -1,0 +1,452 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+
+
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+           <div class=" col-12 mr-auto ml-auto">
+             <form method="POST">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Add your new SRF here</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     ll
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     dd
+
+                   </div>
+                   </div>
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                    ddd
+                   </div>
+                   </div>
+
+                   <div class="col-sm-6 pt-1">
+<br>
+                     <div class="form-group">
+                       gg
+                     </div>
+                   </div>
+
+
+                 <div class="col-sm-6">
+
+                   <div class="form-group">
+                     gg
+                   </div>
+                 </div>
+                 <div class="col-md-12">
+
+                  <div class="card-body ">
+                                    <div class="well clearfix">
+                                       <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>
+                                     </div>
+
+
+                                       <table class="table table-bordered" id="tbl_posts">
+                                         <thead>
+                                           <tr>
+                                             <th>Job.No.</th>
+                                             <!-- <th colspan="4">Job Number</th> -->
+                                             <th >Instruments Name</th>
+                                             <th>Make/Model</th>
+                                             <th>Mfr. No.</th>
+                                             <th>Party I/D</th>
+                                               <th>Range</th>
+                                             <th>Resolution /<br>Least Count</th>
+                                             <th>Accuracy/<br> Specification</th>
+ <!--                                              <th>Charges</th>-->
+                                               <th>Accessories Detail</th>
+                                                <th>Action</th>
+                                           </tr>
+                                         </thead>
+                                         <tfoot>
+
+
+                 </tfoot>
+                                         <tbody id="tbl_posts_body">
+
+
+ {% for item in dataP.instrument.all %}
+                                           <tr id="rec-{{forloop.counter}}" class="item">
+
+                                               <td><span class="sn">{{ forloop.counter }}</span>.</td>
+
+
+
+
+
+
+
+                                             <td class="instr" width="25%">
+
+
+
+
+
+
+                                                <p   data-id="{{ item.instrument.id }}" value="" class="description" >{{ item.instrument }} </p>
+
+
+
+
+                                               <!-- <select name="itemName" type="select" class="selectpicker form-control wo_uuc bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+                                                 {% for item in ints %}
+                                                     <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                     {% endfor %}
+                                                   </select> -->
+
+                                             </td>
+                                             <td class="make"> <p class="description "> {{ item.make_model }} </p></td>
+
+
+ <td class="mfr"> <p class="description"> {{ item.mfrno }} </p></td>
+                                           <td class="party"> <p class="description"> {{ item.partyID }} </p></td>
+
+                                           <td class="rng"> <p class="description"> {{ item.range }} </p></td>
+                                           <td class="lstcnt"> <p class="description"> {{ item.least_count }} </p></td>
+
+                                             <td class="accu"> <p class="description"> {{ item.accuracy }} </p></td>
+
+ <!--                                            <td class="char"> <p class="description"> {{ item.charges }} </p></td>-->
+
+                                           <td class="access"> <p class="description"> {{ item.accessories }} </p></td>
+
+ <!--                                             <td class="party"><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>-->
+                                               <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>
+
+                                           </tr>
+
+
+ {% endfor %}
+
+
+
+                                         </tbody>
+                                       </table>
+                                     </div>
+
+                                     <div style="display:none;">
+                                       <table id="sample_table">
+
+
+
+
+                                         <tr id="" class="item2">
+                                           <td><span class="sn">1</span>.</td>
+
+
+                                           <td class="instr" width="35%">
+
+                                             <select name="itemName" type="select" class="form-select wo_uuc  form-control bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+
+                                                {% for item in ints %}
+                                                    <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                    {% endfor %}
+                                                  </select>
+
+                                           </td>
+                                             <td> 55</td>
+                                           <td>
+                                            55
+
+
+                                         </td>
+                                         <td>55</td>
+
+                                         <td>5556</td>
+                                         <td>7</td>
+
+                                         <td>88</td>
+
+
+                                         <td>99</td>
+
+                                          <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+                                         </tr>
+
+                                      </table>
+                                     </div>
+
+
+                                   </div>
+
+                 <div class="col-sm-4 pt-1">
+
+                   <div class="form-group">
+                     66
+                   </div>
+                 </div>
+                 <div class="col-sm-4">
+
+                   <div class="form-group pt-4">
+                     33
+                   </div>
+                   </div>
+
+
+
+
+
+                   <div class="col-sm-4">
+
+                     <div class="form-group pt-4">
+                       33
+                     </div>
+                   </div>
+                   <div class="col-sm-4">
+
+                     <div class="form-group pt-4">
+                       22
+                     </div>
+                   </div>
+
+
+
+
+
+
+
+
+                   </div>
+
+                   <!-- <div class="row"> -->
+                   <!-- </div> -->
+
+
+                 <div class="card-footer text-right">
+
+                   <button id="subMButt" type="button" class="btn btn-rose">submit</button>
+                 </div>
+               </div>
+
+               </div>
+             </form>
+           </div>
+           </div>
+           </div>
+           </div>
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+ <script>
+   $(document).ready(function() {
+     $('#datatables').DataTable({
+       "pagingType": "full_numbers",
+       "lengthMenu": [
+         [10, 25, 50, -1],
+         [10, 25, 50, "All"]
+       ],
+       responsive: true,
+
+     });
+
+     var table = $('#datatables').DataTable();
+
+     // Edit record
+
+
+
+     $('#jobitems').click(function() {
+
+
+       window.open ("",
+       "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+     });
+
+   });
+ </script>
+ <script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+
+
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             e.preventDefault();
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+
+               var content = jQuery('#sample_table tr'),
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+               });
+         </script>
+         <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+         </script>
+
+         <script>
+
+
+
+           $( ".qtyE" ).change(function() {
+
+             abc = $(this).val();
+             valPr = $(this).closest("tr").find(".upE").val()
+             valTotal = parseInt(abc)*parseInt(valPr);
+
+             $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+
+});
+
+$( ".upE" ).change(function() {
+
+ abc = $(this).val();
+ valPr = $(this).closest("tr").find(".qtyE").val()
+ valTotal = parseInt(abc)*parseInt(valPr);
+
+ $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+
+});
+
+           $("#subMButt").click(function( event ) {
+
+           var arrayOI = []
+           $("tr.item").each(function() {
+             var dictOI = {};
+             // alert($(this).find('#id_calibratedBy').val());
+             // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+             dictOI["sNo"] = $(this).find('.sn').text();
+
+
+             dictOI["itemName"] = $(this).find('.wo_uuc option:selected').val();
+             dictOI["make_model"] = $(this).find('.make-model').val();
+             dictOI["mfrno"] = $(this).find('.mfrno').val();
+
+
+             dictOI["partyID"] = $(this).find(".partyID").val();
+
+             dictOI["range"] = $(this).find(".range").val();
+             dictOI["least_count"] = $(this).find(".least_count").val();
+
+             dictOI["accuracy"] = $(this).find(".accuracy").val();
+             dictOI["charges"] = $(this).find(".charges").val();
+
+             dictOI["accessories"] = $(this).find(".accessories").val();
+
+
+
+             if(dictOI["itemName"] != '' && dictOI["make_model"]!= '' && dictOI["mfrno"]!='' && dictOI["partyID"]!= ''){
+             arrayOI.push(dictOI);
+           }
+
+             });
+
+               $.ajax({
+                     type:'POST',
+                     url:'{% url "srf:newSRF" %}',
+                     data:{
+                         srfno: $('#id_srfno').val(),
+                         applied_date:$('#id_applied_date').val(),
+                         customer_ref:$('#id_customer_ref').val(),
+                         customer:$('#select-source option:selected').val(),
+                         decision_rule:$('#id_decision_rule').val(),
+                         validity_of_calibration:$('#id_validity_of_calibration').val(),
+                         special_instructions:$('#id_special_instructions').val(),
+                         expected_date: $('#id_expected_date').val(),
+                         starting_date: $('#id_starting_date').val(),
+
+                         end_date:$('#id_end_date').val(),
+                         billNo:$('#id_billNo').val(),
+                         bill_date:$('#id_bill_date').val(),
+                         preparedBy: $('#id_preparedBy').val(),
+                         signature: $('#id_signature').val(),
+                         checkedBy: $('#id_checkedBy').val(),
+                         contact: $('#id_contact').val(),
+                         contact_name: $('#id_contact_name').val(),
+
+
+
+                         'arrayOID[]':  JSON.stringify(arrayOI),
+
+                         csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                         action: 'post'
+                     },
+                     data_type : 'html',
+                     success: function (data) {
+                         window.location.href='{% url 'srf:srfdashboard' %}'
+                     },
+                     error: function (data) {
+                         console.log("Got an error dude " + data);
+                     }
+                 });
+
+           // alert( "Handler for .submit() called." );
+         });
+
+         // $(".changing").on("input", function() {
+         //
+         //   var qty = $(this).find("input#id_qty").val()
+         //   var unitprice = $("input#id_unit_price").val()
+         //
+         //   alert(JSON.stringify(this))
+         // });
+         </script>
+
+
+{% endblock %}

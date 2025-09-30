@@ -1,0 +1,615 @@
+
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+<style>
+
+
+#obsS{
+border:none;
+}
+
+#nomS{
+border:none;
+width: 54px;
+}
+</style>
+
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+           <div class="card ">
+              <div class="card-header card-header-rose card-header-icon">
+                 <div class="card-icon">
+                    <i class="material-icons">mail_outline</i>
+                 </div>
+                 <h4 class="card-title">Calibration Observation Dial Gauge</h4>
+              </div>
+              <div class="card-body itemTYCard">
+                 <div class="row">
+                    <div class="col-md-12">
+                       <div class="card-body ">
+                          <div class="well clearfix">
+                             <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Observation Record</a>
+                          </div>
+                          <div class="row">
+                             <div class="col-sm-4">
+                                <div class="form-group">
+                                   {{ Dimension1.starting_temp|as_crispy_field }}
+                                </div>
+                             </div>
+                             <div class="col-sm-4">
+                                <div class="form-group">
+                                   {{ Dimension1.middle_temp|as_crispy_field }}
+                                </div>
+                             </div>
+                             <div class="col-sm-4">
+                                <div class="form-group">
+                                   {{ Dimension1.ending_temp|as_crispy_field }}
+                                </div>
+                             </div>
+                             <div class="col-sm-4">
+                                <div class="form-group">
+                                  <label> Least Count </label>
+                                  <input class="least_count form form-control" type="number">
+                                </div>
+                             </div>
+                          </div>
+                          <table class="table table-bordered" id="tbl_posts">
+                             <thead>
+                                <tr>
+                                   <th>S.No.</th>
+                                   <th class="text-center">(Std.) Nominal Value in <input class="font-weight-bold" id="nomS" disabled value=""></th>
+                                   <th>Unit Used</th>
+                                   <th class="text-center">
+                                      (UUC) Actual Values Observed <input class="font-weight-bold" id="obsS" disabled value="">
+                                      <table style="border:none; width: 100%;">
+                                         <thead>
+                                            <tr>
+                                               <td>X1</td>
+                                               <td>X2</td>
+                                               <td>X3</td>
+                                               <td>X4</td>
+                                               <td>X5</td>
+                                            </tr>
+                                         </thead>
+                                      </table>
+                                   </th>
+                                   <th>Unit Used</th>
+                                   <th>Average  </th>
+                                   <th>Uncertainty </th>
+                                  <th>Error UUC-Std </th>
+                                   <th>Action</th>
+                                </tr>
+                             </thead>
+                             <tfoot>
+                             </tfoot>
+                             <tbody id="tbl_posts_body">
+                                <tr id="rec-1" class="item apme">
+                                   <td class="sno"><span class="sn">1</span>.</td>
+                                   <td class="instr" >
+                                      {{ observIt.nominal_value }}
+                                   </td>
+                                   <td>
+                                      <select class="form-control nomUnit text-center" data-style="btn btn-link" >
+                                         {% for m, n in dimensions_unit %}
+                                         <option value="{{m}}">{{n}}</option>
+                                         {% endfor %}
+                                      </select>
+                                   </td>
+
+                                   <td class="obsin">
+                                      <table>
+                                         <tr>
+                                            <td>{{ observIt.observation_1 }}</td>
+                                            <td>{{ observIt.observation_2 }}</td>
+                                            <td>{{ observIt.observation_3 }}</td>
+                                            <td>{{ observIt.observation_4 }}</td>
+                                            <td>{{ observIt.observation_5 }}</td>
+                                         </tr>
+                                      </table>
+                                   </td>
+
+                                   <td>
+                                      <select class="form-control obsUnit text-center" data-style="btn btn-link" >
+                                         {% for m, n in dimensions_unit %}
+                                         <option value="{{m}}">{{n}}</option>
+                                         {% endfor %}
+                                      </select>
+                                   </td>
+                                   <td><input class="form-control totalE" disabled value="0"></td>
+                                   <td><input type="number" disabled class="uncertainP form-control" value=0> </input></td>
+
+
+                                     <td> <input type="number" disabled class="errorE form-control" value=0> </input>  </td>
+                                   <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                </tr>
+                             </tbody>
+                          </table>
+                          <div class="row">
+                             <div class="col-sm-12">
+                                <div class="form-group bmd-form-group">
+                                   <div id="div_id_remarks" class="control-group">
+                                      <label for="id_remarks" class="control-label ">
+                                      Remarks
+                                      </label>
+                                      <div class="controls">
+                                         <textarea name="remarks" cols="40" rows="10" class="form-control textarea" id="id_remarks"></textarea>
+                                      </div>
+                                   </div>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                       <div class="card-footer text-right">
+                          <div class="col-sm-12">
+                            <button type="button" id="fetchButton" class="btn btn-rose fetchButton">fetch</button>
+                             <button type="button" id="subMButt2" class="btn btn-rose">Submit</button>
+                              <button type="button" id="saveObs" class="btn btn-rose">Save</button>
+                          </div>
+                       </div>
+                       <div style="display:none;">
+                          <table id="sample_table">
+                             <tr id="" class="item">
+                                <td class="sno"> <span class="sn">1</span>.</td>
+                                <td class="instr" >
+                                   {{ observIt.nominal_value }}
+                                </td>
+
+                                <td>
+                                      <select class="form-control nomUnit text-center" data-style="btn btn-link" >
+                                         {% for m, n in dimensions_unit %}
+                                         <option value="{{m}}">{{n}}</option>
+                                         {% endfor %}
+                                      </select>
+                                   </td>
+
+                                <td class="obsin">
+                                   <table>
+                                      <tr>
+                                         <td>{{ observIt.observation_1 }}</td>
+                                         <td>{{ observIt.observation_2 }}</td>
+                                         <td>{{ observIt.observation_3 }}</td>
+                                         <td>{{ observIt.observation_4 }}</td>
+                                         <td>{{ observIt.observation_5 }}</td>
+                                      </tr>
+                                   </table>
+                                </td>
+
+                                <td>
+                                      <select class="form-control obsUnit text-center" data-style="btn btn-link" >
+                                         {% for m, n in dimensions_unit %}
+                                         <option value="{{m}}">{{n}}</option>
+                                         {% endfor %}
+                                      </select>
+                                   </td>
+
+                                <td><input class="form-control totalE" disabled value="0"></td>
+                                <td><input type="number" disabled class="uncertainP form-control" value=0> </input></td>
+
+                                  <td> <input type="number" disabled class="errorE form-control" value=0> </input>  </td>
+                                <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                             </tr>
+                          </table>
+                       </div>
+                    </div>
+                 </div>
+              </div>
+           </div>
+         </div>
+         </div>
+         </div>
+
+
+
+
+
+
+<script src="{% static 'js/core/jquery.min.js' %}"></script>
+
+ <script>
+     $(document).ready(function() {
+       $( ".obsN " ).change(function() {
+
+         val1 = $(this).closest("tr").find(".obs1").val();
+         val2 = $(this).closest("tr").find(".obs2").val();
+         val3 = $(this).closest("tr").find(".obs3").val();
+         val4 = $(this).closest("tr").find(".obs4").val();
+         val5 = $(this).closest("tr").find(".obs5").val();
+         starting_temp = $(this).closest("tr").find(".starting_temp").val();
+         ending_temp = $(this).closest("tr").find(".ending_temp").val();
+         middle_temp = $(this).closest("tr").find(".middle_temp").val();
+         avgtemp = (parseFloat(starting_temp) + parseFloat(ending_temp) + parseFloat(middle_temp))/3
+
+         averageVale = (parseFloat(val1) + parseFloat(val2) + parseFloat(val3) + parseFloat(val4) + parseFloat(val5))/5
+
+
+
+        abc = $(this).closest("tr").parent().closest('tr').find(".totalE").val(averageVale);
+
+        initVal = parseFloat($(this).closest("tr").parent().closest('tr').find(".nomVal").val());
+
+        calcVal = (initVal-averageVale)
+
+        $(this).closest("tr").parent().closest('tr').find(".errorE").val(calcVal);
+
+
+
+
+
+});
+
+
+ });
+ </script>
+
+          <script>
+
+$(document).delegate('.fetchButton', 'click', function(e) {
+ $("tr.apme").each(function() {
+
+
+   if($(this).find('.obs1').val()!=''){
+   duc_id='{{ srfN.instrument.id }}';
+
+
+
+    lc_duc = $(this).closest('.itemTYCard').find('.lc_duc').val()
+
+   lc_duc_unit = $(this).closest('.itemTYCard').find('.lc_duc_unit').val()
+
+
+   starting_temp= $("#id_starting_temp").val();
+   ending_temp= $("#id_ending_temp").val();
+
+
+
+   lc_duc_unit_parameter = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val()
+
+   cal_point = $(this).find('.nomVal').val()
+   cal_point_unit = $(this).closest('table').find('.nomValUnit option:selected').val()
+
+   // $(this).find('.wo_uuc option:selected').val();
+
+   obs_point_unit = $(this).closest('table').find(".obsValUnit option:selected").val()
+
+   obs1 = $(this).find('.obs1').val()
+
+   obs2 = $(this).find('.obs2').val()
+
+   obs3 = $(this).find('.obs3').val()
+
+   obs4 = $(this).find('.obs4').val()
+
+   obs5 = $(this).find('.obs5').val()
+
+   nomUnit = $(this).find('.nomUnit option:selected').val()
+   obsUnit = $(this).find('.obsUnit option:selected').val()
+
+
+
+   range= $('.range').val()
+
+   middle_temp= $(this).closest('.itemTYCard').find('.middle_temp').val()
+   least_count= $(this).closest('.itemTYCard').find('.least_count').val()
+   // alert(starting_temp)
+   avgtemp = (parseFloat(starting_temp) + parseFloat(ending_temp) + parseFloat(middle_temp))/3
+   // avgtemp= $(this).find('.avgtemp').val()
+
+   tempP = avgtemp
+
+
+
+
+            $.ajax({
+                  type:'POST',
+                  url:'{% url 'observation:dimUncertainView' %}',
+                  context: this,
+                  data:{
+                       duc_id: duc_id,
+                       lc_duc: lc_duc,
+                       lc_duc_unit:lc_duc_unit,
+                       lc_duc_unit_parameter: lc_duc_unit_parameter,
+                       cal_point: cal_point,
+                       cal_point_unit: cal_point_unit,
+                       obs_point_unit: obs_point_unit,
+                       obs1: obs1,
+                       obs2: obs2,
+                       obs3: obs3,
+                       obs4: obs4,
+                       obs5: obs5,
+                       nomUnit:nomUnit,
+                       obsUnit:obsUnit,
+                       range:range,
+                       starting_temp:starting_temp,
+                       ending_temp:ending_temp,
+                       middle_temp:middle_temp,
+                       avgtemp:avgtemp,
+                       tempP:tempP,
+                       least_count:least_count,
+
+
+                      csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                      action: 'post'
+                  },
+                  data_type : 'html',
+                  success: function (data) {
+                    console.log(data)
+
+
+
+                    unc = $(this).find('.uncertainP').val(JSON.parse(data)["Up"])
+                    unc2 = $(this).find('.leastE').val(JSON.parse(data)["U"])
+
+                  },
+                  error: function (data) {
+                      console.log("Got an error dude " + data);
+                  }
+              });
+
+ }
+
+ });
+ });
+
+
+            </script>
+
+
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+
+               var content = jQuery('#sample_table > tbody > tr').not("#tbl_posts tbody tr table ");
+
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item apme');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+
+
+
+               });
+
+         </script>
+
+
+
+         <script>
+             $(document).delegate('#subMButt2', 'click', function(e) {
+
+
+
+             arrayOI = []
+             check_source_measure = '{{check_source_measure}}';
+
+             $("tr.item").each(function() {
+
+
+             if($(this).find('.obs1').val()!=''){
+
+
+
+             sfn_id= '{{ srfN.id }}';
+             id_calibration_performed_at = $("#id_calibration_performed_at").val()
+             cal_observation_no = $("#id_cal_observation_number").val()
+             least_count = $(".least_count").val()
+             remarks =$("#id_remarks").val()
+             start_temp = $("#id_starting_temp").val()
+             end_temp = $("#id_ending_temp").val()
+             button_clicked = 'Submit'
+
+
+          var dictOI = {};
+                          // alert($(this).find('#id_calibratedBy').val());
+                          // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                          dictOI['sn'] = $(this).find('.sn').text();
+                          dictOI["duc_id"] = '{{ srfN.instrument.id }}';
+                          dictOI["lc_duc"] = $(this).closest('.itemTYCard').find('.lc_duc').val();
+                          dictOI["lc_duc_unit"] = $(this).closest('.itemTYCard').find('.lc_duc_unit').val();
+                          dictOI["lc_duc_unit_parameter"] = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val();
+                          dictOI["cal_point"] = $(this).find('.nomVal').val();
+                          dictOI["cal_point_unit"] = $(this).closest('table').find('.nomValUnit option:selected').val();
+                          dictOI["obs_point_unit"] = $(this).closest('table').find(".obsValUnit option:selected").val();
+                          dictOI["obs1"] = $(this).find('.obs1').val();
+                          dictOI["obs2"] = $(this).find('.obs2').val();
+                          dictOI["obs3"] = $(this).find('.obs3').val();
+                          dictOI["obs4"] = $(this).find('.obs4').val();
+                          dictOI["obs5"] = $(this).find('.obs5').val();
+
+                          dictOI["nomUnit"] = $(this).find('.nomUnit option:selected').val();
+                          dictOI["obsUnit"] = $(this).find('.obsUnit option:selected').val();
+                          range= $('.range').val();
+
+                          // alert(starting_temp)
+                          avgtemp = (parseFloat(starting_temp) + parseFloat(ending_temp) + parseFloat(middle_temp))/3
+                          tempP = avgtemp;
+                          if(dictOI["lc_duc"] != '' && dictOI["obs_point_unit"]!= '' && dictOI["obs1"]!='' && dictOI["obs2"]!='' && dictOI["obs3"]!='' && dictOI["obs4"]!='' && dictOI["obs5"]!='' && dictOI["nomUnit"]!='' && dictOI["obsUnit"]!=''){
+                          arrayOI.push(dictOI);
+
+                        }
+
+             }
+
+             });
+
+
+             $.ajax({
+             type: 'POST',
+             url : '{% url 'observation:dimitemtestView' %}',
+             context: this,
+
+             data:{
+
+             sfn_id : sfn_id,
+             id_calibration_performed_at: id_calibration_performed_at,
+             cal_observation_no : cal_observation_no,
+             remarks:remarks,
+             range:range,
+             start_temp: start_temp,
+             end_temp: end_temp,
+             least_count: least_count,
+             check_source_measure:check_source_measure,
+             id_calibration_performed_at: id_calibration_performed_at,
+             avgtemp:avgtemp,
+             tempP:tempP,
+             button_clicked:button_clicked,
+
+
+              'arrayOID[]':  JSON.stringify(arrayOI),
+             csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+             action: 'post',
+             },
+             data_type : 'html',
+                  success: function (data) {
+                            console.log(data)
+                            window.location.href='{% url 'observation:technicaldashboard'  %}'
+                          },
+                          error: function (data) {
+                              console.log("Got an error dude " + data);
+                          }
+             });
+
+
+               });
+
+         </script>
+
+
+         <script>
+             $(document).delegate('#saveObs', 'click', function(e) {
+
+             arrayOI = []
+             check_source_measure = '{{check_source_measure}}';
+
+             $("tr.item").each(function() {
+             if($(this).find('.obs1').val()!=''){
+             sfn_id= '{{ srfN.id }}';
+             id_calibration_performed_at = $("#id_calibration_performed_at").val()
+             cal_observation_no = $("#id_cal_observation_number").val()
+             least_count = $(".least_count").val()
+             remarks =$("#id_remarks").val()
+             start_temp = $("#id_starting_temp").val()
+             end_temp = $("#id_ending_temp").val()
+             button_clicked = 'Save'
+
+
+          var dictOI = {};
+                          // alert($(this).find('#id_calibratedBy').val());
+                          // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                          dictOI['sn'] = $(this).find('.sn').text();
+                          dictOI["duc_id"] = '{{ srfN.instrument.id }}';
+                          dictOI["lc_duc"] = $(this).closest('.itemTYCard').find('.lc_duc').val();
+                          dictOI["lc_duc_unit"] = $(this).closest('.itemTYCard').find('.lc_duc_unit').val();
+                          dictOI["lc_duc_unit_parameter"] = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val();
+                          dictOI["cal_point"] = $(this).find('.nomVal').val();
+                          dictOI["cal_point_unit"] = $(this).closest('table').find('.nomValUnit option:selected').val();
+                          dictOI["obs_point_unit"] = $(this).closest('table').find(".obsValUnit option:selected").val();
+                          dictOI["obs1"] = $(this).find('.obs1').val();
+                          dictOI["obs2"] = $(this).find('.obs2').val();
+                          dictOI["obs3"] = $(this).find('.obs3').val();
+                          dictOI["obs4"] = $(this).find('.obs4').val();
+                          dictOI["obs5"] = $(this).find('.obs5').val();
+                          dictOI["nomUnit"] = $(this).find('.nomUnit option:selected').val();
+                          dictOI["obsUnit"] = $(this).find('.obsUnit option:selected').val();
+                          range= $('.range').val();
+
+                          // alert(starting_temp)
+                          avgtemp = (parseFloat(starting_temp) + parseFloat(ending_temp) + parseFloat(middle_temp))/3
+                          tempP = avgtemp;
+                          if(dictOI["lc_duc"] != '' && dictOI["obs_point_unit"]!= '' && dictOI["obs1"]!='' && dictOI["obs2"]!='' && dictOI["obs3"]!='' && dictOI["obs4"]!='' && dictOI["obs5"]!='' && dictOI["nomUnit"]!='' && dictOI["obsUnit"]!=''){
+                          arrayOI.push(dictOI);
+
+                        }
+
+             }
+
+             });
+
+
+             $.ajax({
+             type: 'POST',
+             url : '{% url 'observation:dimitemtestView' %}',
+             context: this,
+
+             data:{
+
+             sfn_id : sfn_id,
+             id_calibration_performed_at: id_calibration_performed_at,
+             cal_observation_no : cal_observation_no,
+             remarks:remarks,
+             least_count:least_count,
+             range:range,
+             start_temp: start_temp,
+             end_temp: end_temp,
+             least_count: least_count,
+             check_source_measure:check_source_measure,
+             id_calibration_performed_at: id_calibration_performed_at,
+             avgtemp:avgtemp,
+             tempP:tempP,
+             button_clicked:button_clicked,
+
+
+              'arrayOID[]':  JSON.stringify(arrayOI),
+             csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+             action: 'post',
+             },
+             data_type : 'html',
+                  success: function (data) {
+                            console.log(data)
+                            window.location.href='{% url 'observation:observationDashboard'  %}'
+                          },
+                          error: function (data) {
+                              console.log("Got an error dude " + data);
+                          }
+             });
+
+
+               });
+
+         </script>
+
+
+<script>
+     $(document).ready(function() {
+       $( ".nomUnit " ).change(function() {
+
+       $("tr.apme").each(function() {
+
+        unit_nom = $('.nomUnit').val()
+        abc = $("#nomS").val(unit_nom)
+        nomUnit =$(this).closest('table').find('.nomUnit option:selected').val();
+
+
+       });
+       });
+
+       $( ".obsUnit" ).change(function() {
+       unit_obs = $('.obsUnit').val()
+       abc = $("#obsS").val(unit_obs)
+       });
+
+
+
+
+       unit_nom = $('.nomUnit').val()
+       abc = $("#nomS").val(unit_nom)
+       unit_obs = $('.obsUnit').val()
+       abcd = $("#obsS").val(unit_obs)
+
+
+       });
+ </script>
+
+
+{% endblock %}

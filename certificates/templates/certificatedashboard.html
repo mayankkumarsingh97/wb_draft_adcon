@@ -1,0 +1,534 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+<script src="https://docraptor.com/docraptor-1.0.0.js"></script>
+
+<div class="content">
+  <div class="content">
+    <div class="container-fluid">
+
+
+      <div class="row">
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-warning card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">weekend</i>
+              </div>
+              <p class="card-category">Certificate This Year</p>
+              <h3 class="card-title">{{cyr}}</h3>
+            </div>
+            <div class="card-footer">
+              <div class="stats">
+                <i class="material-icons text-danger">warning</i>
+                <a href="#pablo">Certificate This Year</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-rose card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">equalizer</i>
+              </div>
+              <p class="card-category">Certificate This Month</p>
+              <h3 class="card-title">{{cmn}}</h3>
+            </div>
+            <div class="card-footer">
+              <div class="stats">
+                <i class="material-icons">local_offer</i> Certificate This Month
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-success card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">store</i>
+              </div>
+              <p class="card-category">Upcoming Reveals</p>
+              <h3 class="card-title">{{upcoming}}</h3>
+            </div>
+            <div class="card-footer">
+              <div class="stats">
+                <i class="material-icons">date_range</i> Upcoming Reveals
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-info card-header-icon">
+              <div class="card-icon">
+                <i class="fa fa-twitter"></i>
+              </div>
+              <p class="card-category">Certificate All Time</p>
+              <h3 class="card-title"></h3>
+            </div>
+            <div class="card-footer">
+              <div class="stats">
+                <i class="material-icons">update</i> Certificate All Time
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+        <div class="col-md-6 ">
+          <div class="card">
+            <div class="card-header card-header-icon card-header-rose">
+              <div class="card-icon">
+                <i class="material-icons">insert_chart</i>
+              </div>
+              <h4 class="card-title">Multiple Bars Chart
+                <small>- Bar Chart</small>
+              </h4>
+            </div>
+            <div class="card-body">
+              <div id="multipleBarsChart" class="ct-chart cert">
+                <!-- <svg xmlns:ct="http://gionkunz.github.com/chartist-js/ct" width="100%" height="300px" class="ct-chart-bar" style="width: 100%; height: 300px;"><g class="ct-grids"><line y1="265" y2="265" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="237.22222222222223" y2="237.22222222222223" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="209.44444444444446" y2="209.44444444444446" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="181.66666666666669" y2="181.66666666666669" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="153.88888888888889" y2="153.88888888888889" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="126.11111111111111" y2="126.11111111111111" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="98.33333333333334" y2="98.33333333333334" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="70.55555555555554" y2="70.55555555555554" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="42.77777777777777" y2="42.77777777777777" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line><line y1="15" y2="15" x1="50" x2="514.6000366210938" class="ct-grid ct-vertical"></line></g><g><g class="ct-series ct-series-a"><line x1="54.358334859212235" x2="54.358334859212235" y1="265" y2="114.44444444444446" class="ct-bar" ct:value="542" opacity="1"></line><line x1="93.0750045776367" x2="93.0750045776367" y1="265" y2="141.94444444444446" class="ct-bar" ct:value="443" opacity="1"></line><line x1="131.7916742960612" x2="131.7916742960612" y1="265" y2="176.11111111111111" class="ct-bar" ct:value="320" opacity="1"></line><line x1="170.5083440144857" x2="170.5083440144857" y1="265" y2="48.33333333333334" class="ct-bar" ct:value="780" opacity="1"></line><line x1="209.22501373291016" x2="209.22501373291016" y1="265" y2="111.38888888888889" class="ct-bar" ct:value="553" opacity="1"></line><line x1="247.9416834513346" x2="247.9416834513346" y1="265" y2="139.16666666666669" class="ct-bar" ct:value="453" opacity="1"></line><line x1="286.6583531697591" x2="286.6583531697591" y1="265" y2="174.44444444444446" class="ct-bar" ct:value="326" opacity="1"></line><line x1="325.37502288818354" x2="325.37502288818354" y1="265" y2="144.44444444444446" class="ct-bar" ct:value="434" opacity="1"></line><line x1="364.09169260660804" x2="364.09169260660804" y1="265" y2="107.22222222222223" class="ct-bar" ct:value="568" opacity="1"></line><line x1="402.80836232503253" x2="402.80836232503253" y1="265" y2="95.55555555555554" class="ct-bar" ct:value="610" opacity="1"></line><line x1="441.525032043457" x2="441.525032043457" y1="265" y2="55" class="ct-bar" ct:value="756" opacity="1"></line><line x1="480.2417017618815" x2="480.2417017618815" y1="265" y2="16.388888888888886" class="ct-bar" ct:value="895" opacity="1"></line></g><g class="ct-series ct-series-b"><line x1="64.35833485921223" x2="64.35833485921223" y1="265" y2="150.55555555555554" class="ct-bar" ct:value="412" opacity="1"></line><line x1="103.0750045776367" x2="103.0750045776367" y1="265" y2="197.5" class="ct-bar" ct:value="243" opacity="1"></line><line x1="141.7916742960612" x2="141.7916742960612" y1="265" y2="187.22222222222223" class="ct-bar" ct:value="280" opacity="1"></line><line x1="180.5083440144857" x2="180.5083440144857" y1="265" y2="103.88888888888889" class="ct-bar" ct:value="580" opacity="1"></line><line x1="219.22501373291016" x2="219.22501373291016" y1="265" y2="139.16666666666669" class="ct-bar" ct:value="453" opacity="1"></line><line x1="257.9416834513346" x2="257.9416834513346" y1="265" y2="166.94444444444446" class="ct-bar" ct:value="353" opacity="1"></line><line x1="296.6583531697591" x2="296.6583531697591" y1="265" y2="181.66666666666669" class="ct-bar" ct:value="300" opacity="1"></line><line x1="335.37502288818354" x2="335.37502288818354" y1="265" y2="163.88888888888889" class="ct-bar" ct:value="364" opacity="1"></line><line x1="374.09169260660804" x2="374.09169260660804" y1="265" y2="162.77777777777777" class="ct-bar" ct:value="368" opacity="1"></line><line x1="412.80836232503253" x2="412.80836232503253" y1="265" y2="151.11111111111111" class="ct-bar" ct:value="410" opacity="1"></line><line x1="451.525032043457" x2="451.525032043457" y1="265" y2="88.33333333333334" class="ct-bar" ct:value="636" opacity="1"></line><line x1="490.2417017618815" x2="490.2417017618815" y1="265" y2="71.94444444444446" class="ct-bar" ct:value="695" opacity="1"></line></g><g class="ct-series ct-series-c"><line x1="74.35833485921223" x2="74.35833485921223" y1="265" y2="114.44444444444446" class="ct-bar" ct:value="542" opacity="1"></line><line x1="113.0750045776367" x2="113.0750045776367" y1="265" y2="141.94444444444446" class="ct-bar" ct:value="443" opacity="1"></line><line x1="151.7916742960612" x2="151.7916742960612" y1="265" y2="176.11111111111111" class="ct-bar" ct:value="320" opacity="1"></line><line x1="190.5083440144857" x2="190.5083440144857" y1="265" y2="48.33333333333334" class="ct-bar" ct:value="780" opacity="1"></line><line x1="229.22501373291016" x2="229.22501373291016" y1="265" y2="111.38888888888889" class="ct-bar" ct:value="553" opacity="1"></line><line x1="267.9416834513346" x2="267.9416834513346" y1="265" y2="139.16666666666669" class="ct-bar" ct:value="453" opacity="1"></line><line x1="306.6583531697591" x2="306.6583531697591" y1="265" y2="174.44444444444446" class="ct-bar" ct:value="326" opacity="1"></line><line x1="345.37502288818354" x2="345.37502288818354" y1="265" y2="144.44444444444446" class="ct-bar" ct:value="434" opacity="1"></line><line x1="384.09169260660804" x2="384.09169260660804" y1="265" y2="107.22222222222223" class="ct-bar" ct:value="568" opacity="1"></line><line x1="422.80836232503253" x2="422.80836232503253" y1="265" y2="95.55555555555554" class="ct-bar" ct:value="610" opacity="1"></line><line x1="461.525032043457" x2="461.525032043457" y1="265" y2="55" class="ct-bar" ct:value="756" opacity="1"></line><line x1="500.2417017618815" x2="500.2417017618815" y1="265" y2="16.388888888888886" class="ct-bar" ct:value="895" opacity="1"></line></g><g class="ct-series ct-series-d"><line x1="84.35833485921223" x2="84.35833485921223" y1="265" y2="150.55555555555554" class="ct-bar" ct:value="412" opacity="1"></line><line x1="123.0750045776367" x2="123.0750045776367" y1="265" y2="197.5" class="ct-bar" ct:value="243" opacity="1"></line><line x1="161.7916742960612" x2="161.7916742960612" y1="265" y2="187.22222222222223" class="ct-bar" ct:value="280" opacity="1"></line><line x1="200.5083440144857" x2="200.5083440144857" y1="265" y2="103.88888888888889" class="ct-bar" ct:value="580" opacity="1"></line><line x1="239.22501373291016" x2="239.22501373291016" y1="265" y2="139.16666666666669" class="ct-bar" ct:value="453" opacity="1"></line><line x1="277.9416834513346" x2="277.9416834513346" y1="265" y2="166.94444444444446" class="ct-bar" ct:value="353" opacity="1"></line><line x1="316.6583531697591" x2="316.6583531697591" y1="265" y2="181.66666666666669" class="ct-bar" ct:value="300" opacity="1"></line><line x1="355.37502288818354" x2="355.37502288818354" y1="265" y2="163.88888888888889" class="ct-bar" ct:value="364" opacity="1"></line><line x1="394.09169260660804" x2="394.09169260660804" y1="265" y2="162.77777777777777" class="ct-bar" ct:value="368" opacity="1"></line><line x1="432.80836232503253" x2="432.80836232503253" y1="265" y2="151.11111111111111" class="ct-bar" ct:value="410" opacity="1"></line><line x1="471.525032043457" x2="471.525032043457" y1="265" y2="88.33333333333334" class="ct-bar" ct:value="636" opacity="1"></line><line x1="510.2417017618815" x2="510.2417017618815" y1="265" y2="71.94444444444446" class="ct-bar" ct:value="695" opacity="1"></line></g></g><g class="ct-labels"><foreignObject style="overflow: visible;" x="50" y="270" width="38.71666971842448" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Jan</span></foreignObject><foreignObject style="overflow: visible;" x="88.71666971842447" y="270" width="38.71666971842448" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Feb</span></foreignObject><foreignObject style="overflow: visible;" x="127.43333943684895" y="270" width="38.716669718424484" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Mar</span></foreignObject><foreignObject style="overflow: visible;" x="166.15000915527344" y="270" width="38.71666971842447" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Apr</span></foreignObject><foreignObject style="overflow: visible;" x="204.8666788736979" y="270" width="38.71666971842447" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Mai</span></foreignObject><foreignObject style="overflow: visible;" x="243.58334859212238" y="270" width="38.7166697184245" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Jun</span></foreignObject><foreignObject style="overflow: visible;" x="282.3000183105469" y="270" width="38.71666971842444" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Jul</span></foreignObject><foreignObject style="overflow: visible;" x="321.0166880289713" y="270" width="38.7166697184245" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Aug</span></foreignObject><foreignObject style="overflow: visible;" x="359.7333577473958" y="270" width="38.7166697184245" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Sep</span></foreignObject><foreignObject style="overflow: visible;" x="398.4500274658203" y="270" width="38.71666971842444" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Oct</span></foreignObject><foreignObject style="overflow: visible;" x="437.16669718424475" y="270" width="38.7166697184245" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Nov</span></foreignObject><foreignObject style="overflow: visible;" x="475.88336690266925" y="270" width="38.7166697184245" height="20"><span class="ct-label ct-horizontal ct-end" xmlns="http://www.w3.org/2000/xmlns/" style="width: 39px; height: 20px;">Dec</span></foreignObject><foreignObject style="overflow: visible;" y="237.22222222222223" x="10" height="27.77777777777778" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">0</span></foreignObject><foreignObject style="overflow: visible;" y="209.44444444444446" x="10" height="27.77777777777778" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">100</span></foreignObject><foreignObject style="overflow: visible;" y="181.66666666666669" x="10" height="27.77777777777777" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">200</span></foreignObject><foreignObject style="overflow: visible;" y="153.8888888888889" x="10" height="27.777777777777786" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">300</span></foreignObject><foreignObject style="overflow: visible;" y="126.11111111111111" x="10" height="27.77777777777777" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">400</span></foreignObject><foreignObject style="overflow: visible;" y="98.33333333333334" x="10" height="27.77777777777777" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">500</span></foreignObject><foreignObject style="overflow: visible;" y="70.55555555555554" x="10" height="27.7777777777778" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">600</span></foreignObject><foreignObject style="overflow: visible;" y="42.77777777777777" x="10" height="27.77777777777777" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">700</span></foreignObject><foreignObject style="overflow: visible;" y="15" x="10" height="27.77777777777777" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 28px; width: 30px;">800</span></foreignObject><foreignObject style="overflow: visible;" y="-15" x="10" height="30" width="30"><span class="ct-label ct-vertical ct-start" xmlns="http://www.w3.org/2000/xmlns/" style="height: 30px; width: 30px;">900</span></foreignObject></g></svg> -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card card-chart">
+            <div class="card-header card-header-icon card-header-danger">
+              <div class="card-icon">
+                <i class="material-icons">pie_chart</i>
+              </div>
+              <h4 class="card-title">Pie Chart</h4>
+            </div>
+            <div class="card-body">
+              <div id="chartPreferences" class="ct-chart"><svg xmlns:ct="http://gionkunz.github.com/chartist-js/ct" width="100%" height="230px" class="ct-chart-pie" style="width: 100%; height: 230px;"><g class="ct-series ct-series-a"><path d="M139.531,195.187A110,110,0,1,0,214.831,5L214.831,115Z" class="ct-slice-pie" ct:value="62"></path></g><g class="ct-series ct-series-b"><path d="M174.338,12.725A110,110,0,0,0,139.811,195.449L214.831,115Z" class="ct-slice-pie" ct:value="32"></path></g><g class="ct-series ct-series-c"><path d="M214.831,5A110,110,0,0,0,173.981,12.867L214.831,115Z" class="ct-slice-pie" ct:value="6"></path></g><g><text dx="265.96895977561167" dy="135.24685039765728" text-anchor="middle" class="ct-label">62%</text><text dx="160.80545426167993" dy="104.6940276977852" text-anchor="middle" class="ct-label">32%</text><text dx="204.5252807495429" dy="60.974201209922136" text-anchor="middle" class="ct-label">6%</text></g></svg></div>
+            </div>
+            <div class="card-footer">
+              <div class="row">
+                <div class="col-md-12">
+                  <h6 class="card-category">Legend</h6>
+                </div>
+                <div class="col-md-12">
+                  <i class="fa fa-circle text-info"></i> Apple
+                  <i class="fa fa-circle text-warning"></i> Samsung
+                  <i class="fa fa-circle text-danger"></i> Windows Phone
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 col-md-12">
+                      <div class="card">
+                        <div class="card-header card-header-tabs card-header-rose">
+                          <div class="nav-tabs-navigation">
+                            <div class="nav-tabs-wrapper">
+                              <span class="nav-tabs-title">Tasks:</span>
+                              <ul class="nav nav-tabs" data-tabs="tabs">
+                                <li class="nav-item">
+                                  <a class="nav-link active" href="#profile" data-toggle="tab">
+                                    <i class="material-icons">bug_report</i> Top Certificate
+                                    <div class="ripple-container"></div>
+                                  </a>
+                                </li>
+                                <li class="nav-item">
+                                  <a class="nav-link" href="#messages" data-toggle="tab">
+                                    <i class="material-icons">code</i> Recent Certificate
+                                    <div class="ripple-container"></div>
+                                  </a>
+                                </li>
+                                <li class="nav-item">
+                                  <a class="nav-link" href="#settings" data-toggle="tab">
+                                    <i class="material-icons">cloud</i> Server
+                                    <div class="ripple-container"></div>
+                                  </a>
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="card-body">
+                          <div class="tab-content">
+                            <div class="tab-pane active" id="profile">
+                              <table class="table">
+                                <tbody>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="" checked="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Sign contract for "What are conference organizers afraid of?"</td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Lines From Great Russian Literature? Or E-mails From My Boss?</td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Flooded: One year later, assessing what was lost and what was found when a ravaging rain swept through metro Detroit
+                                    </td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="" checked="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Create 4 Invisible User Experiences you Never Knew About</td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div class="tab-pane" id="messages">
+                              <table class="table">
+                                <tbody>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="" checked="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Flooded: One year later, assessing what was lost and what was found when a ravaging rain swept through metro Detroit
+                                    </td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Sign contract for "What are conference organizers afraid of?"</td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div class="tab-pane" id="settings">
+                              <table class="table">
+                                <tbody>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Lines From Great Russian Literature? Or E-mails From My Boss?</td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="" checked="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Flooded: One year later, assessing what was lost and what was found when a ravaging rain swept through metro Detroit
+                                    </td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>
+                                      <div class="form-check">
+                                        <label class="form-check-label">
+                                          <input class="form-check-input" type="checkbox" value="" checked="">
+                                          <span class="form-check-sign">
+                                            <span class="check"></span>
+                                          </span>
+                                        </label>
+                                      </div>
+                                    </td>
+                                    <td>Sign contract for "What are conference organizers afraid of?"</td>
+                                    <td class="td-actions text-right">
+                                      <button type="button" rel="tooltip" title="" class="btn btn-primary btn-link btn-sm" data-original-title="Edit Task">
+                                        <i class="material-icons">edit</i>
+                                      </button>
+                                      <button type="button" rel="tooltip" title="" class="btn btn-danger btn-link btn-sm" data-original-title="Remove">
+                                        <i class="material-icons">close</i>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-lg-5 col-md-12">
+        <div class="card">
+          <div class="card-header card-header-text card-header-warning">
+            <div class="card-text">
+              <h4 class="card-title">Upcoming Renavals</h4>
+              <p class="card-category">New employees on 15th September, 2016</p>
+            </div>
+          </div>
+          <div class="card-body table-responsive">
+            <table class="table table-hover">
+              <thead class="text-warning">
+                <tr><th>ID</th>
+                <th>Name</th>
+                <th>Salary</th>
+                <th>Country</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Dakota Rice</td>
+                  <td>$36,738</td>
+                  <td>Niger</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Minerva Hooper</td>
+                  <td>$23,789</td>
+                  <td>Curaçao</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Sage Rodriguez</td>
+                  <td>$56,142</td>
+                  <td>Netherlands</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Philip Chaney</td>
+                  <td>$38,735</td>
+                  <td>Korea, South</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-12">
+                    <div class="card">
+                      <div class="card-header card-header-primary card-header-icon">
+                        <div class="card-icon">
+                          <i class="material-icons">assignment</i>
+                        </div>
+                        <h4 class="card-title">Certificates</h4>
+                      </div>
+                      <div class="card-body">
+                        <div class="toolbar">
+                          <!--        Here you can write extra buttons/actions for the toolbar              -->
+                        </div>
+                        <div class="material-datatables">
+                          <div id="datatables_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                            <div class="row">
+                              <!-- <div class="col-sm-12 col-md-6"><div class="dataTables_length" id="datatables_length"><label>Show <select name="datatables_length" aria-controls="datatables" class="custom-select custom-select-sm form-control form-control-sm"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="-1">All</option></select> entries</label></div></div> -->
+                              <div class="col-sm-12 col-md-6">
+                            <!-- <div id="datatables_filter" class="dataTables_filter"><label><span class="bmd-form-group bmd-form-group-sm"><input type="search" class="form-control form-control-sm" placeholder="Search records" aria-controls="datatables"></span></label></div> -->
+                          </div></div><div class="row"><div class="col-sm-12"><table id="datatables" class="table table-striped table-no-bordered table-hover dataTable dtr-inline" cellspacing="0" width="100%" style="width: 100%;" role="grid" aria-describedby="datatables_info">
+                            <thead>
+                              <tr role="row"><th class="sorting_asc" tabindex="0" aria-controls="datatables" rowspan="1" colspan="1" style="width: 208px;" aria-sort="ascending" aria-label="Name: activate to sort column descending">S.No</th><th class="sorting" tabindex="0" aria-controls="datatables" rowspan="1" colspan="1" style="width: 305px;" aria-label="Position: activate to sort column ascending">Name</th><th class="sorting" tabindex="0" aria-controls="datatables" rowspan="1" colspan="1" style="width: 157px;" aria-label="Office: activate to sort column ascending">Location</th><th class="sorting" tabindex="0" aria-controls="datatables" rowspan="1" colspan="1" style="width: 57px;" aria-label="Age: activate to sort column ascending">Calibrated By</th>
+                               <th class="disabled-sorting text-right sorting" tabindex="0" aria-controls="datatables" rowspan="1" colspan="1" style="width: 242px;" aria-label="Actions: activate to sort column ascending">Actions</th></tr>
+                            </thead>
+                            <tfoot>
+                              <tr><th rowspan="1" colspan="1">S.NO</th><th rowspan="1" colspan="1">Name</th><th rowspan="1" colspan="1">Location</th><th rowspan="1" colspan="1">Nomenclature</th><th class="text-right" rowspan="1" colspan="1">Actions</th></tr>
+                            </tfoot>
+                            <tbody>
+
+                          {% for items in correct_obs %}
+                           <tr role="row" class="odd">
+                                <td tabindex="0" class="sorting_1">{{forloop.counter}}</td>
+
+
+                            <td>{{ items.uucForCalibration.instrument_name }}.</td>
+                            <td>{{items.location}} </td>
+                            <td>{{items.calibrated_by}}</td>
+
+                                <!-- <td>2008/11/28</td> -->
+                                <td class="text-right">
+                                  <!-- <a href="{% url 'certificates:pressurecerti' items.id %}" class="btn btn-link btn-info btn-just-icon like"><i class="material-icons">remove_red_eye</i></a> -->
+                                  <a href="{% url 'observation:viewcertificate' items.id %}" target="_blank" class="btn btn-link btn-warning btn-just-icon edit"><i class="material-icons">arrow_circle_down</i></a>
+
+                                  <!-- <a href="#" class="btn btn-link btn-danger btn-just-icon remove"><i class="material-icons">close</i></a> -->
+                                </td>
+                              </tr>
+                              {% endfor %}
+                              </tbody>
+                          </table></div></div>
+                          <!-- <div class="row"><div class="col-sm-12 col-md-5"><div class="dataTables_info" id="datatables_info" role="status" aria-live="polite">Showing 1 to 10 of 40 entries</div></div><div class="col-sm-12 col-md-7"><div class="dataTables_paginate paging_full_numbers" id="datatables_paginate"><ul class="pagination"><li class="paginate_button page-item first disabled" id="datatables_first"><a href="#" aria-controls="datatables" data-dt-idx="0" tabindex="0" class="page-link">First</a></li><li class="paginate_button page-item previous disabled" id="datatables_previous"><a href="#" aria-controls="datatables" data-dt-idx="1" tabindex="0" class="page-link">Prev</a></li><li class="paginate_button page-item active"><a href="#" aria-controls="datatables" data-dt-idx="2" tabindex="0" class="page-link">1</a></li><li class="paginate_button page-item "><a href="#" aria-controls="datatables" data-dt-idx="3" tabindex="0" class="page-link">2</a></li><li class="paginate_button page-item "><a href="#" aria-controls="datatables" data-dt-idx="4" tabindex="0" class="page-link">3</a></li><li class="paginate_button page-item "><a href="#" aria-controls="datatables" data-dt-idx="5" tabindex="0" class="page-link">4</a></li><li class="paginate_button page-item next" id="datatables_next"><a href="#" aria-controls="datatables" data-dt-idx="6" tabindex="0" class="page-link">Next</a></li><li class="paginate_button page-item last" id="datatables_last"><a href="#" aria-controls="datatables" data-dt-idx="7" tabindex="0" class="page-link">Last</a></li></ul></div></div></div></div>
+                        </div> -->
+                      </div>
+                      <!-- end content-->
+                    </div>
+                    <!--  end card  -->
+                  </div>
+
+      </div>
+
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block script %}
+
+      <script>
+
+        $('#datatables').DataTable( {
+          "pagingType": "full_numbers",
+          "lengthMenu": [
+            [10, 25, 50, -1],
+            [10, 25, 50, "All"]
+          ],
+          responsive: true,
+
+        } );
+      </script>
+
+      <script>
+          $(document).ready(function() {
+            // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+            demo.initCharts();
+            });
+
+            var data = {
+
+      labels: [ {% for item in kurosaki %} '{{ item }}', {% endfor %} ],
+      series: [
+      [{% for item in ichigo %} {{ item }}, {% endfor %}]
+
+      ]
+    };
+
+    new Chartist.Line('.ct-chart', data);
+      </script>
+
+      <script>
+          $(document).ready(function() {
+            // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+            demo.initCharts();
+            });
+
+            var data = {
+
+      labels: [ {% for item in atul %} '{{ item }}', {% endfor %} ],
+      series: [
+      [{% for item in satish %} {{ item }}, {% endfor %}]
+
+      ]
+    };
+
+    new Chartist.multipleBars('.cert', data);
+      </script>
+{% endblock %}

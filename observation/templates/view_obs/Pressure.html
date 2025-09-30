@@ -1,0 +1,694 @@
+
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+
+<style>
+    input {
+  outline: 0;
+  border-width: 0 0 1px;
+  border-color: blue
+}
+input:focus {
+  border-color: green
+}
+
+</style>
+
+
+
+<style>
+    .float{
+	position:fixed;
+	width:60px;
+	height:60px;
+	bottom:40px;
+	right:40px;
+	background-color:#e91e63;
+	color:#FFF;
+	border-radius:50px;
+	text-align:center;
+	box-shadow: 2px 2px 3px #999;
+}
+
+.my-float{
+	margin-top:22px;
+}
+
+.no_border_outline{
+outline: none !important;
+border:none !important;
+text-align: center !important;
+}
+
+</style>
+
+
+
+
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+
+           <div class="card ">
+             <div class="card-header card-header-rose card-header-icon">
+               <div class="card-icon">
+                 <i class="material-icons">mail_outline</i>
+               </div>
+               <h4 class="card-title">Calibration Observation Sheet Pressure</h4>
+             </div>
+
+           <div class="card-body ">
+             <div class="row">
+               <div class="col-md-12">
+
+                 <div class="card-body ">
+
+<!--                                   <div class="well clearfix">-->
+<!--                                      <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Observation Record</a>-->
+<!--                                    </div>-->
+
+                                    <div class="row">
+
+                                    <div class="col-sm-6">
+                                    <div class="form-group">
+                                      {{ form1.starting_temp|as_crispy_field }}
+                                    </div>
+                                    </div>
+
+
+
+                                    <div class="col-sm-6">
+                                    <div class="form-group">
+                                      {{ form1.ending_temp|as_crispy_field }}
+                                    </div>
+                                    </div>
+
+                                    </div>
+
+
+
+
+                                      <table class="table table-bordered" id="tbl_posts">
+                                        <thead>
+                                          <tr>
+                                            <th>S.No.</th>
+                                            <th>UUC Value </th>
+                                              <th>Unit Used</th>
+
+                                              <th class="text-center">
+
+                                                 Actual Observation Value(Std Value) in increasing and Decreasing
+                                                 <table style="border:none; width: 100%;">
+                                                    <thead>
+                                                    {% if cycles == 6 %}
+                                                      <tr>
+                                                        <td>X1</td>
+                                                        <td>X2</td>
+                                                        <td>X3</td>
+                                                        <td>X4</td>
+                                                          <td>X5</td>
+                                                          <td>X6</td>
+                                                        </tr>
+                                                    {% endif %}
+
+                                                    {% if cycles == 4 %}
+                                                      <tr>
+                                                        <td>X1</td>
+                                                        <td>X2</td>
+                                                        <td>X3</td>
+                                                        <td>X4</td>
+                                                        </tr>
+                                                    {% endif %}
+
+                                                    {% if cycles == 3 %}
+                                                      <tr>
+                                                        <td>X1</td>
+                                                        <td>X2</td>
+                                                        <td>X3</td>
+                                                        </tr>
+                                                    {% endif %}
+
+
+
+                                                    </thead>
+                                                 </table>
+                                              </th>
+                                              <th>Unit Used</th>
+
+                                              <th>Average  </th>
+                                              <th>Average After Conversion </th>
+                                                <th>Uncertainty </th>
+                                              <th>Error UUC-Std </th>
+
+
+
+
+
+
+<!--                                            <th>Action</th>-->
+                                          </tr>
+                                        </thead>
+                                        <tfoot>
+
+                </tfoot>
+                                        <tbody id="tbl_posts_body">
+                                          {% for item in dataR.pressure_item.all %}
+
+                                          <tr id="rec-1" class="item">
+                                            <td class="sno"><span class="sn">{{ forloop.counter }}</span>.</td>
+                                            <td class="instr" >
+                                                {{ item.nominal_value}}
+
+                                            </td>
+
+                                              <td>
+                                                  <select class="form-control nomUnit" data-style="btn btn-link" value="{{item.nomUnit}}" >
+
+                                                      <option value="{{item.nomUnit}}">{{item.nomUnit}}</option>
+                                                      {% for m, n in pressure_unit %}
+                                                      {% if "{{item.nomUnit}}" != "{{n}}" %}
+                                                      <option value="{{m}}">{{n}}</option>
+                                                      {% endif %}
+                                                      {% endfor %}
+                                                </select>
+                                              </td>
+
+                                            <td class="obsin">
+                                              <table class="table">
+                                                  {% if cycles == 6 %}
+                                                <tr>
+                                                  <td >{{ item.observation1}}</td>
+                                                  <td style="width:90px !important;">{{ item.observation2}}</td>
+                                                  <td style="width:90px !important;">{{ item.observation3}}</td>
+                                                  <td style="width:90px !important;">{{ item.observation4}}</td>
+                                                    <td style="width:90px !important;">{{ item.observation5}}</td>
+                                                    <td style="width:90px !important;">{{ item.observation6}}</td>
+                                              </tr>
+                                                  {% endif %}
+
+                                                  {% if cycles == 4  %}
+                                              <tr>
+                                                 <td >{{ item.observation1}}</td>
+                                                  <td >{{ item.observation2}}</td>
+                                                  <td >{{ item.observation3}}</td>
+                                                  <td >{{ item.observation4}}</td>
+
+                                            </tr>
+                                                {% endif %}
+
+                                                  {% if cycles == 3 %}
+                                              <tr>
+                                                <td style="width:90px !important;">{{ item.observation1}}</td>
+                                                  <td style="width:90px !important;">{{ item.observation2}}</td>
+                                                  <td style="width:90px !important;">{{ item.observation3}}</td>
+
+                                            </tr>
+                                                {% endif %}
+
+
+                                              </table>
+                                          </td>
+
+
+                                              <td>
+                                                  <select class="form-control nomUnit" data-style="btn btn-link" value="{{item.nomUnit}}" >
+
+                                                      <option value="{{item.nomUnit}}">{{item.nomUnit}}</option>
+                                                      {% for m, n in pressure_unit %}
+                                                      {% if "{{item.obsUnit}}" != "{{n}}" %}
+                                                      <option value="{{m}}">{{n}}</option>
+                                                      {% endif %}
+                                                      {% endfor %}
+                                                </select>
+                                              </td>
+                                          <td><input class="form-control totalE" disabled value="{{item.average}}"></td>
+                                          <td><input type="number" disabled class="totalE form-control" value={{item.pr_ItemUncertainty.avg_after_conver}}> </input></td>
+
+                                             <td><input type="number" disabled class="uncertainP form-control" value={{item.pr_ItemUncertainty.U}}> </input></td>
+
+
+                                            <td> <input type="number" disabled class="errorE form-control" value={{item.pr_ItemUncertainty.erro_std_uuc}}> </input>  </td>
+<!--                                            <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>-->
+                                          </tr>
+
+
+
+
+                                        {% endfor %}
+                                        </tbody>
+                                      </table>
+
+
+                                      <div class="row">
+                                      <div class="col-sm-12">
+
+                                        <div class="form-group bmd-form-group">
+
+
+
+                       <div id="div_id_remarks" class="control-group">
+
+                               <label for="id_remarks" class="control-label ">
+                                   Remarks
+                               </label>
+
+
+
+
+
+
+
+                               <div class="controls">
+
+                                       <textarea name="remarks" cols="40" rows="10" class="form-control textarea" id="id_remarks"></textarea>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                               </div>
+
+                       </div>
+
+
+                                        </div>
+
+                                      </div>
+                          </div>
+                          </div>
+                          <div class="card-footer text-right">
+<!--                                        <div class="col-sm-12">-->
+<!--                                            <button type="button" id="fetchButton" class="btn btn-rose fetchButton">fetch</button>-->
+<!--                                            <button type="button" id="subMButt" class="btn btn-rose">Submit</button>-->
+<!--                                            <button type="button" id="saveobs" class="btn btn-rose">Update</button>-->
+
+<!--                                        </div>-->
+
+                                    </div>
+
+                                    <div style="display:none;">
+                                      <table id="sample_table">
+                                          {% for item in dataR.pressure_item.all %}
+                                        <tr id="" class="item1">
+                                          <td class="sno"> <span class="sn">{{ forloop.counter }}</span>.</td>
+                                          <td class="instr" >
+
+                                            {{ item.nominal_value }}
+
+                                          </td>
+                                          <td class="obsin">
+                                            <table>
+
+                                                {% if cycles == 6 %}
+                                              <tr>
+                                                <td><input class="obsN obs1" value={{ item.observation1}}></td>
+                                                <td><input class="obsN obs2" value={{ item.observation2}}></td>
+                                                <td><input class="obsN obs3" value={{ item.observation3}}></td>
+                                                <td><input class="obsN obs4" value={{ item.observation4}}></td>
+                                                  <td><input class="obsN obs5" value={{ item.observation5}}></td>
+                                                  <td><input class="obsN obs6" value={{ item.observation6}}></td>
+                                            </tr>
+                                                {% endif %}
+
+                                                {% if cycles == 4  %}
+                                              <tr>
+                                                <td><input class="obsN obs1" value={{ item.observation1}}></td>
+                                                <td><input class="obsN obs2" value={{ item.observation2}}></td>
+                                                <td><input class="obsN obs3" value={{ item.observation3}}></td>
+                                                <td><input class="obsN obs4" value={{ item.observation4}}></td>
+
+                                            </tr>
+                                                {% endif %}
+
+                                                {% if cycles == 3 %}
+                                              <tr>
+                                                <td><input class="obsN obs1" value={{ item.observation1}}></td>
+                                                <td><input class="obsN obs2" value={{ item.observation2}}></td>
+                                                <td><input class="obsN obs3" value={{ item.observation3}}></td>
+
+                                            </tr>
+                                                {% endif %}
+
+                                            </table>
+                                        </td>
+                                        <td><input class="form-control totalE" disabled value="{{item.average}}"></td>
+                                        <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+
+                                             <td><input type="number" disabled class="uncertainP form-control" value=0> </input></td>
+
+                                          <td> <input type="number" disabled class="errorE form-control" value=0> </input>  </td>
+                                          <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                        </tr>
+                                          {% endfor %}
+                                     </table>
+                                    </div>
+
+
+                                  </div>
+           </div>
+           </div>
+           </div>
+         </div>
+         </div>
+         </div>
+
+
+<div class="container-fluid mb-1 mt-1">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-sm-12">
+                    <a href="{% url 'observation:updateObservation' ordered_obser.id %}" class="float"><i class="fa fa-pencil my-float" style="color:white;"></i></a>
+                </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<script src="{% static 'js/core/jquery.min.js' %}"></script>
+
+ <script>
+     $(document).ready(function() {
+       $( ".obsN " ).change(function() {
+
+         val1 = $(this).closest("tr").find(".obs1").val();
+         val2 = $(this).closest("tr").find(".obs2").val();
+         val3 = $(this).closest("tr").find(".obs3").val();
+         val4 = $(this).closest("tr").find(".obs4").val();
+         val5 = $(this).closest("tr").find(".obs5").val();
+         val6 = $(this).closest("tr").find(".obs6").val();
+
+
+         averageVale = (parseFloat(val1) + parseFloat(val2) + parseFloat(val3) + parseFloat(val4)+ parseFloat(val5) + parseFloat(val6))/6
+
+
+
+        abc = $(this).closest("tr").parent().closest('tr').find(".totalE").val(averageVale);
+
+        initVal = parseFloat($(this).closest("tr").parent().closest('tr').find(".nomVal").val());
+
+        calcVal = (initVal-averageVale)
+
+        $(this).closest("tr").parent().closest('tr').find(".errorE").val(calcVal);
+
+
+
+
+
+});
+
+
+ });
+ </script>
+
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             // e.preventDefault();
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+
+               var content = jQuery('#sample_table > tbody > tr').not("#tbl_posts tbody tr table ");
+
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+
+
+
+               });
+              //  $( document ).ready(function() {
+              //
+              //     alert(idns)
+              // });
+         </script>
+
+
+
+<script>
+
+
+    $(document).delegate('#subMButt', 'click', function(e) {
+
+
+    arrayOI = []
+
+    $("tr.item").each(function() {
+
+
+    if($(this).find('.obs1').val()!=''){
+
+
+
+    sfn_id= '{{ srfN.id }}';
+    id_calibration_performed_at = $("#id_calibration_performed_at").val()
+
+    cal_observation_no = $("#id_cal_observation_number").val()
+    remarks =$("#id_remarks").val()
+
+
+
+
+ var dictOI = {};
+                 // alert($(this).find('#id_calibratedBy').val());
+                 // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                 dictOI['sn'] = $(this).find('.sn').text();
+                 dictOI["uuc"] = $(this).find('.nomVal').val();
+                 dictOI["x1"] = $(this).find('table').find('.obs1').val();
+                 dictOI["x2"] = $(this).find('table').find('.obs2').val();
+                 dictOI["x3"] = $(this).find('table').find('.obs3').val();
+                 dictOI["x4"] = $(this).find('table').find('.obs4').val();
+                 dictOI["x5"] = $(this).find('table').find('.obs5').val();
+                 dictOI["x6"] = $(this).find('table').find('.obs6').val();
+
+                 if(dictOI["lc_duc"] != '' && dictOI["obs_point_unit"]!= '' && dictOI["obs1"]!='' && dictOI["obs2"]!='' && dictOI["obs3"]!='' && dictOI["obs4"]!='' && dictOI["obs5"]!='' && dictOI["obs6"]!=''){
+                 arrayOI.push(dictOI);
+
+
+
+               }
+
+    }
+    });
+
+
+
+
+
+
+    $.ajax({
+    type: 'POST',
+    url : '{% url 'observation:updatepre' ordered_obser.id %}',
+    context: this,
+
+
+    data:{
+
+    sfn_id : sfn_id,
+    button_clicked : 'Submit',
+    env_cond:$('#id_environmental_condition').val(),
+    start_temp:$('#id_starting_temp').val(),
+    end_temp:$('#id_ending_temp').val(),
+    remarks:$('#id_remarks').val(),
+    calibration_performed_at: $('#calibration_performed_at').val(),
+    'arrayOID[]':  JSON.stringify(arrayOI),
+    csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+    action: 'post',
+    },
+    data_type : 'html',
+         success: function (data) {
+                   console.log(data)
+                   window.location.href='{% url 'observation:technicaldashboard'  %}'
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+    });
+
+
+      });
+
+</script>
+
+
+
+<script>
+
+
+    $(document).delegate('#saveobs', 'click', function(e) {
+
+
+    arrayOI = []
+
+    $("tr.item").each(function() {
+
+
+    if($(this).find('.obs1').val()!=''){
+
+
+
+    sfn_id= '{{ srfN.id }}';
+    id_calibration_performed_at = $("#id_calibration_performed_at").val()
+
+    cal_observation_no = $("#id_cal_observation_number").val()
+    remarks =$("#id_remarks").val()
+
+
+
+
+ var dictOI = {};
+                 // alert($(this).find('#id_calibratedBy').val());
+                 // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                 dictOI['sn'] = $(this).find('.sn').text();
+                 dictOI["uuc"] = $(this).find('.nomVal').val();
+                 dictOI["x1"] = $(this).find('table').find('.obs1').val();
+                 dictOI["x2"] = $(this).find('table').find('.obs2').val();
+                 dictOI["x3"] = $(this).find('table').find('.obs3').val();
+                 dictOI["x4"] = $(this).find('table').find('.obs4').val();
+                 dictOI["x5"] = $(this).find('table').find('.obs5').val();
+                 dictOI["x6"] = $(this).find('table').find('.obs6').val();
+
+                 if(dictOI["lc_duc"] != '' && dictOI["obs_point_unit"]!= '' && dictOI["obs1"]!='' && dictOI["obs2"]!='' && dictOI["obs3"]!='' && dictOI["obs4"]!='' && dictOI["obs5"]!='' && dictOI["obs6"]!=''){
+                 arrayOI.push(dictOI);
+
+
+
+               }
+
+    }
+    });
+
+
+
+
+
+
+    $.ajax({
+    type: 'POST',
+    url : '{% url 'observation:updatepre' ordered_obser.id %}',
+    context: this,
+
+
+    data:{
+
+    sfn_id : sfn_id,
+    button_clicked : 'Save',
+    env_cond:$('#id_environmental_condition').val(),
+    start_temp:$('#id_starting_temp').val(),
+    end_temp:$('#id_ending_temp').val(),
+    remarks:$('#id_remarks').val(),
+    calibration_performed_at: $('#calibration_performed_at').val(),
+    'arrayOID[]':  JSON.stringify(arrayOI),
+    csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+    action: 'post',
+    },
+    data_type : 'html',
+         success: function (data) {
+                   console.log(data)
+                   window.location.href='{% url 'observation:technicaldashboard'  %}'
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+    });
+
+
+      });
+
+</script>
+
+
+<script>
+
+
+
+
+$(document).delegate('.fetchButton', 'click', function(e) {
+$("tr.item").each(function() {
+
+  if($(this).find('.obs1').val()!=''){
+  duc_id='{{ srfN.instrument.id }}';
+
+
+  cal_point = $(this).find('.nomVal').val()
+  // $(this).find('.wo_uuc option:selected').val();
+
+
+  obs1 = $(this).find('.obs1').val()
+
+  obs2 = $(this).find('.obs2').val()
+
+  obs3 = $(this).find('.obs3').val()
+
+  obs4 = $(this).find('.obs4').val()
+
+  obs5 = $(this).find('.obs5').val()
+
+  obs6 = $(this).find('.obs6').val()
+
+
+
+           $.ajax({
+                 type:'POST',
+                 url:'{% url 'observation:PrUncertainView' %}',
+                 context: this,
+                 data:{
+                      duc_id: duc_id,
+
+                      cal_point: cal_point,
+
+                      obs1: obs1,
+                      obs2: obs2,
+                      obs3: obs3,
+                      obs4: obs4,
+                      obs5: obs5,
+                      obs6: obs6,
+
+
+
+                     csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                     action: 'post'
+                 },
+                 data_type : 'html',
+                 success: function (data) {
+                   console.log(data)
+
+
+
+                   unc = $(this).find('.uncertainP').val(JSON.parse(data)["U"])
+
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+             });
+
+}
+
+});
+});
+
+
+           </script>
+
+
+{% endblock %}

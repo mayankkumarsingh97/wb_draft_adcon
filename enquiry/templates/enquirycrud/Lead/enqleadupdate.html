@@ -1,0 +1,258 @@
+
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+           <div class="col-md-8 col-12 mr-auto ml-auto">
+             <form method="POST">
+               <input type="hidden" name="csrfmiddlewaretoken" value="luimGyktb3g78XOq0Kv0SbrzQxIszF6EM2vozjwNbqziXQL31pMva20pXgscCPO8">
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Add New Enquiry</h4>
+                 </div>
+
+
+
+               <div class="card-body ">
+                   <div class="row">
+
+
+
+
+                   <!-- </div>
+
+
+
+                   <div class="row "> -->
+                   <div class="col-sm-4">
+                   <div class="form-group">
+
+
+
+    <div id="div_id_Account" class="control-group">
+
+            <label for="select-source" class="control-label requiredField">
+                Lead<span class="asteriskField">*</span>
+            </label>
+
+
+
+
+
+
+
+            <div class="controls">
+
+                    <select name="Account" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true" required>
+  <option value="" selected>---------</option>
+
+</select>
+
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+
+    </div>
+
+
+
+
+
+                   </div>
+                   </div>
+                   <div class="col-sm-4">
+                   <div class="form-group">
+
+
+
+    <div id="div_id_JobItems" class="control-group">
+
+            <label for="select-source" class="control-label requiredField">
+                Jobitems<span class="asteriskField">*</span>
+            </label>
+
+
+
+
+
+
+
+            <div class="controls">
+
+                    <select name="JobItems" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" id="select-source" data-live-search="true" multiple="multiple">
+</select>
+
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+
+    </div>
+
+
+                     <a href="" id="accenquiry">  <i class="material-icons">add</i></a>
+
+
+
+                   </div>
+                   </div>
+                   <!-- </div>
+
+
+
+                   <div class="row "> -->
+                   <div class="col-sm-4">
+                   <div class="form-group">
+
+
+
+    <div id="div_id_is_active" class="control-group">
+
+            <label for="id_is_active" class="control-label ">
+                Is active
+            </label>
+
+
+
+
+
+
+
+            <div class="controls">
+
+                    <input type="checkbox" name="is_active" class="textinput textInput" id="id_is_active">
+
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+
+    </div>
+
+
+
+
+
+                   </div>
+                   </div>
+
+                   </div>
+
+
+
+                   <!-- <div class="row"> -->
+                   <!-- </div> -->
+
+
+
+
+                 <div class="card-footer text-right">
+
+
+
+                   <button type="submit" class="btn btn-rose">submit</button>
+                 </div>
+               </div>
+
+
+
+               </div>
+             </form>
+           </div>
+           </div>
+           </div>
+           </div>
+
+
+
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+ <script>
+   $(document).ready(function() {
+     $('#datatables').DataTable({
+       "pagingType": "full_numbers",
+       "lengthMenu": [
+         [10, 25, 50, -1],
+         [10, 25, 50, "All"]
+       ],
+       responsive: true,
+
+
+
+     });
+
+
+
+     var table = $('#datatables').DataTable();
+
+
+
+     // Edit record
+
+
+
+     $('#accenquiry').click(function() {
+
+
+
+
+       window.open ("{% url 'leads:accenquiry' %}",
+       "mycotactwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+     });
+
+
+
+
+
+   });
+ </script>
+ <script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+
+
+
+{% endblock %}

@@ -1,0 +1,801 @@
+
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content" id="et-container">
+       <div  class="container-fluid main-et">
+         <div class="row">
+
+
+
+
+
+
+
+<div class="col-12 ">
+
+
+           <div class="card ">
+              <div class="card-header card-header-rose card-header-icon">
+                 <div class="card-icon">
+                    <i class="material-icons">mail_outline</i>
+                 </div>
+                 <h4 class="card-title">Calibration Observation Mass(Weight)</h4>
+                 <div class="well clearfix">
+                   <a id="addPhase" class="btn pull-left  btn-success text-white" data-added="0">Add Cycle</a>
+                    <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Observation Record</a>
+                 </div>
+              </div>
+              <div class="card-body ">
+                 <div class="row mainetIT">
+                    <div class="col-md-12 itemTY">
+                       <div class="card-body itemTYCard">
+                         <div class="row">
+                           <div class="col-6">
+                             <tr>
+
+                               <td class="text-rose">Least Count.</td>
+                            <td><div class="form-group form-group-inline"><input type="text" class="form-control lc_duc" name="" value=""></div>
+                                 <!-- <div class="form-group">
+<label for="exampleFormControlSelect1">Example select</label>
+<select class="form-control lc_duc_unit" id="" data-style="btn btn-link" id="exampleFormControlSelect1">
+
+
+ {% for n, month in choice_i_need %}
+
+<option value="{{n}}">{{month}}</option>
+{% endfor %}
+
+
+</select>
+</div> -->
+                               </td>
+
+                             </tr>
+
+                             <div class="form-group">
+        <div  class="form-group bmd-form-group addInfo">
+
+                <label  class="bmd-label-static">
+                    Parameter
+                </label>
+                <select class="form-control lc_duc_unit_parameter" data-style="btn btn-link" id="lc_duc_unit_parameter">
+
+
+                  {% for n, month in type_clarification %}
+
+                <option value="{{n}}">{{month}}</option>
+              {% endfor %}
+
+
+                </select>
+        </div>
+                                    </div>
+
+                           </div>
+
+
+
+
+                           <div class="col-6">
+                             <div class="form-group">
+        <div  class="form-group bmd-form-group addInfo">
+
+                <label  class="bmd-label-static">
+                    Additional Info
+                </label>
+                    <div class="">
+                        <input type="text" name="parameter" class="form-control textinput textInput form-control" label="Parameter" >
+                    </div>
+        </div>
+                                    </div>
+
+
+
+
+
+
+<!--
+                                    <div class="form-group">
+               <div  class="form-group bmd-form-group addInfo">
+
+                       <label  class="bmd-label-static">
+                           Accuracy
+                       </label>
+                           <div class="">
+                               <input type="text" name="accuracyE" class="form-control textinput textInput accuracyE form-control" label="Parameter" >
+                           </div>
+               </div>
+                                           </div> -->
+
+                           </div>
+                         </div>
+
+                         <br>
+                         <hr>
+<br>
+
+
+
+                          <div class="row">
+                             <div class="col-sm-4">
+
+
+                               <div class="form-group">
+                                  {{ observW.linearity |as_crispy_field }}
+                               </div>
+
+
+                                <!-- <div class="form-group">
+
+
+
+                                   {{ electrothermal.temp1|as_crispy_field }}
+                                </div>
+                                <div class="form-group">
+
+
+
+                                   {{ electrothermal.temp2|as_crispy_field }}
+                                </div>
+                                <div class="form-group">
+
+
+
+                                   {{ electrothermal.temp3|as_crispy_field }}
+                                </div> -->
+                             </div>
+                             <div class="col-sm-4">
+
+
+                               <div class="form-group">
+                                  {{ observW.drift |as_crispy_field }}
+                               </div>
+
+
+                                <!-- <div class="form-group">
+
+
+
+                                   {{ electrothermal.temp1|as_crispy_field }}
+                                </div>
+                                <div class="form-group">
+
+
+
+                                   {{ electrothermal.temp2|as_crispy_field }}
+                                </div>
+                                <div class="form-group">
+
+
+
+                                   {{ electrothermal.temp3|as_crispy_field }}
+                                </div> -->
+                             </div>
+                             <div class="col-sm-4">
+
+                               <div class="form-group">
+                                  {{ observW.eccentricity |as_crispy_field }}
+                               </div>
+                                <!-- <div class="form-group">
+                                   {{ electrothermal.rh1 |as_crispy_field }}
+                                </div>
+                                <div class="form-group">
+                                   {{ electrothermal.rh2 |as_crispy_field }}
+                                </div>
+                                <div class="form-group">
+                                   {{ electrothermal.rh3 |as_crispy_field }}
+                                </div> -->
+
+
+                             </div>
+
+                          </div>
+                          <table class="table table-bordered" id="tbl_posts">
+                             <thead>
+                                <tr>
+                                   <th>S.No.</th>
+                                   <!-- <th>Parameter/Range</th> -->
+                                   <th>Value</th>
+                                   <th class="text-center">
+                                  Observation
+
+                                          <!-- <select class="form-control obsValUnit" data-style="btn btn-link" id="exampleFormControlSelect1">
+
+
+                                                {% for n, month in choice_i_need %}
+
+                                                {% if n == 'mV' %}
+
+                                                  <option selected value="{{n}}">{{month}}</option>
+
+                                                  {% else %}
+
+                                                    <option value="{{n}}">{{month}}</option>
+
+                                                    {% endif %}
+                                            {% endfor %}
+
+
+                                              </select> -->
+                                      <!-- <table style="border:none; width: 100%;">
+                                         <thead>
+                                            <tr>
+                                               <td>X1</td>
+                                               <td>X2</td>
+                                               <td>X3</td>
+                                               <td>X4</td>
+                                               <td>X5</td>
+                                            </tr>
+                                         </thead>
+                                      </table> -->
+                                   </th>
+                                   <th>  B-A=(D1)  </th>
+                                   <th>B-A'=(D2) </th>
+                                  <th>Ave. Value<br>Ad=((D1+D2)/2)</th>
+                                    <th>Std. Value in <br>Report = (Z) </th>
+                                    <th>Measuring UUC Value<br>(Z+Ad)(in)=X1  </th>
+                                    <!--  <th>Error UUC-Std </th> -->
+                                   <th>Action</th>
+                                </tr>
+                             </thead>
+                             <tfoot>
+                             </tfoot>
+                             <tbody id="tbl_posts_body">
+                                <tr id="rec-1" class="item">
+                                   <td class="sno"><span class="sn">1</span>.</td>
+                                    <!-- <td><input class="form-control rangE"  value="0"></td> -->
+                                   <td class="instr" >
+                                     <table>
+                                        <tr>
+                                           <td>Std Value A</td>
+                                           </tr>
+
+                                           <tr>
+                                           <td>UUC Value B</td>
+                                               </tr>
+
+                                                 <tr>
+                                           <td>Std Value A'</td>
+
+                                               </tr>
+
+
+
+
+                                     </table>
+
+                                       </td>
+
+
+                                       <td class="obsin">
+                                          <table>
+                                             <tr>
+                                                <td>{{ observW.Std_Value_A_1 }}</td>
+                                                </tr>
+
+                                                <tr>
+                                                <td>{{ observW.uuc_value_b_1 }}</td>
+                                                    </tr>
+
+                                                      <tr>
+                                                <td>{{ observW.Std_Value_A1 }}</td>
+
+                                                    </tr>
+
+                                          </table>
+                                       </td>
+                                   <td><input class="form-control totalE" disabled value="0"></td>
+                                   <td><input class="form-control leastE" disabled value="0"></td>
+                                    <td><input class="form-control totalF" disabled value="0"></td>
+                                    <td><input class="form-control reportZ"  value="0"></td>
+                                    <td><input class="form-control reportX" disabled value="0"></td>
+
+
+                                   <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                </tr>
+                             </tbody>
+                          </table>
+                          <div class="row">
+                             <div class="col-sm-12">
+                                <div class="form-group bmd-form-group">
+                                   <div id="div_id_remarks" class="control-group">
+                                      <label for="id_remarks" class="control-label ">
+                                      Remarks
+                                      </label>
+                                      <div class="controls">
+                                         <textarea name="remarks" cols="40" rows="10" class="form-control textarea" id="id_remarks"></textarea>
+                                      </div>
+                                   </div>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                       <div class="card-footer text-right">
+                          <div class="col-sm-12">
+
+                             <button type="button" id="fetchButton" class="btn btn-rose fetchButton">FETCHED</button>
+                             <button type="button" id="subMButt2" class="btn btn-rose">Submit</button>
+                          </div>
+                       </div>
+                       <div style="display:none;">
+                          <table id="sample_table">
+                            <tr id="" class="item">
+                               <td class="sno"><span class="sn">1</span>.</td>
+                                <td><input class="form-control rangE"  value="0"></td>
+                               <td class="instr" >
+                                  {{ observW.nominal_value }}
+                               </td>
+                               <td class="obsin">
+                                  <table>
+                                     <tr>
+                                        <td>{{ observW.Std_Value_A_1 }}</td>
+                                        </tr>
+
+                                        <tr>
+                                        <td>{{ observW.uuc_value_b_1 }}</td>
+                                            </tr>
+
+                                              <tr>
+                                        <td>{{ observW.Std_Value_A1 }}</td>
+
+                                            </tr>
+
+                                  </table>
+                               </td>
+                               <td><input class="form-control totalE" disabled value="0"></td>
+                               <td><input class="form-control leastE" disabled value="0"></td>
+                                <td><input class="form-control totalF" disabled value="0"></td>
+                                <td><input class="form-control reportZ"  value="0"></td>
+                                <td><input class="form-control reportX" disabled value="0"></td>
+
+                               <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                            </tr>
+                          </table>
+                       </div>
+                    </div>
+                 </div>
+              </div>
+           </div>
+
+        </div>
+         </div>
+         </div>
+         </div>
+
+
+         <script src="{% static 'js/core/jquery.min.js' %}"></script>
+
+
+         <script>
+            $(document).ready(function() {
+
+              function runCalculation(){
+
+
+              }
+
+              $( ".obsN " ).change(function() {
+
+                val1 = $(this).closest("tr").parent().children().find(".obs1").val();
+                val2 = $(this).closest("tr").parent().children().siblings().find(".obs2").val();
+                val3 = $(this).closest("tr").parent().children().siblings().find(".obs3").val();
+                val4 = $(this).closest("tr").find(".obs4").val();
+                // ending_temp = $(this).closest("tr").find(".ending_temp").val();
+                // middle_temp = $(this).closest("tr").find(".middle_temp").val();
+
+                D1 = Math.abs(parseFloat(val2) - parseFloat(val1))
+
+                D2 = Math.abs(parseFloat(val2) - parseFloat(val3))
+                AD = (D1+D2)/2
+                // X1 = (Z+AD)
+                // X1 = Math.abs(parseFloat(D1) + parseFloat(D2))
+
+
+                // avgtemp = (parseFloat(D1) + parseFloat(D2))/2
+                if(val1!= null && val2!= null && val3!= null){
+
+
+
+                  $(this).closest('td.obsin').siblings().find('.totalE').val(D1)
+                  $(this).closest('td.obsin').siblings().find('.leastE').val(D2)
+                  $(this).closest('td.obsin').siblings().find('.totalF').val(AD)
+                  // $(this).closest('td.obsin').siblings().find('.reportX').val(X1)
+
+
+                }
+
+               //
+               //  averageVale = (parseFloat(val1) + parseFloat(val2) + parseFloat(val3) + parseFloat(val4) + parseFloat(val5))/5
+               //
+               //
+               //
+               // abc = $(this).closest("tr").parent().closest('tr').find(".totalE").val(AD);
+               //
+               // initVal = parseFloat($(this).closest("tr").parent().closest('tr').find(".nomVal").val());
+               //
+               // calcVal = (initVal-averageVale)
+               //
+               // $(this).closest("tr").parent().closest('tr').find(".errorE").val(calcVal);
+               //
+
+
+
+
+       });
+
+
+        });
+        </script>
+
+         <script>
+
+
+
+
+              $(document).delegate('.fetchButton', 'click', function(e) {
+$("tr.item").each(function() {
+
+  if($(this).find('.obs1').val()!=''){
+  duc_id='{{ srfN.instrument.id }}';
+
+
+
+   lc_duc = $(this).closest('.itemTYCard').find('.lc_duc').val()
+
+  lc_duc_unit = $(this).closest('.itemTYCard').find('.lc_duc_unit').val()
+
+  lc_duc_unit_parameter = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val()
+
+  cal_point = $(this).find('.nomVal').val()
+  cal_point_unit = $(this).closest('table').find('.nomValUnit option:selected').val()
+
+  // $(this).find('.wo_uuc option:selected').val();
+
+  obs_point_unit = $(this).closest('table').find(".obsValUnit option:selected").val()
+
+  obs1 = $(this).find('.obs1').val()
+
+  obs2 = $(this).find('.obs2').val()
+
+  obs3 = $(this).find('.obs3').val()
+
+  linearity = $(this).closest('.itemTYCard').find('.linearity').val()
+  drift = $(this).closest('.itemTYCard').find('.drift').val()
+  eccentricity = $(this).closest('.itemTYCard').find('.eccentricity').val()
+  least_count = $(this).closest('.itemTYCard').find('.least_count').val()
+  D1 = (parseFloat(val2) - parseFloat(val1))
+  D2 = (parseFloat(val2) - parseFloat(val3))
+  Ad = (parseFloat(D1) + parseFloat(D2))/2
+
+
+
+
+
+
+
+
+           $.ajax({
+                 type:'POST',
+                 url:'{% url 'observation:MassUncertainView' %}',
+                 context: this,
+                 data:{
+                      duc_id: duc_id,
+                      lc_duc: lc_duc,
+                      lc_duc_unit:lc_duc_unit,
+                      lc_duc_unit_parameter: lc_duc_unit_parameter,
+                      cal_point: cal_point,
+                      cal_point_unit: cal_point_unit,
+                      obs_point_unit: obs_point_unit,
+                      obs1: obs1,
+                      obs2: obs2,
+                      obs3: obs3,
+                      linearity: linearity,
+                      drift: drift,
+                      eccentricity: eccentricity,
+                      least_count:least_count,
+                      D1:D1,
+                      D2:D2,
+                      Ad:Ad,
+
+
+
+
+                     csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                     action: 'post'
+                 },
+                 data_type : 'html',
+                 success: function (data) {
+                   console.log(data)
+
+
+
+                   unc = $(this).find('.uncertainP').val(JSON.parse(data)["Up"])
+                   unc2 = $(this).find('.leastE').val(JSON.parse(data)["U"])
+
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+             });
+
+}
+
+});
+});
+
+
+           </script>
+
+
+
+
+ <script>
+     $(document).ready(function() {
+
+$('#et-container').on('change','input.obsN', function () {
+
+         val1 = $(this).closest("table").find(".obs1").val();
+
+         val2 = $(this).closest("table").find(".obs2").val();
+
+         val3 = $(this).closest("table").find(".obs3").val();
+
+
+
+
+
+
+
+         D1 = (parseFloat(val2) - parseFloat(val1))
+         D2 = (parseFloat(val2) - parseFloat(val3))
+         Ad = (parseFloat(D1) + parseFloat(D2))/2
+         // X1 = (parseFloat(Z) + parseFloat(Ad))
+<!--        alert(averageVale);-->
+
+         function round(value, precision) {
+    var multiplier = Math.pow(10, precision || 0);
+    return Math.round(value * multiplier) / multiplier;
+    }
+
+    //
+    // averageVale = round(averageVale, 1)
+    //     abc = $(this).closest("tr").parent().closest('tr').find(".totalE").val(averageVale);
+    //
+    //     initVal = parseFloat($(this).closest("tr").parent().closest('tr').find(".nomVal").val());
+    //
+    //     calcVal = (initVal-averageVale)
+
+        // $(this).closest("tr").parent().closest('tr').find(".errorE").val(calcVal);
+
+
+
+
+
+});
+
+
+ });
+ </script>
+
+
+
+<script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             e.preventDefault();
+
+              $('#tbl_posts').append($('#step_table tr:last td:last').html());;
+               // var abc = $('#valu1').clone()
+               // alert(abc);
+              var content = jQuery('#sample_table > tbody > tr').not("#tbl_posts tbody tr table "),
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+               });
+         </script>
+
+         <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+
+
+               $("#subMButt256").click(function( event ) {
+                 // alert("hello")
+               var arrayOI = []
+               $("tr.item").each(function() {
+                 var dictOI = {};
+                 // alert($(this).find('#id_calibratedBy').val());
+                 // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                 dictOI['sn'] = $(this).find('.sn').text();
+                 dictOI["uuc"] = $(this).find('.nomVal').val();
+                 dictOI["x1"] = $(this).find('table').find('.obs1').val();
+                 dictOI["x2"] = $(this).find('table').find('.obs2').val();
+                 dictOI["x3"] = $(this).find('table').find('.obs3').val();
+
+
+
+                 if(dictOI["sn"] != '' && dictOI["uuc"]!= '' && dictOI["x1"]!='' && dictOI["x2"]!='' && dictOI["x3"]!=''){
+                 arrayOI.push(dictOI);
+
+               }
+                 });
+
+
+                    // xyz= "Pressure-Gauge-Certificate/" + {{certi.id}}
+                   $.ajax({
+                         type:'POST',
+                         url:'',
+                         data:{
+                             env_cond:$('#id_environmental_condition').val(),
+                             start_temp:$('#id_starting_temp').val(),
+                             end_temp:$('#id_ending_temp').val(),
+                             remarks:$('#id_remarks').val(),
+                             calibration_performed_at: $('#calibration_performed_at').val(),
+
+                             'arrayOID[]':  JSON.stringify(arrayOI),
+
+                             csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                             action: 'post'
+                         },
+                         data_type : 'html',
+                         success: function (data) {
+                           // location.reload();
+
+                             window.location.href = "/Certificate-Dashboard";
+                         },
+                         error: function (data) {
+                             console.log("Got an error dude " + data);
+                         }
+                     });
+
+               // alert( "Handler for .submit() called." );
+             });
+
+
+
+
+ $('#addPhase').on('click', function(){
+$('.mainetIT').append($('.itemTY'));
+});
+
+
+
+jQuery(document).delegate('#addPhase', 'click', function(e) {
+
+
+  $('.mainetIT').append($('.itemTY').html());
+
+    <!-- var content = jQuery('#sa mple_table > tbody > tr').not("#tbl_posts tbody tr table "); -->
+
+    <!-- size = jQuery('#tbl_posts >tbody >tr').length + 1, -->
+    <!-- element = null, -->
+    <!-- element = content.clone(true); -->
+    <!-- element.attr('id', 'rec-'+size); -->
+    <!-- element.attr('class', 'item'); -->
+
+    <!-- element.find('.delete-record').attr('data-id', size); -->
+
+    <!-- element.find('.sn').html(size); -->
+
+
+
+
+    });
+
+         </script>
+
+
+
+<script>
+
+
+    $(document).delegate('#subMButt2', 'click', function(e) {
+
+
+
+    arrayOI = []
+
+    $("tr.item").each(function() {
+
+
+    if($(this).find('.obs1').val()!=''){
+
+
+
+    sfn_id= '{{ srfN.id }}';
+    id_calibration_performed_at = $("#id_calibration_performed_at").val()
+    cal_observation_no = $("#id_cal_observation_number").val()
+    remarks =$("#id_remarks").val()
+
+
+ var dictOI = {};
+                 // alert($(this).find('#id_calibratedBy').val());
+                 // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                 dictOI['sn'] = $(this).find('.sn').text();
+                 dictOI["duc_id"] = '{{ srfN.instrument.id }}';
+                 dictOI["lc_duc"] = $(this).closest('.itemTYCard').find('.lc_duc').val();
+                 dictOI["lc_duc_unit"] = $(this).closest('.itemTYCard').find('.lc_duc_unit').val();
+                 dictOI["lc_duc_unit_parameter"] = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val();
+                 dictOI["cal_point"] = $(this).find('.nomVal').val();
+                 dictOI["cal_point_unit"] = $(this).closest('table').find('.nomValUnit option:selected').val();
+                 dictOI["obs_point_unit"] = $(this).closest('table').find(".obsValUnit option:selected").val();
+                 dictOI["obs1"] = $(this).find('.obs1').val();
+                 dictOI["obs2"] = $(this).find('.obs2').val();
+                 dictOI["obs3"] = $(this).find('.obs3').val();
+                 if(dictOI["lc_duc"] != '' && dictOI["obs_point_unit"]!= '' && dictOI["obs1"]!='' && dictOI["obs2"]!='' && dictOI["obs3"]!=''){
+                 arrayOI.push(dictOI);
+
+               }
+
+    }
+
+    });
+
+
+    $.ajax({
+    type: 'POST',
+    url : '{% url 'observation:MassitemtestView' %}',
+    context: this,
+
+    data:{
+
+    sfn_id : sfn_id,
+    id_calibration_performed_at: id_calibration_performed_at,
+    cal_observation_no : cal_observation_no,
+    remarks:remarks,
+
+     'arrayOID[]':  JSON.stringify(arrayOI),
+    csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+    action: 'post',
+    },
+    data_type : 'html',
+         success: function (data) {
+                   console.log(data)
+                   window.location.href='{% url 'observation:observationDashboard'  %}'
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+    });
+
+
+      });
+
+</script>
+
+
+
+
+
+
+
+
+
+{% endblock %}

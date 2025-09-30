@@ -1,0 +1,417 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<style>
+    table { width: 70%; }
+    table, th, td { border: solid 1px #DDD;
+        border-collapse: collapse; padding: 2px 3px; text-align: center;
+    }
+</style>
+<div class="content">
+
+       <div class="container-fluid">
+         <div class="row">
+
+           <div class="col-md-11 col-12 mr-auto ml-auto">
+             <form method="POST">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Update InstrumentMaster Here</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.type|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.units|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.clarification|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.instrument_name|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.size|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.lc_resolution|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.make|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.serial_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.id_mark|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.calibrated_by|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.cert_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.calibration_date|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.calibration_due_date|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.checked_in_date|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                     </div>
+
+                   </div>
+
+
+
+
+                 <div class="card-footer text-right">
+
+                   <button id="subMButt" type="submit" class="btn btn-rose">submit</button>
+                 </div>
+               </div>
+
+               </div>
+             <!-- </form> -->
+           </div>
+           </div>
+           </div>
+           <!-- </div> -->
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+ <script>
+
+
+     // alert($("#satish").children('tr').eq(1).text());
+     $('#datatables').DataTable({
+       "pagingType": "full_numbers",
+       "lengthMenu": [
+         [10, 25, 50, -1],
+         [10, 25, 50, "All"]
+       ],
+       responsive: true,
+
+     });
+
+     var table = $('#datatables').DataTable();
+
+     // Edit record
+
+ </script>
+
+
+ <script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             e.preventDefault();
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+               // var abc = $('#valu1').clone()
+               // alert(abc);
+               var content = jQuery('#sample_table tr'),
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item sumT');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+               });
+         </script>
+          <script>
+
+                   jQuery(document).delegate('a.add-new-record', 'click', function(e) {
+                     e.preventDefault();
+
+                     $('#tbl_posts').append($('#step_table tr:last td:last').html());
+                       // var abc = $('#valu1').clone()
+                       // alert(abc);
+                       var content = jQuery('#sample_table2 tr');
+                       size = jQuery('#tbl_posts >tbody >tr').length + 1,
+                       element = null,
+                       element = content.clone(true);
+                       element.attr('id', 'rec-'+size);
+                       element.attr('class', ' sumTT');
+
+                       element.find('.delete-record').attr('data-id', size);
+                       element.appendTo('#tbl_posts_body');
+                       element.find('.sn').html(size);
+
+                       });
+                 </script>
+         <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+                     //alert(index);
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+         </script>
+
+
+
+          <script>
+
+var valTotal=0;
+var subTotal = 0;
+$('.subTotal').val(0)
+           $( ".qtyE" ).change(function() {
+
+             abc = $(this).val();
+             valPr = $(this).closest("tr").find(".upE").val()
+             valTotal = parseInt(abc)*parseInt(valPr);
+
+             $(this).closest("tr").find(".totalE").val(valTotal);
+
+updateSubTotal()
+});
+
+$( ".upE" ).change(function() {
+
+ abc = $(this).val();
+ valPr = $(this).closest("tr").find(".qtyE").val()
+ valTotal = parseInt(abc)*parseInt(valPr);
+
+ $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+updateSubTotal()
+
+
+
+
+});
+ $( ".upEE" ).change(function() {
+
+  abc = $(this).val();
+  valPr = $(this).closest("tr").find(".qtyE").val()
+  valTotal = parseInt(abc)*parseInt(valPr);
+
+  $(this).closest("tr").find(".totalE").val(valTotal);
+
+ updateSubTotal()
+
+
+
+
+ });
+
+
+function updateSubTotal(){
+subTotal=0
+
+  $(".sumT").each(function() {
+  subTotal += parseFloat($(this).find(".totalE").val());
+
+
+
+    });
+     $(".sumTT").each(function() {
+     subTotal += parseFloat($(this).find(".totalE").val());
+
+
+
+       });
+
+    $(".subTotal").val(subTotal);
+
+
+var discountT = $('.discT').val()
+discountTT = discountT*subTotal/100
+
+discedAMt = subTotal-discountTT
+gst =discedAMt*18/100
+discAmt = $('.discedT').val(discountTT)
+discAmt = $('.Tamount').val(discedAMt)
+discAmt = $('.gstT').val(gst)
+
+totalAmt = parseFloat(gst) + parseFloat(discedAMt)
+
+totalTAMT = $('.grandT').val(totalAmt)
+}
+
+$( "input" ).change(function() {
+
+updateSubTotal()
+
+});
+$( ".gstT" ).change(function() {
+
+ updateSubTotal()
+
+});
+$( ".grandT" ).change(function() {
+
+ updateSubTotal()
+
+});
+
+
+           $("#subMButt").click(function( event ) {
+
+           var arrayOI = []
+           $("tr.item").each(function() {
+             var dictOI = {};
+             dictOI["instrument_name"] = $(this).find("input.id_instrument_name").val();
+             dictOI["size"] = $(this).find('.wo_uuc option:selected').val();
+             dictOI["parameter"] = $(this).find("input.qtyE").val();
+             dictOI["lc_resolution"] = $(this).find("input.qtyE").val();
+             dictOI["material_type"] = $(this).find("input.upE").val();
+             dictOI["procedure_master"] = $(this).find("input.upE").val();
+             if(dictOI["instrument_name"] != '' && dictOI["size"]!= '' && dictOI["parameter"]!=''
+             && dictOI["lc_resolution"]!= '' && dictOI["material_type"]!= '' && dictOI["procedure_master"]!= ''){
+             arrayOI.push(dictOI);
+             // alert(dictOI["itemName"])
+           }
+
+             });
+
+             var arrayOIN = []
+             $("tr.sumTT").each(function() {
+               var dictOI = {};
+                // alert($(this).find('#id_calibratedBy').val());
+                // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+               dictOI["instrument_name"] = $(this).find('input.instrumentE').val();
+
+               dictOI["size"] = $(this).find("input.qtyE").val();
+               dictOI["parameter"] = $(this).find("input.upE").val();
+               dictOI["lc_resolution"] = $(this).find("input.upE").val();
+               //dictOI["image"] = $(this).find("input.upE").val();
+               dictOI["material_type"] = $(this).find("input.upE").val();
+               dictOI["procedure_master"] = $(this).find("input.upE").val();
+               if(dictOI["instrument_name"] != '' && dictOI["size"]!= '' && dictOI["parameter"]!=''
+             && dictOI["lc_resolution"]!= '' && dictOI["material_type"]!= '' && dictOI["procedure_master"]!= ''){
+             arrayOIN.push(dictOI);
+             }
+
+               });
+             //alert(JSON.stringify(arrayOI))
+             //alert(JSON.stringify(arrayOI))
+
+               $.ajax({
+                     type:'POST',
+                     url:'{% url "instrument:updateinstrumentmaster" instru.id %}',
+                     data:{
+                         type:$('#id_type').val(),
+                         units:$('#id_units').val()
+                         clarification:$('#id_clarification').val()
+                         instrument_name:$('#id_instrument_name').val()
+                         size:$('#id_size').val()
+                         lc_resolution:$('#id_lc_resolution').val()
+                         make:$('#id_make').val()
+                         serial_no:$('#id_serial_no').val()
+                         id_mark:$('#id_id_mark').val()
+                         calibrated_by:$('#id_calibrated_by').val()
+                         cert_no:$('#id_cert_no').val()
+                         calibration_date:$('#id_calibration_date').val()
+                         calibration_due_date:$('#id_calibration_due_date').val()
+                         checked_in_date:$('#id_checked_in_date').val()
+                         //image:$('#id_image').val()
+                         //procedure_master:$('#id_procedure_master').val()
+                         //'arrayOID[]':  JSON.stringify(arrayOI),
+                         //'arrayOIN[]':  JSON.stringify(arrayOIN),
+
+                         csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                         action: 'post'
+                     },
+                     data_type : 'html',
+                     success: function (data) {
+                           window.location.href='{% url 'quotation:quotationdashboard'  %}'
+                     },
+                     error: function (data) {
+                         window.location.href='{% url 'dashboard:dashboard'  %}'
+                     }
+                 });
+
+           // alert( "Handler for .submit() called." );
+         });
+
+         </script>
+
+
+
+{% endblock %}

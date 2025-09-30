@@ -1,0 +1,618 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <!-- <script src =
+       "https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js">
+           </script>  -->
+    <link href="//db.onlinewebfonts.com/c/31ed0189fe1ff1e740a652e0f75b77dc?family=Snell+Roundhand" rel="stylesheet" type="text/css"/>
+    <title>Observation Pressure</title>
+    <style>
+        .page-header, .page-header-space {
+            height: 168px;
+        }
+        .page-footer, .page-footer-space {
+            height: 100px;
+        }
+        .page-header {
+            position: fixed;
+            top: 3mm;
+            width: 100%;
+        }
+        .page-footer {
+            position: fixed;
+            bottom: 1mm;
+            left: 5mm;
+            width: 100%;
+        }
+        p{
+            margin-top:5px;
+            margin-bottom: 0px;
+            font-size: 12px;
+        }
+        td{
+            font-size: 12px;
+        }
+        th{
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .page-header2, .page-header2-space {
+            height: 26px;
+        }
+        .page-body {
+            page-break-after: always;
+            /* border-bottom: 1px solid #000 !important; */
+        }
+        @page {
+            @bottom-center
+            {
+                content: "Page " counter(page) " of " counter(pages);
+                /* font-family: ConfluenceInstalledFont, Helvetica, Arial, sans-serif; */
+                font-size: 8pt;
+            }
+            margin: 10%;
+            size: A4 portrait;
+        }
+        body{
+            size: A4 portrait;
+            font-family: "Times New Roman", Times, serif;
+        }
+        h3{
+            margin-bottom: 0px;
+            margin-top: 5px;
+            font-weight: 500;
+            font-size: 17px;
+            line-height: 1;
+        }
+        .mt20{
+            margin-top: 20px;
+        }
+        .info{
+            font-size: 13px;
+            border-top:1px solid ;
+            padding: 2px;
+        }
+        .colorhead{
+            /* color:#00003c; */
+        }
+        .small{
+            font-size: 12px;
+            line-height: 1;
+            margin-top: 4px;
+        }
+        .mt10{
+            margin-top: 10px !important;
+        }
+        .stable{
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .upperTable{
+            font-size:12px;
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+        .mt5{
+            margin-top: 5px;
+        }
+        .t1{
+            min-height: 300px;
+        }
+        .t2{
+            min-height: 200px;
+        }
+        .textCenter{
+            text-align: center;
+        }
+        /* @media screen{
+        .page-number:before {
+        counter-increment: page;
+        content: "Page " counter(page);
+        }
+        } */
+        @media print {
+            thead {display: table-header-group;}
+            tbody {display: table-row-group;}
+            tfoot {display: table-footer-group;}
+            /* .page-number:before{
+            counter-increment: page;
+            content: "Page " counter(page);
+            } */
+            .page-body {
+                /* margin-bottom:10px; */
+                page-break-after: always;
+                /* border-bottom: 1px solid #000 !important; */
+            }
+            @page {
+                margin: 0mm;
+                size: A4 portrait;
+            }
+            .f30{
+                font-size: 14px;
+                margin-top:20px;
+            }
+            .brdbottom{
+                border-top:1px solid #000;
+            }
+            #pageNum:before
+            {
+                content: counter(page);
+            }
+            .spaceTable{
+                min-height: 600px;
+            }
+            .spaceTable2{
+                min-height: 100px;
+            }
+            .spaceTable3{
+                min-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-header">
+    <table role="presentation" cellpadding="3" cellspacing="0" width="100%" style="border-collapse: collapse;">
+        <tr width="100%">
+            <td width="8%" style="padding: 10px;border-left: 1px solid #000;border-top:1px solid #000;border-bottom: 1px solid #000;">
+                <img src="{% static 'img/quotation/main_logo.png' %}" alt="Logo" style="width:80px">
+            </td>
+            <td width="63%" style="padding: 4px;border-left: 1px solid #000;border-top: 1px solid #000;border-bottom: 1px solid #000;">
+                <h3 style="text-align:left;font-size: 20px;font-weight: bold;" align="top">DREAMBOX INC PVT LTD</h3>
+                <span style="text-align: right;float: right;">ISO/ IEC : 17025 :2017</span>
+            </td>
+            <td style="width: 22%;padding: 5px;border-left: 1px solid #000;border-top: 1px solid #000;border-bottom: 1px solid #000;border-right: 1px solid #000;">
+                <p style="line-height: 0.7;font-size: 12px;">Issue No. 08</p>
+                <p style="line-height: 0.7;font-size: 12px;">Issue Date : 21.08.2020</p>
+                <p style="line-height: 0.7;font-size: 12px;">Revision No. :01</p>
+                <p style="line-height: 1;font-size: 12px;">Revision Date : 09.01.2021</p>
+                <p style="line-height: 1;font-size: 12px;">Format No : 7.5 F - 01P</p>
+            </td>
+            <td style="width:3%"></td>
+        </tr>
+    </table>
+    <h3 style="text-align: center;"><b><u>Calibration Observation Sheet Pressure</u></b></h3>
+    <table style="border-collapse: collapse; margin-top:20px;" cellpadding="8" width="100%" >
+        <tr>
+            <td style="border-left: 1px solid #000;border-top: 1px solid #000;" width="33%">Calibration Observation Number</td>
+            <td style="border-left: 1px solid #000;border-top: 1px solid #000;" width="35%">Total No. of Pages</td>
+            <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;" width="30%">Page Number</td>
+            <td style="border-right: 1px solid #000;" width="5%"> </td>
+        </tr>
+        <tr>
+            <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-bottom: 1px solid #000;" height="25px" width="30%"></td>
+            <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-bottom: 1px solid #000;" height="25px" width="35%"></td>
+            <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-bottom: 1px solid #000;border-right: 1px solid #000;" height="25px" width="30%"></td>
+            <td style="border-right: 1px solid #000;" width="2%"> </td>
+
+        </tr>
+    </table>
+
+</div>
+<div class="page-footer">
+    <table role="presentation" cellpadding="3" cellspacing="0" width="100%" style="border-collapse: collapse;">
+        <tr>
+            <td>Calibrated By: </td>
+            <td> Checked/ Approved</td>
+        </tr>
+        <tr>
+            <td>By: Calibration Engineer </td>
+            <td> Tech. Manager/ Authorized Signatory</td>
+        </tr>
+    </table>
+</div>
+<div id="content">
+    <div>
+        <table cellspacing="0" cellpadding="0" width="100%" style="padding: 10px;">
+            <thead>
+            <tr>
+                <td>
+                    <div class="page-header-space" style="padding: 20px;"></div>
+                </td>
+            </tr>
+            </thead>
+            <tbody>
+            <table style="border-collapse: collapse; margin-top:10px;" cellpadding="8" width="100%" >
+                <tr>
+                    <td><h3><b>Item Description</b></h3> </td>
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%"> Nomenclature</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">{{newtest.uucForCalibration.instrument_name}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Condition of UUC</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;" width="25%">{{newtest.uucForCalibration.uuc_condtion}}</td>
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Range</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">{{newtest.uucForCalibration.size}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Serial No</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;" width="25%">{{newtest.uucForCalibration.id_mark}}</td>
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Resolution/ LC</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">{{newtest.uucForCalibration.lc_resolution}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Party ID Mark No</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;" width="25%">{{newtest.uucForCalibration.id_mark}}</td>
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Make & Model</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">{{newtest.uucForCalibration.make}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Location</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;" width="25%">{{newtest.calibration_performed_at}}</td>
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Material / Type</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">{{newtest.uucForCalibration.material_type}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Calibrated on</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;" width="25%"></td>
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-bottom: 1px solid #000;" width="25%">Accuracy/Class</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-bottom: 1px solid #000;" width="25%"></td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-bottom: 1px solid #000;" width="25%">Suggested due date</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;border-bottom: 1px solid #000;" width="25%">{{newtest.due_date}}</td>
+                </tr>
+            </table>
+            <h3><b>Master / Standards equipment used</b></h3>
+            <table style="border-collapse: collapse; margin-top:10px;" cellpadding="8" width="100%" >
+                <tbody>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;">Sr No.</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;">Nomenclature</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" >Make &amp; Model</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" >Serial No. / I/D Mark</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" >Calibrated From</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" >Certificate No.</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;">Calibration Agency</td>
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;">1</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;">{{newtest.uucForCalibration.instrument_name}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" >{{newtest.uucForCalibration.make}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" >{{newtest.uucForCalibration.serial_no}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" >{{newtest.location}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" >{{newtest.uucForCalibration.procedure_master.master_equipment.first.cert_no}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;">Dreambox Inc</td>
+                </tr>
+
+
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                </tr>
+                </tfoot>
+            </table>
+
+            <table style="border-collapse: collapse; margin-top:10px;" cellpadding="8" width="100%" >
+                <tbody>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">Calibration Performed at</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" width="25%">{{newtest.calibration_performed_at}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;" rowspan="2"  width="25%">Environmental Conditions</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;" width="25%">{{newtest.uucForCalibration.procedure_master.environmental_condition_temp}}</td>
+
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;">Calibration Procedure No</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;">{{newtest.uucForCalibration.procedure_master.section_no}}</td>
+                    <td  style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;">{{newtest.uucForCalibration.procedure_master.environmental_condition_humidity}}</td>
+
+                </tr>
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;">Ref Standard/ Guideline </td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;">{{newtest.uucForCalibration.procedure_master.ref_standard}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;"></td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;"></td>
+
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                </tr>
+                </tfoot>
+            </table>
+            <div style="min-height:650px"></div>
+
+            <table width="100%" style="border-collapse: collapse; ">
+                <tr>
+                    <td style="width:50%"><h4>Starting Temp. -</h4></td>
+                    <td style="width:50%"><h4>Ending Temp. -</h4></td>
+
+                </tr>
+            </table>
+            <table width="100%" style="border-collapse: collapse;text-align:center ">
+
+                <thead>
+                <tr>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;" rowspan="3">S. No.</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;" rowspan="3">UUC Value in...</th>
+                    <th colspan="{{cycles}}" style="border-left: 1px solid #000;border-top: 1px solid #000;">Actual observation value (Std. Value) in increasing & Decreasing</th>
+                    {% if cycles == 6 %}
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;" rowspan="3">Average [(S1+S3+S5)/2+(S2+S4+S6)]/2</th>
+                    {% endif %}
+
+                    {% if cycles == 4 %}
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;" rowspan="3">Average [(S1+S3)/2+(S2+S4)/2]/2</th>
+                    {% endif %}
+
+                    {% if cycles == 3 %}
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;" rowspan="3">Average [(S1+S3)/2+(S2)]/2</th>
+                    {% endif %}
+
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;" rowspan="3">Average after conversion</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;" rowspan="3">Error(UUC - Std.)</th>
+                </tr>
+
+                {% if cycles == 6 %}
+                <tr>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Increase</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Decrease</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Increase</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Decrease</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Increase</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Decrease</th>
+                </tr>
+                {% endif %}
+
+                {% if cycles == 4 %}
+                <tr>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Increase</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Decrease</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Increase</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Decrease</th>
+
+                </tr>
+                {% endif %}
+
+                {% if cycles == 3 %}
+                <tr>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Increase</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Decrease</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">Increase</th>
+
+                </tr>
+                {% endif %}
+
+                {% if cycles == 6 %}
+                <tr>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X1</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X2</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X3</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X4</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X5</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X6</th>
+                </tr>
+                {% endif %}
+
+                {% if cycles == 4 %}
+                <tr>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X1</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X2</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X3</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X4</th>
+                </tr>
+                {% endif %}
+
+                {% if cycles == 3 %}
+                <tr>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X1</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X2</th>
+                    <th style="border-left: 1px solid #000;border-top: 1px solid #000;">X3</th>
+                </tr>
+                {% endif %}
+
+                </thead>
+                <tbody>
+
+
+                {% if cycles == 6 %}
+
+                 {% for item in newtest.pressure_observation.first.pressure_item.all %}
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{ forloop.counter }}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.nominal_value}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation1}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation2}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation3}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation4}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation5}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation6}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.avgpr}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.avg_after_conver}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.std_dev}}</td>
+                </tr>
+
+                {% endfor %}
+                {% endif %}
+
+
+                {% if cycles == 4 %}
+                {% for item in newtest.pressure_observation.first.pressure_item.all %}
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{ forloop.counter }}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.nominal_value}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation1}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation2}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation3}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation4}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.avgpr}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.avg_after_conver}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.std_dev}}</td>
+                </tr>
+
+                {% endfor %}
+                {% endif %}
+
+                {% if cycles == 3 %}
+                {% for item in newtest.pressure_observation.first.pressure_item.all %}
+                <tr>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{ forloop.counter }}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.nominal_value}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation1}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation2}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.observation3}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.avgpr}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.avg_after_conver |floatformat:4}}</td>
+                    <td style="border-left: 1px solid #000;border-top: 1px solid #000;border-right: 1px solid #000;height: 30px;">{{item.pr_ItemUncertainty.std_dev |floatformat:4}}</td>
+                </tr>
+                {% endfor %}
+                {% endif %}
+
+
+
+
+                </tbody>
+                <tfoot>
+
+
+                {% if cycles == 6 %}
+                <tr>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                </tr>
+                {% endif %}
+
+
+                {% if cycles == 4 %}
+                <tr>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                </tr>
+                {% endif %}
+
+
+                {% if cycles == 3 %}
+                <tr>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                    <td style="border-top:1px solid #000;"> </td>
+                </tr>
+                {% endif %}
+
+
+
+                </tfoot>
+
+            </table>
+
+            </tbody>
+            <tfoot>
+            <td><div class="page-footer-space" ></div> </td>
+
+            </tfoot>
+        </table>
+    </div>
+
+
+
+</body>
+<script>
+    $( document ).ready(function() {
+        $('#myTable tr:last').after('<tr><td colspan="4" class="f30"> UUC - Unit Under Calibration <br>Std. - Standard Instrument<br>Uncertainty of Measurement(at approx 95 % Confidence Level with Coverage factor k =2) = ± 0.15 kg/cm²</td></tr>');
+    });
+
+</script>
+<script>
+    $(document).ready(function(){
+
+        var rowCount = $("#bigTable tr").length;
+
+    });
+</script>
+<script>
+    $(document).ready(function(){
+
+        var rowCount = $("#insTable tr").length;
+        if(rowCount == 1 ){
+            $("h5").addClass("t1");
+        }else if(rowCount == 2 || rowCount == 3 ){
+            $("h6").addClass("t1");
+        }
+        else{
+            $("h5").removeClass("t1");
+
+        }
+
+    });
+</script>
+<script type="text/javascript">
+    $( document ).ready(function() {
+        window.print();
+        // PrintPanel()
+
+    });
+
+    //    function PrintPanel() {
+    //           var panel = document.getElementById("content");
+    //           var printWindow = window.open('', '', 'height=900,width=1000');
+    //           printWindow.document.write('<html><head><title></title>');
+    //           printWindow.document.write('</head><body >');
+    //           printWindow.document.write(panel.innerHTML);
+    //           printWindow.document.write('</body></html>');
+    //           printWindow.document.close();
+    //           setTimeout(function () {
+    //               printWindow.print();
+    //               printWindow.close();
+    //           }, 500);
+    //           return false;
+    //       }
+
+</script>
+<script type="text/javascript">
+   window.onload = addPageNumbers;
+
+   function addPageNumbers() {
+
+     var totalPages = Math.ceil(document.body.scrollHeight / 1123);  //842px A4 pageheight for 72dpi, 1123px A4 pageheight for 96dpi,
+     for (var i = 1; i <= totalPages; i++) {
+       var pageNumberDiv = document.createElement("div");
+       var pageNumber = document.createTextNode("Page " + i + " of " + totalPages);
+       pageNumberDiv.style.position = "absolute";
+       pageNumberDiv.style.top = "calc((" + i + " * (298mm - 0.5px)) - 900px)"; //297mm A4 pageheight; 0,5px unknown needed necessary correction value; additional wanted 40px margin from bottom(own element height included)
+       console.log('pageNumberDiv',   pageNumberDiv.style.top )
+       pageNumberDiv.style.height = "25px";
+       console.log('pageNumberDiv',   pageNumberDiv.style.height )
+       pageNumberDiv.appendChild(pageNumber);
+       document.body.insertBefore(pageNumberDiv, document.getElementById("content"));
+       pageNumberDiv.style.left = "calc(100% - (" + pageNumberDiv.offsetWidth + "px + 150px))";
+     }
+   }
+   </script>
+   </html>

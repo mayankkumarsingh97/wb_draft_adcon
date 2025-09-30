@@ -1,0 +1,124 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+<div class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-header card-header-icon card-header-rose">
+            <div class="card-icon">
+              <i class="material-icons">perm_identity</i>
+            </div>
+            <h4 class="card-title">Edit Profile -
+              <small class="category">Complete your profile</small>
+            </h4>
+          </div>
+          <div class="card-body">
+            <form>
+              <div class="row">
+                <div class="col-md-5">
+                  <div class="form-group">
+                    <label class="bmd-label-floating">Company (disabled)</label>
+                    <input type="text" value="Parashar Micro Measurement Pvt. Ltd." class="form-control" disabled>
+
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label class="bmd-label-floating">Username</label>
+                    <input type="text" name="text" class="form-control textinput textInput" value="{{user.username}}" required id="id_user" disabled>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="bmd-label-floating">Email address</label>
+                  <input type="text" name="email" class="form-control textinput textInput" value="{{user.email}}" required id="id_email" disabled>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="bmd-label-floating">Fist Name</label>
+              <input type="text" name="email" class="form-control textinput textInput" value="{{user.first_name}}" required id="id_email" disabled>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="bmd-label-floating">Last Name</label>
+                  <input type="text" name="email" class="form-control textinput textInput" value="{{user.last_name}}" required id="id_email" disabled>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="bmd-label-floating">Designation</label>
+                  <input type="text" value="{{user.designation}}" class="form-control" disabled>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="bmd-label-floating">Employee Code</label>
+                    <input type="text" value="{{user.empcode}}" class="form-control" disabled>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="bmd-label-floating">Role</label>
+                    <input type="text" value="{{user.role}}" class="form-control" disabled>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>About Me</label>
+                    <div class="form-group">
+                      <label class="bmd-label-floating"> {{user.short_introduction}}</label>
+                      <textarea class="form-control" rows="5"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            </form>
+            <a href="{% url 'home:updateprofile' request.user.id %}"  class="btn btn-rose pull-right">Update Profile</a>
+
+            <div class="clearfix"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-profile">
+          <div class="card-avatar">
+            <a href="#pablo">
+              {% if user.profile_pic %}
+              <img src="{{ user.profile_pic.url }}" />
+               {% else %}
+              <img src="{% static 'vicky.jpeg' %}" />
+              {% endif %}
+            </a>
+          </div>
+          <div class="card-body">
+            <!-- <h6 class="card-category text-gray">{{user.designation}}</h6> -->
+            <h4 class="card-title">{{user.first_name}} {{user.last_name}}</h4>
+            <p class="card-description">
+            {{user.short_introduction}}
+            </p>
+            <a href="#pablo" class="btn btn-rose btn-round">{{user.designation}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        {% endblock %}
+      {% block script %}
+
+
+
+      {% endblock %}

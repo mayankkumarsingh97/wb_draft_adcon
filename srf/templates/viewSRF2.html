@@ -1,0 +1,644 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+           <div class="col-md-8 col-12 mr-auto ml-auto">
+             <form method="POST">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">View SRF here</h4>
+                 </div>
+
+                 <div class="card-body ">
+                    <div class="row">
+
+                    <div class="col-sm-4">
+                    <div class="form-group">
+
+
+
+     <div id="div_id_srfno" class="control-group">
+
+             <label for="id_srfno" class="control-label requiredField">
+                 Srfno
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="srfno" class="form-control textinput textInput" value="{{srf.srfno}}" id="id_srfno">             </div>
+
+     </div>
+
+
+                    </div>
+                    </div>
+
+
+                    <div class="col-sm-4">
+                    <div class="form-group">
+
+
+
+     <div id="div_id_applied_date" class="control-group">
+
+             <label for="id_applied_date" class="control-label requiredField">
+                 Applied date
+             </label>
+             <div class="controls">
+
+                     <input type="date" name="applied_date" class="form-control textinput textInput"  value="{{srf.applied_date}}"  id="id_applied_date">             </div>
+
+     </div>
+
+
+
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+
+
+
+     <div id="div_id_customer_ref" class="control-group">
+
+             <label for="id_customer_ref" class="control-label requiredField">
+                 Customer ref
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="customer_ref" class="form-control textinput textInput"  value="{{srf.customer_ref}}"   id="id_customer_ref">             </div>
+
+     </div>
+
+
+                    </div>
+                    </div>
+
+                    <div class="col-sm-12">
+
+                      <div class="form-group">
+
+
+
+     <div id="div_id_customer_name" class="control-group">
+
+             <label for="id_customer_name" class="control-label requiredField">
+                 Customer name
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="customer_name" class="form-control textinput textInput"   value="{{srf.customer_name}}"  id="id_customer_name">             </div>
+
+     </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+     <div id="div_id_adderess" class="control-group">
+
+             <label for="id_adderess" class="control-label requiredField">
+                 Adderess
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="adderess" class="form-control textinput textInput"   value="{{srf.address}}"   id="id_adderess">             </div>
+
+     </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+     <div id="div_id_contact_no" class="control-group">
+
+             <label for="id_contact_no" class="control-label requiredField">
+                 Contact no
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="contact_no" class="form-control textinput textInput"   value="{{srf.contact_no}}"   id="id_contact_no">             </div>
+
+     </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+     <div id="div_id_contact" class="control-group">
+
+             <label for="id_contact" class="control-label requiredField">
+                 Contact
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="contact" class="form-control textinput textInput"  value="{{srf.contact}}" id="id_contact">             </div>
+
+     </div>
+
+
+                      </div>
+                      </div>
+
+                    <div class="col-sm-3">
+
+                      <div class="form-group">
+
+
+
+     <div id="div_id_instrument" class="control-group">
+
+             <label for="select-source" class="control-label requiredField">
+                 Instrument
+             </label>
+             <div class="controls">
+
+                     <select name="instrument" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" id="select-source" data-live-search="true" multiple="multiple">
+                       {% for item in instrument %}
+                       {% if item in srf.instrument.all  %}
+                       <option value="{{item.id}}" selected>{{item}}</option>
+                         {% else %}
+                           <option value="{{item.id}}">{{item}}</option>
+                         {% endif %}
+
+
+                       {% endfor %}
+                     </select>
+                      </div>
+
+                         </div>
+
+
+                      </div>
+                  </div>
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+     <div id="div_id_uncertain_measurment" class="control-group">
+
+             <label for="id_uncertain_measurment" class="control-label requiredField">
+                 Uncertain measurment
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="uncertain_measurment" class="form-control textinput textInput" value="{{srf.uncertain_measurment}}" id="id_uncertain_measurment">             </div>
+
+     </div>
+
+
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                  <div class="form-group">
+
+
+
+     <div id="div_id_manufacture_specification" class="control-group">
+
+             <label for="id_manufacture_specification" class="control-label requiredField">
+                 Manufacture specification
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="manufacture_specification" class="form-control textinput textInput" value="{{srf.manufacture_specification}}"  id="id_manufacture_specification">             </div>
+
+     </div>
+
+
+                    <!-- <a href="" id="jobitems">  <i class="material-icons">add</i></a> -->
+
+                  </div>
+                  </div>
+
+                  <div class="col-sm-4">
+                  <div class="form-group">
+
+
+
+     <div id="div_id_stand_requirement" class="control-group">
+
+             <label for="id_stand_requirement" class="control-label requiredField">
+                 Stand requirement
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="stand_requirement" class="form-control textinput textInput" value="{{srf.stand_requirement}}"  id="id_stand_requirement">             </div>
+
+     </div>
+
+
+
+                  </div>
+                  </div>
+
+
+
+
+
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+     <div id="div_id_tolerance" class="control-group">
+
+             <label for="id_tolerance" class="control-label requiredField">
+                 Tolerance
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="tolerance" class="form-control textinput textInput" value="{{srf.tolerance}}"  id="id_tolerance">             </div>
+
+     </div>
+
+
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+     <div id="div_id_validity" class="control-group">
+
+             <label for="id_validity" class="control-label requiredField">
+                 Validity
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="validity" class="form-control textinput textInput" value="{{srf.validity}}"  id="id_validity">             </div>
+
+     </div>
+
+
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+
+
+
+     <div id="div_id_special" class="control-group">
+
+             <label for="id_special" class="control-label requiredField">
+                 Special
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="special" class="form-control textinput textInput"  value="{{srf.special}}"  id="id_special">             </div>
+
+     </div>
+
+
+                    </div>
+                    </div>
+
+
+
+
+
+                    <div class="col-sm-4">
+
+                      <div class="">
+
+
+
+     <div id="div_id_customer_sign" class="control-group">
+
+             <label for="id_customer_sign" class="control-label requiredField">
+                 Customer sign
+             </label>
+             <div class="controls">
+
+                     <input type="file" name="customer_sign" class="form-control fileinput fileUpload"  value="{{srf.customer_sign}}"  accept="image/*" id="id_customer_sign">             </div>
+
+     </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+     <div id="div_id_expected_date" class="control-group">
+
+             <label for="id_expected_date" class="control-label requiredField">
+                 Expected date
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="expected_date" class="form-control textinput textInput"  value="{{srf.expected_date}}" id="id_expected_date">             </div>
+
+     </div>
+
+
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+
+
+
+     <div id="div_id_starting_date" class="control-group">
+
+             <label for="id_starting_date" class="control-label requiredField">
+                 Starting date
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="starting_date" class="form-control textinput textInput" value="{{srf.starting_date}}"  id="id_starting_date">             </div>
+
+     </div>
+
+
+                      </div>
+                      </div>
+
+
+                      <div class="col-sm-4">
+
+                        <div class="form-group">
+
+
+
+     <div id="div_id_end_date" class="control-group">
+
+             <label for="id_end_date" class="control-label requiredField">
+                 End date
+             </label>
+             <div class="controls">
+
+                     <input type="date" name="end_date" class="form-control textinput textInput"  value="{{srf.end_date}}"   id="id_end_date">             </div>
+
+     </div>
+
+
+                        </div>
+                      </div>
+                      <div class="col-sm-4">
+
+                        <div class="form-group">
+
+
+
+     <div id="div_id_billNo" class="control-group">
+
+             <label for="id_billNo" class="control-label requiredField">
+                 Billno
+             </label>
+             <div class="controls">
+
+                     <input type="text" name="billNo" class="form-control textinput textInput"  value="{{srf.billNo}}"   id="id_billNo">             </div>
+
+     </div>
+
+
+                        </div>
+                      </div>
+                      <div class="col-sm-4">
+
+                        <div class="form-group">
+
+
+
+     <div id="div_id_bill_date" class="control-group">
+
+             <label for="id_bill_date" class="control-label requiredField">
+                 Bill date
+             </label>
+             <div class="controls">
+
+                     <input type="date" name="bill_date" class="form-control textinput textInput"  value="{{srf.bill_date}}"  id="id_bill_date">             </div>
+
+     </div>
+
+
+                        </div>
+                        </div>
+                        <div class="col-sm-4">
+
+                          <div class="form-group">
+
+
+
+     <div id="div_id_preparedBy" class="control-group">
+
+             <label for="select-source" class="control-label requiredField">
+                 Preparedby
+             </label>
+             <div class="controls">
+
+                     <select name="preparedBy" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true" required>
+                           <option value="" selected>---------</option>
+
+                           {% for item in team %}
+                           {% if item == srf.preparedBy  %}
+                           <option value="{{item.id}}" selected>{{item}}</option>
+                             {% else %}
+                               <option value="{{item.id}}">{{item}}</option>
+                             {% endif %}
+
+
+                           {% endfor %}
+
+                         </select>             </div>
+
+                             </div>
+
+
+                          </div>
+                        </div>
+                        <div class="col-sm-4">
+
+                          <div class="form-group">
+
+
+
+     <div id="div_id_checkedBy" class="control-group">
+
+             <label for="select-source" class="control-label requiredField">
+                   Checkedby
+             </label>
+             <div class="controls">
+
+                     <select name="checkedBy" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true" required>
+                           <option value="" selected>---------</option>
+
+                           {% for item in team %}
+
+                           {% if item == srf.checkedBy  %}
+                           <option value="{{item.id}}" selected>{{item}}</option>
+                             {% else %}
+                               <option value="{{item.id}}">{{item}}</option>
+                             {% endif %}
+
+
+                           {% endfor %}
+ </select>             </div>
+
+     </div>
+
+
+                          </div>
+                          </div>
+
+
+                          <div class="col-sm-4">
+
+                            <div class="form-group">
+
+
+
+     <div id="div_id_receivedBy" class="control-group">
+
+             <label for="select-source" class="control-label requiredField">
+                 Receivedby
+             </label>
+             <div class="controls">
+
+                     <select name="receivedBy" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true" required>
+                       <option value="" selected>---------</option>
+
+                       {% for item in user %}
+                       {% if item == srf.receivedBy  %}
+                       <option value="{{item.id}}" selected>{{item}}</option>
+                         {% else %}
+                           <option value="{{item.id}}">{{item}}</option>
+                         {% endif %}
+
+
+                       {% endfor %}
+
+ </select>             </div>
+
+     </div>
+
+
+                            </div>
+                          </div>
+                          <div class="col-sm-4">
+
+                            <div class="form-group">
+
+
+
+     <div id="div_id_reviewedBy" class="control-group">
+
+             <label for="select-source" class="control-label requiredField">
+                 Reviewedby
+             </label>
+             <div class="controls">
+
+                     <select name="reviewedBy" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true" required>
+                       <option value="" selected>---------</option>
+
+                     {% for item in team %}
+                     {% if item == srf.reviewedBy  %}
+                     <option value="{{item.id}}" selected>{{item}}</option>
+                       {% else %}
+                         <option value="{{item.id}}">{{item}}</option>
+                       {% endif %}
+
+
+                     {% endfor %}
+
+ </select>             </div>
+
+     </div>
+
+
+                            </div>
+                          </div>
+
+
+                    </div>
+
+                    <!-- <div class="row"> -->
+                    <!-- </div> -->
+
+
+                  <div class="card-footer text-right">
+
+                    <button type="submit" class="btn btn-rose">submit</button>
+                  </div>
+                </div>
+
+                </div>
+              </form>
+            </div>
+            </div>
+            </div>
+            </div>
+
+{% endblock %}
+{% block script %}
+ <script>
+   $(document).ready(function() {
+     $(".form-control").attr('disabled', true);
+     $(".textinput").attr('disabled', true);
+     $(".textinput").attr('disabled', true);
+
+     $('#datatables').DataTable({
+       "pagingType": "full_numbers",
+       "lengthMenu": [
+         [10, 25, 50, -1],
+         [10, 25, 50, "All"]
+       ],
+       responsive: true,
+
+     });
+
+     var table = $('#datatables').DataTable();
+
+     // Edit record
+
+
+
+     $('#jobitems').click(function() {
+
+
+       window.open ("{% url 'leads:addjobitems' %}",
+       "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+     });
+
+   });
+ </script>
+ <script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+
+{% endblock %}

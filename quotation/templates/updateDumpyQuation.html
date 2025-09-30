@@ -1,0 +1,83 @@
+ <div class="col-md-12">
+
+                   <div class="card-body ">
+                                     <div class="well clearfix">
+                                        <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>
+                                      </div>
+
+
+                                        <table class="table table-bordered" id="tbl_posts">
+                                          <thead>
+                                            <tr>
+                                              <th>S.No.</th>
+                                              <th>Item Name</th>
+                                              <th >Qty(Units)</th>
+                                              <th>Unit Price</th>
+                                              <th>Total Price</th>
+                                              <th>Action</th>
+                                            </tr>
+                                          </thead>
+                                          <tfoot>
+
+                  </tfoot>
+                                          <tbody id="tbl_posts_body">
+                                            {% for item in instru %}
+                                            <tr id="rec-1" class="item">
+                                              <td><span class="sn">{{ forloop.counter }}</span>.</td>
+                                              <td class="instr" width="35%">
+
+                                            <p data-id="{{item.itemName.id}}">   {{ item.itemName }} </p>
+
+                                              </td>
+                                              <td class="qtyC">
+
+                                                  <p> {{ item.qty }} </p>
+
+                                            </td>
+                                            <td class="unitC">
+
+                                                             <p>  {{ item.unit_price }} </p>
+
+                                            </td>
+                                            <td class="totalE"> <p> </p> </td>
+
+
+                                              <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+                                            </tr>
+                    {% endfor %}
+
+
+
+
+
+                                          </tbody>
+                                        </table>
+                                      </div>
+
+                                      <div style="display:none;">
+                                        <table id="sample_table">
+                                          <tr id="" class="item2">
+                                           <td><span class="sn"></span>.</td>
+                                           <td>  <select name="itemName" type="select" class="form-select wo_uuc  form-control bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+
+                                               {% for item in ints %}
+                                                   <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                   {% endfor %}
+                                                 </select>
+
+                                               </td>
+                                           <td>{{form1.qty|as_crispy_field}}</td>
+                                           <td>{{form1.unit_price|as_crispy_field}}</td>
+                                         <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+                                           <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                                            </tr>
+                                       </table>
+                                      </div>
+
+
+                                    </div>

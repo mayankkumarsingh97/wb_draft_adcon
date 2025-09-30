@@ -1,0 +1,523 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load static %}
+{% load crispy_forms_tags %}
+<div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-8 col-12 mr-auto ml-auto">
+              <form id="RegisterValidation" action="{% url 'accounts:updateaccount' account.id %}" method="POST">
+                  {% csrf_token %}
+                <div class="card ">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">mail_outline</i>
+                    </div>
+                    <h4 class="card-title">Update Your Costumer Here</h4>
+                  </div>
+
+                  <div class="card-body ">
+                        <div class="row">
+
+                        <div class="col-sm-4">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_company_name" class="control-group">
+
+                <label for="id_comapny_name" class="control-label requiredField">
+                    Company Name<span class="asteriskField">*</span>
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="company_name" class="form-control textinput textInput" value="{{account.company_name}}" required id="id_company_name">                </div>
+
+        </div>
+
+
+                        </div>
+                        </div>
+                        <div class="col-sm-4">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_email" class="control-group">
+
+                <label for="id_email" class="control-label requiredField">
+                    Email<span class="asteriskField">*</span>
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="email" class="form-control textinput textInput" value="{{account.email}}" required id="id_email">                </div>
+
+        </div>
+
+
+
+                        <!-- <label for="exampleFname" class="bmd-label-floating"> First Name *</label>
+                        <input type="text" class="form-control" id="first_name" required="true" name="first_name"> -->
+                        </div>
+                        </div>
+                        <div class="col-sm-4">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_phone" class="control-group">
+
+                <label for="id_phone" class="control-label requiredField">
+                    Phone<span class="asteriskField">*</span>
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="phone" class="form-control textinput textInput" value="{{account.phone}}" required id="id_phone">                </div>
+
+        </div>
+
+
+                        </div>
+                        </div>
+                        </div>
+
+                        <div class="row ">
+
+
+                          <div class="col-sm-4">
+                          <div class="form-group">
+
+
+
+                          <div id="div_id_contact_name" class="control-group">
+
+                          <label for="id_contact_name" class="form-group ">
+                          Contact Name
+                          </label>
+                          <div class="form-group">
+
+                          <input type="select" name="contact_name" value="{{account.contact_name}}" class="form-control textinput textInput" id="id_contact_name">                </div>
+
+                          </div>
+
+
+
+                          </div>
+                          </div>
+
+
+
+
+                        <div class="col-sm-4">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_industry" class="control-group">
+
+                <label for="id_industry" class="form-group ">
+                    Industry
+                </label>
+                <div class="form-group">
+
+                        <input type="select" name="industry" value="{{account.industry}}" class="form-control textinput textInput" id="id_industry">                </div>
+
+        </div>
+
+
+
+                        </div>
+                        </div>
+                        <div class="col-sm-4">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_department" class="control-group">
+
+                <label for="id_department" class="form-group ">
+                    Department
+                </label>
+                <div class="form-group">
+
+                        <input type="select" name="department" value="{{account.department}}" class="form-control textinput textInput" id="id_department">                </div>
+
+        </div>
+
+
+
+                        </div>
+                        </div>
+                        <div class="col-sm-12">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_billing_address_line" class="control-group">
+
+                <label for="id_billing_address_line" class="control-label ">
+                    Billing address line
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="billing_address_line" value="{{account.billing_address_line}}" class="form-control textinput textInput" id="id_billing_address_line">                </div>
+
+        </div>
+
+
+                        </div>
+                        </div>
+                        <div class="col-sm-12">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_shipping_address_line" class="control-group">
+
+                <label for="id_shipping_address_line" class="control-label ">
+                    Shipping address line
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="shipping_address_line" value="{{account.calibration_address.first.shipping_address}}" class="form-control textinput textInput" id="id_shipping_address_line">                </div>
+
+        </div>
+
+
+                        </div>
+                        </div>
+
+                        </div>
+
+                        <div class="row ">
+                        <div class="col-sm-4">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_billing_street" class="control-group">
+
+                <label for="id_billing_street" class="control-label ">
+                    Billing street
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="billing_street" value="{{account.billing_street}}" class="form-control textinput textInput" id="id_billing_street">                </div>
+
+        </div>
+
+
+
+                        </div>
+                        </div>
+                        <div class="col-sm-4">
+                        <div class="form-group">
+
+
+
+        <div id="div_id_billing_city" class="control-group">
+
+                <label for="id_billing_city" class="control-label ">
+                    Billing city
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="billing_city"  value="{{account.billing_city}}"  class="form-control textinput textInput" id="id_billing_city">                </div>
+
+        </div>
+
+
+
+                        </div>
+                        </div>
+                        <div class="col-sm-4">
+
+                          <div class="form-group">
+
+
+
+        <div id="div_id_billing_state" class="control-group">
+
+                <label for="id_billing_state" class="control-label ">
+                    Billing state
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="billing_state"  value="{{account.billing_state}}" class="form-control textinput textInput" id="id_billing_state">                </div>
+
+        </div>
+
+
+                          </div>
+                        </div>
+                        <div class="col-sm-6">
+
+                          <div class="form-group">
+
+
+
+        <div id="div_id_billing_postcode" class="control-group">
+
+                <label for="id_billing_postcode" class="control-label ">
+                    Billing postcode
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="billing_postcode"  value="{{account.billing_postcode}}"  class="form-control textinput textInput" id="id_billing_postcode">                </div>
+
+        </div>
+
+
+                          </div>
+                        </div>
+                        <div class="col-sm-4">
+
+                          <div class="form-group">
+
+
+
+                            <div id="div_id_status" class="control-group">
+
+                              <label for="id_status" class="control-label">
+                                Status<span class="asteriskField">*</span>
+                              </label>
+                              <div class="controls">
+
+                                <select name="status" type="select" class="selectpicker form-control"
+                                  data-style="select-with-transition" value="{{account.status}}" id="id_status">
+                                  {% for key, value in leadstatus %}
+
+                                  {% if key in account.status %}
+                                  <option value="{{key}}" selected>{{value}}</option>
+                                  {% else %}
+                                  <option value="{{key}}">{{value}}</option>
+
+                                  {% endif %}
+                                  {% endfor %}
+
+
+                                </select>
+                              </div>
+
+                            </div>
+
+
+                          </div>
+                        </div>
+
+
+
+                        <!-- <div class="col-sm-6">
+
+                          <div class="form-group">
+
+
+
+        <div id="div_id_tags" class="control-group">
+
+                <label for="select-source" class="control-label ">
+                    Tags
+                </label>
+                <div class="controls">
+
+                        <select name="tags" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" id="select-source" data-live-search="true" multiple="multiple">
+                          {% for key,item in tags %}
+                          {% if item in opportunity.tags.all  %}
+                          <option value="{{item.id}}" selected>{{item}}</option>
+                            {% else %}
+                              <option value="{{item.id}}">{{item}}</option>
+                            {% endif %}
+
+
+                          {% endfor %}
+    </select>                </div>
+
+        </div>
+
+
+                            <a href="" id="tags">  <i class="material-icons">add</i></a>
+
+                          </div>
+                        </div> -->
+
+                        <div class="col-sm-4">
+
+                          <div class="form-group">
+
+
+
+        <div id="div_id_website" class="control-group">
+
+                <label for="id_website" class="control-label ">
+                    Website
+                </label>
+                <div class="controls">
+
+                        <input type="text" name="website" class="form-control textinput textInput" value="{{account.website}}" id="id_website">                </div>
+
+        </div>
+
+
+                          </div>
+                        </div>
+
+                                <div class="col-sm-4">
+
+
+
+
+
+        <div id="div_id_assigned_to" class="control-group">
+
+                <label for="select-source" class="control-label requiredField">
+                    Assigned to<span class="asteriskField">*</span>
+                </label>
+                <div class="controls">
+
+                        <select name="assigned_to" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" id="select-source" data-live-search="true" multiple="multiple">
+                          {% for item in assigned %}
+                          {% if item in account.assigned_to.all  %}
+                          <option value="{{item.id}}" selected>{{item}}</option>
+                            {% else %}
+                              <option value="{{item.id}}">{{item}}</option>
+                            {% endif %}
+
+
+                          {% endfor %}
+
+    </select>                </div>
+
+        </div>
+
+
+                        </div>
+
+                      <div class="col-sm-4">
+
+                        <div class="form-group">
+
+
+
+        <div id="div_id_is_active" class="control-group">
+
+                <label for="id_is_active" class="control-label ">
+                    Is active
+                </label>
+                <div class="controls">
+
+                        <input type="checkbox" name="is_active" class="textinput textInput" checked={{account.is_active}} id="id_is_active">                </div>
+
+        </div>
+
+
+                        </div>
+                      </div>
+                        <div class="col-sm-12">
+
+                          <div class="form-group">
+
+
+
+        <div id="div_id_description" class="control-group">
+
+                <label for="id_description" class="control-label ">
+                    Description
+                </label>
+                <div class="controls">
+
+                        <textarea name="description" cols="40" rows="5"  value="" class="form-control textarea" id="id_description">{{account.description}}
+    </textarea>                </div>
+
+        </div>
+
+
+                          </div>
+                        </div>
+
+
+
+
+
+
+                      </div>
+<!--                      <div class="col-sm-4">-->
+
+<!--                        <div class="form-group">-->
+
+
+
+
+
+<!--                          <a href="" id="teams">  <i class="material-icons">add</i></a>-->
+
+<!--                        </div>-->
+<!--                      </div>-->
+
+
+                        </div>
+
+                        <!-- <div class="row"> -->
+                        <!-- </div> -->
+
+
+                      <div class="card-footer text-right">
+
+                        <button type="submit" class="btn btn-rose">submit</button>
+                      </div>
+                    </div>
+
+                    </div>
+                  </form>
+                </div>
+                </div>
+                </div>
+                </div>
+
+{% endblock %}
+{% block script %}
+
+  <script>
+    $(document).ready(function() {
+      $('#datatables').DataTable({
+        "pagingType": "full_numbers",
+        "lengthMenu": [
+          [10, 25, 50, -1],
+          [10, 25, 50, "All"]
+        ],
+        responsive: true,
+
+      });
+
+      var table = $('#datatables').DataTable();
+
+      // Edit record
+      $('#contacts').click(function() {
+
+
+        window.open ("",
+        "mycotactwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+      // Edit record
+      $('#teams').click(function() {
+
+
+        window.open ("",
+        "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+      $('#tags').click(function() {
+
+
+        window.open ("",
+        "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+      });
+
+
+    });
+  </script>
+  <script>
+      $(document).ready(function() {
+        // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+        demo.initCharts();
+        });
+  </script>
+{% endblock %}

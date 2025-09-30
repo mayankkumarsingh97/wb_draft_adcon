@@ -1,0 +1,424 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-4 col-12">
+              <div class="">
+              <div class="card">
+                <div class="card-header card-header-text card-header-rose">
+                  <div class="card-text">
+                    <h4 class="card-title">Current Details</h4>
+                    <p class="card-category">Current Details of Work Order No - {{ working.id }}</p>
+                  </div>
+                </div>
+                <div class="card-body table-responsive">
+                  <table class="table table-hover">
+
+                    <tbody>
+                      <tr>
+
+                        <td class="text-rose">Status</td>
+                        <td>   {{ working.working_status }}</td>
+
+                      </tr>
+                      <tr>
+
+                        <td class="text-rose">Priority</td>
+                        <td> {{ working.priorities }} </td>
+
+                      </tr>
+                      <tr>
+
+                        <td class="text-rose">Customer</td>
+                        <td>{{ working.account }}</td>
+
+                      </tr>
+
+                      <tr>
+
+                        <td class="text-rose">Contact Name</td>
+                        <td>{{ working.contact_name }}</td>
+
+                      </tr>
+
+
+                      <tr>
+
+                        <td class="text-rose">Assigned To</td>
+                        <td>{{ working.assigned_to.first.username }}</td>
+
+                      </tr>
+                      {% if working.quotation %}
+                      <tr>
+
+                        <td class="text-rose">Quotation(If any)</td>
+                        <td>{{ working.quotation }}</td>
+
+                      </tr>
+                      <tr>
+                        {% endif %}
+                        <td class="text-rose">Items</td>
+                        <td>{% for item in working.wo_item.all %} {{ item.itemName }} * {{ item.qty }} <br> {% endfor %}</td>
+
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+
+              </div>
+            <div class="col-md-8 col-12 mr-auto ml-auto">
+              <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="card ">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">mail_outline</i>
+                    </div>
+                    <h4 class="card-title">Edit Work Order. </h4>
+                  </div>
+
+                  <div class="card-body ">
+                      <div class="row">
+
+
+                      <div class="col-sm-4">
+                      <div class="form-group">
+                        {{ form.working_status|as_crispy_field }}
+
+                      <!-- <label for="exampleFname" class="bmd-label-floating"> First Name *</label>
+                      <input type="text" class="form-control" id="first_name" required="true" name="first_name"> -->
+                      </div>
+                      </div>
+                      <div class="col-sm-4">
+                      <div class="form-group">
+                        {{ form.priorities|as_crispy_field }}
+                      </div>
+                      </div>
+                    
+                      <div class="col-sm-4">
+                      <div class="form-group">
+                        {{ form.account|as_crispy_field }}
+                      </div>
+                      </div>
+                      <!-- </div>
+
+                      <div class="row "> -->
+                      <div class="col-sm-4">
+                      <div class="form-group">
+                        {{ form.assigned_to|as_crispy_field }}
+
+                      </div>
+                      </div>
+                      <div class="col-sm-4">
+                      <div class="form-group">
+                        {{ form.quotation|as_crispy_field }}
+
+                      </div>
+                      </div>
+                          <div class="col-sm-4">
+                      <div class="form-group">
+                        {{ form.assigned_on|as_crispy_field }}
+
+                      </div>
+                      </div>
+
+<!--                      <div class="col-sm-4">-->
+<!--                      <div class="form-group">-->
+<!--                        {{ form.contact_name|as_crispy_field }}-->
+
+<!--                      </div>-->
+<!--                      </div>-->
+
+                      <div class="col-md-12">
+
+                        <div class="card-body ">
+                                          <div class="well clearfix">
+                                             <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>
+                                           </div>
+
+
+                                             <table class="table table-bordered" id="tbl_posts">
+                                               <thead>
+                                                 <tr>
+                                                   <th>S.No.</th>
+                                                   <th>Item Name</th>
+                                                   <th >Qty(Units)</th>
+                                                   <th>Unit Price</th>
+                                                   <th>Total Price</th>
+                                                   <th>Action</th>
+                                                 </tr>
+                                               </thead>
+                                               <tfoot>
+
+                       </tfoot>
+                                               <tbody id="tbl_posts_body">
+
+
+                                                 {% for item in working.wo_item.all %}
+                                                 <tr id="rec-{{forloop.counter}}" class="item">
+                                                   <td><span class="sn">{{ forloop.counter }}</span>.</td>
+                                                   <td class="instr" width="35%">
+                                                       <p   data-id="{{ item.itemName.id }}" value="" class="description" >{{ item.itemName }} </p>
+                                                     <!-- <select name="itemName" type="select" class="selectpicker form-control wo_uuc bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+                                                       {% for item in ints %}
+                                                           <option {% if item.id in work_id %} selected {% endif %} value="{{ item.id }}">{{item}}  {{ item.id }}  {{ work_id }} {% if item.id in work_id %} Hahahahaha {% endif %} </option>
+
+
+                                                           {% endfor %}
+                                                         </select> -->
+
+                                                   </td>
+                                                   <td>
+
+
+                                                     <div  class="control-group">
+            <div class="controls">
+                    <span class="bmd-form-group"><input type="text" name="qty" class="form-control qtyE textinput textInput" value="{{ item.qty }}"></span>
+            </div>
+    </div>
+
+
+
+                                                 </td>
+                                                 <td>
+                                                   <div  class="control-group">
+          <div class="controls">
+                  <span class="bmd-form-group"><input type="text" name="unit_price" class="form-control upE unit_price textinput textInput" value="{{ item.unit_price }}"></span>
+          </div>
+  </div>
+
+                                                 <td><input type="number" disabled class="totalE form-control" value={{ item.get_total }}> </input></td>
+
+
+                                                   <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>
+
+                                                 </tr>
+
+                                                 {% endfor %}
+
+
+
+
+                                               </tbody>
+                                             </table>
+                                           </div>
+
+                                           <div style="display:none;">
+                                             <table id="sample_table">
+                                               <tr id="rec-1" class="item2">
+                                                <td><span class="sn"></span>.</td>
+                                                <td>  <select name="itemName" type="select" class="form-select wo_uuc  form-control bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+
+                                                    {% for item in ints %}
+                                                        <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                        {% endfor %}
+                                                      </select>
+
+                                                    </td>
+                                                <td>{{form1.qty|as_crispy_field}}</td>
+                                                <td>{{form1.unit_price|as_crispy_field}}</td>
+                                              <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+                                                <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                                                 </tr>
+                                            </table>
+                                           </div>
+
+
+                                         </div>
+
+                      </div>
+
+                      <!-- <div class="row"> -->
+                      <!-- </div> -->
+
+
+                    <div class="card-footer text-right">
+
+                      <button type="button" id="subMButt" class="btn btn-rose">submit</button>
+                    </div>
+                  </div>
+
+                </div>
+              </form>
+            </div>
+            </div>
+            </div>
+            </div>
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+
+  <script>
+      $(document).ready(function() {
+        // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+        demo.initCharts();
+        });
+  </script>
+  <script>
+
+            jQuery(document).delegate('a.add-record', 'click', function(e) {
+              e.preventDefault();
+
+              $('#tbl_posts').append($('#step_table tr:last td:last').html());
+                // var abc = $('#valu1').clone()
+                // alert(abc);
+                var content = jQuery('#sample_table tr'),
+                size = jQuery('#tbl_posts >tbody >tr').length + 1,
+                element = null,
+                element = content.clone(true);
+                element.attr('id', 'rec-'+size);
+                element.attr('class', 'item2');
+
+                element.find('.delete-record').attr('data-id', size);
+                element.appendTo('#tbl_posts_body');
+                element.find('.sn').html(size);
+
+                });
+          </script>
+          <script>
+             jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                   e.preventDefault();
+                   var didConfirm = confirm("Are you sure You want to delete");
+                   if (didConfirm == true) {
+                      var id = jQuery(this).attr('data-id');
+                      var targetDiv = jQuery(this).attr('targetDiv');
+                      jQuery('#rec-' + id).remove();
+
+                   //regnerate index number on table
+                   $('#tbl_posts_body tr').each(function(index) {
+                      //alert(index);
+                      $(this).find('span.sn').html(index+1);
+                   });
+                   return true;
+                } else {
+                   return false;
+                }
+                });
+
+
+
+          </script>
+
+          <script>
+
+
+
+            $( ".qtyE" ).change(function() {
+
+              abc = $(this).val();
+              valPr = $(this).closest("tr").find(".upE").val()
+              valTotal = parseInt(abc)*parseInt(valPr);
+
+              $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+
+});
+
+$( ".upE" ).change(function() {
+
+  abc = $(this).val();
+  valPr = $(this).closest("tr").find(".qtyE").val()
+  valTotal = parseInt(abc)*parseInt(valPr);
+
+  $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+
+});
+
+            $("#subMButt").click(function( event ) {
+
+            var arrayOI = []
+
+
+            $("tr.item2").each(function() {
+              var dictOI = {};
+              // alert($(this).find('#id_calibratedBy').val());
+              // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+              dictOI["itemName"] = $(this).find('.wo_uuc option:selected').val();
+
+              dictOI["qty"] = $(this).find("input.qtyE").val();
+
+              dictOI["unit_price"] = $(this).find("input.upE").val();
+
+              if(dictOI["itemName"] != '' && dictOI["qty"]!= '' && dictOI["unit_price"]!=''){
+                arrayOI.push(dictOI);
+
+            }
+          });
+
+            $("tr.item").each(function() {
+              var dictOI = {};
+              // alert($(this).find('#id_calibratedBy').val());
+              // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+              dictOI["itemName"] = $(this).find('td.instr').find('p').data('id');
+              dictOI["qty"] = $(this).find("input.qtyE").val();
+              dictOI["unit_price"] = $(this).find("input.upE").val();
+              if(dictOI["itemName"] != '' && dictOI["qty"]!= '' && dictOI["unit_price"]!=''){
+              arrayOI.push(dictOI);
+            }
+
+              });
+              //alert(JSON.stringify(arrayOI))
+
+                $.ajax({
+                      type:'POST',
+                      url:'{% url "workorder:updateworkorder" working.id %}',
+                      data:{
+                          ref_no:$('#id_ref_no').val(),
+                          oppr:$('#id_opportunity').val(),
+                          working_status: $('#id_working_status').val(),
+                          priorities: $('#id_priorities').val(),
+                          work_date:$('#id_work_date').val(),
+                          contact:$('#id_contact').val(),
+                          comment:$('#id_comment').val(),
+                          assigned_to: $('#id_assigned_to').val(),
+                          assigned_on: $('#id_assigned_on').val(),
+                          quotation: $('#id_quotation').val(),
+                          account: $('#id_account').val(),
+
+
+
+                          'arrayOID[]':  JSON.stringify(arrayOI),
+
+                          csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                          action: 'post'
+                      },
+                      data_type : 'html',
+                      success: function (data) {
+                        window.location.href="{% url 'workorder:viewworkorder' working.id %}"
+                      },
+                      error: function (data) {
+                          console.log("Got an error dude " + data);
+                      }
+                  });
+
+            // alert( "Handler for .submit() called." );
+          });
+
+          // $(".changing").on("input", function() {
+          //
+          //   var qty = $(this).find("input#id_qty").val()
+          //   var unitprice = $("input#id_unit_price").val()
+          //
+          //   alert(JSON.stringify(this))
+          // });
+          </script>
+
+{% endblock %}

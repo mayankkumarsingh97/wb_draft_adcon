@@ -1,0 +1,667 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+      <!-- <script src =
+         "https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js">
+             </script>  -->
+      <link href="//db.onlinewebfonts.com/c/31ed0189fe1ff1e740a652e0f75b77dc?family=Snell+Roundhand" rel="stylesheet" type="text/css"/>
+      <title>Pressure Gauge Lab</title>
+      <style>+
+
+            .page-header, .page-header-space {
+         height: 230px;
+         }
+         .page-footer, .page-footer-space {
+         height: 180px;
+         }
+         .page-header {
+         position: fixed;
+         top: 10mm;
+         width: 100%;
+         }
+         .page-header2{
+         position: fixed;
+         top: 57mm;
+         /* bottom: 800mm; */
+         width: 100%;
+         }
+         .page-footer {
+         position: fixed;
+         bottom: 20mm;
+         left: 5mm;
+         width: 100%;
+         }
+         .page-header2, .page-header2-space {
+          height: 26px;
+
+         }
+         .page-body {
+         page-break-after: always;
+         /* border-bottom: 1px solid #000 !important; */
+         }
+         @page {
+         @bottom-center
+         {
+         content: "Page " counter(page) " of " counter(pages);
+         font-family: ConfluenceInstalledFont, Helvetica, Arial, sans-serif;
+         font-size: 8pt;
+         }
+         margin: 10%;
+         size: A4 portrait;
+         }
+         body{
+         size: A4 portrait;
+         }
+         /* @media screen{
+         .page-number:before {
+         counter-increment: page;
+         content: "Page " counter(page);
+         }
+         } */
+         @media print {
+         thead {display: table-header-group;}
+         tbody {display: table-row-group;}
+         tfoot {display: table-footer-group;}
+         /* .page-number:before{
+         counter-increment: page;
+         content: "Page " counter(page);
+         } */
+         .page-body {
+         /* margin-bottom:10px; */
+         page-break-after: always;
+         /* border-bottom: 1px solid #000 !important; */
+         }
+         @page {
+         margin: 0mm;
+         size: A4 portrait;
+         }
+         .f30{
+         font-size: 14px;
+         margin-top:20px;
+         }
+         .brdbottom{
+         border-top:1px solid #000;
+         }
+         #pageNum:before
+         {
+         content: counter(page);
+         }
+         .spaceTable{
+         min-height: 100px;
+         }
+         .spaceTable2{
+         min-height: 100px;
+         }
+         .spaceTable3{
+         min-height: 200px;
+         }
+         }
+      </style>
+   </head>
+   <body>
+
+      <div class="page-header">
+         <table width="100%" cellpadding="3" cellspacing="0" align="center">
+            <tr>
+               <td colspan="5" align="center" style="font-size:32px; font-weight:bold;color: #2e5b5f;">Parashar Micro Measurement Pvt. Ltd.</td>
+            </tr>
+            <tr>
+               <td rowspan="2" align="center"><img src="{% static 'img/certificate/Logo01.jpg' %}" width="100" height="100" style="padding-left:80px;color: #2e5b5f;"></td>
+               <td align="center">
+                  <b style="color: #2e5b5f;">B-59, SECTOR 64, NOIDA(U.P) 201 307</b><br>
+                  <b style="color: #2e5b5f;">PH.: 0120-4252360-65, Email : pmmpl.india@gmail.com</b><br>
+                  <b style="color: #2e5b5f;">Website: www.pmmpl.in, www.parashar.info</b><br>
+                  <b style="color: #2e5b5f;">(NABL ACCREDITED LABRORATORY)</b><br>
+               </td>
+               <td rowspan="2" align="center"><img src="{% static 'img/certificate/logo2.png' %}" width="80" height="100" style="padding-right:80px;"></td>
+            </tr>
+            <tr>
+               <td style="color: #2e5b5f;font-size:24px" align="center"><u><i>Calibration Certificate</i><u></td>
+            </tr>
+         </table>
+      </div>
+      <div class="page-header2">
+         <table width="689px" align="center" border="0" cellpad cellspacing="0" style="margin-left: 42px;">
+            <tr>
+                <td align="left" colspan="2" height="18px" width="50%" style="border-top: 1px solid #000;border-left: 1px solid #000;border-bottom: 1px solid #000;">
+                    ULR Number - CDFDG123124214
+                 </td>
+                 <td align="center" height="18px" width="50%" style="border-top: 1px solid #000;border-left: 1px solid #000; border-right: 1px solid #000;border-bottom: 1px solid #000;">
+                    <!-- <div ><span id="pageNum"/></div> -->
+                 </td>
+              </tr>
+            </table>
+      </div>
+      <div class="page-footer">
+         <table width="80%" cellpadding="0" cellspacing="0" align="center" style="font-size:14px;margin-top: 10%;">
+
+            <tr>
+               <td width="35%">Calibrated By : Ravinder Kumari <br><br> Designation : Calibration Engineer</td>
+               <td width="25%" align="center"><img src="{% static 'img/certificate/qr.png' %}" width="80" height="80"></td>
+               <td width="40%">Approved By : Jai Prakash <br><br> Designation : Tech. Manager / Auth. Sign.</td>
+            </tr>
+            <tr style="margin-top:-20px;">
+               <td colspan="3" align="center" style="color: #2e5b5f;font-size:10px;">
+                  <hr style="border-top:1px solid #2e5b5f;max-width:90%;" >
+                  Conditions : 1. This certificate refers only to the particular item submitted for calibration.<br>
+                  2. This calibration result reported in this certificate are valid at the time of and under stated conditions of measurement.<br>
+                  3. This particular certificate can not be reproduced except in full, without prior permission of chief executive officer of the lab.
+               </td>
+            </tr>
+         </table>
+      </div>
+      <div id="content">
+         <table width="100%"  style="background-image:url('{% static 'img/certificate/background A.png' %}');" align="center" border="0">
+            <thead>
+               <tr>
+                  <td>
+                     <div class="page-header-space"></div>
+                  </td>
+               </tr>
+            </thead>
+            <tbody width="100%">
+               <tr>
+                  <td>
+                     <div class="page-body" style="font-size:10px;">
+                        <table width="90%" align="center" border="1" style="margin-top: -1%;" cellpadding="3" cellspacing="0" id="bigTable">
+                           <thead>
+                              <tr width="50%">
+                                 <!-- <td colspan="4" style="font-size:14px; font-weight:bold;" height="18px">ULR Number - CDFDG123124214</td> -->
+                                 <!-- <td width="20%" align="center" style="font-size:13px; font-weight:bold;"  height="18px" ><span id="pageNum"/></td> -->
+                              </tr>
+                           </thead>
+
+                           <tr>
+                              <!-- <td colspan="2" style="font-size:13px; font-weight:bold;" width="50%">Certificate Number : PMM|{{certifi.draft.cal_observation_number}}</td> -->
+                              <td colspan="2" style="font-size:13px; font-weight:bold;" width="50%">
+                                 <table cellspacing="0" width="100%">
+                                    <tr>
+                                       <td rowspan="1" valign="top" height="25px" style="width:50%">Certificate Number : PMM|</td>
+                                    </tr>
+                                    <tr>
+                                       <td style="font-size:14px; font-weight:bold;border-top: 1px solid #000;border-right: 1px solid #000;width: 40%;" height="50px">Calibrated For</td>
+                                       <td style="font-size:14px; font-weight:bold;border-top: 1px solid #000;width: 60%;" height="50px">M/s. Fortis Hospital</td>
+                                    </tr>
+                                 </table>
+                              </td>
+                              <td  style="font-size:13px; font-weight:bold;" valign="top" width="25%">
+                                 <table style="font-weight:bold;" cellpadding="3" cellspacing="0" >
+                                    <tr>
+                                       <td>UUC Received on</td>
+                                    </tr>
+                                    <tr>
+                                       <td>Calibrated on</td>
+                                    </tr>
+                                    <tr>
+                                       <td>Valid Upto</td>
+                                    </tr>
+                                    <tr>
+                                       <td>Cert. Issue Date</td>
+                                    </tr>
+                                 </table>
+                              </td>
+                              <td width="25%">
+                                 <table style="font-size: 13px;" cellpadding="3" cellspacing="0">
+                                    <tr>
+                                       <td>01.07.21</td>
+                                    </tr>
+                                    <tr>
+                                       <td>05.07.21</td>
+                                    </tr>
+                                    <tr>
+                                       <td>31.07.22</td>
+                                    </tr>
+                                    <tr>
+                                       <td>08.07.21</td>
+                                    </tr>
+                                 </table>
+                              </td>
+                           </tr>
+                           <!-- <tr width="50%" >
+                              <td style="font-size:14px; font-weight:bold;" height="50px" valign="top" width="15%">Calibrated For</td>
+                              <td width="50%" valign="top" style="font-size:14px; font-weight:bold;">M/s.</td>
+                              </tr> -->
+                           <tr>
+                              <td colspan="4" align="center" style="font-size:14px; font-weight:bold;">Description of Equipments</td>
+                           </tr>
+                           <tr style="width: 100%;">
+                              <td style="font-size:14px; font-weight:bold;width: 25%;">
+                                 <div style="width: 100% !important;">
+                                    <table cellpadding="1" cellspacing="0">
+                                       <tr>
+                                          <td>Nomenclature</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Range</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Resolution /Least Count</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Make & Model No.</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Material / Type</td>
+                                       </tr>
+                                    </table>
+                                 </div>
+                              </td>
+                              <td style="font-size:14px;width: 25%">
+                                 <div style="width: 100% !important;">
+                                    <table cellpadding="1" cellspacing="0">
+                                       <tr>
+                                          <td>{{ newtest.uucForCalibration }}</td>
+                                       </tr>
+                                       <tr>
+                                          <td>{{ newtest.parent_srf.srfIt.first.statement_of_conformity }}<sup>2</sup></td>
+                                       </tr>
+                                       <tr>
+                                          <td>{{newtest.parent_srf.make_model}}<sup>2</sup></td>
+                                       </tr>
+
+                                       <tr>
+                                          <td>{{newtest.uucForCalibration.material_type}}</td>
+                                       </tr>
+                                       <!-- <tr>
+                                          <td>{{certifi.draft.uucForCalibration.instrument_name}} </td>
+                                          </tr>
+                                          <tr>
+                                          <td>{{certifi.draft.uucForCalibration.size}}</td>
+                                          </tr>
+                                          <tr>
+                                          <td>{{certifi.draft.uucForCalibration.lc_resolution}}</td>
+                                          </tr>
+                                          <tr>
+                                          <td>{{certifi.draft.uucForCalibration.make}}</td>
+                                          </tr>
+                                          <tr>
+                                          <td>{{certifi.draft.uucForCalibration.material_type}}</td>
+                                          </tr> -->
+                                    </table>
+                                 </div>
+                              </td>
+                              <td style="font-size:14px; font-weight:bold;width: 25%" >
+                                 <div style="width: 100% !important;">
+                                    <table cellpadding="1" cellspacing="0">
+                                       <tr>
+                                          <td>Accuracy /Class</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Condition of UUC</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Serial No.</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Party ID Mark No.</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Location</td>
+                                       </tr>
+                                    </table>
+                                 </div>
+                              </td>
+                              <td style="font-size:14px;width: 25%" >
+                                 <div style="width: 100% !important;">
+                                    <table cellpadding="1" cellspacing="0">
+                                       <tr>
+                                          <td>{{newtest.parent_srf.accuracy}}</td>
+                                       </tr>
+                                       <tr>
+                                          <td>Physically Ok</td>
+                                       </tr>
+                                       <tr>
+                                          <td>-------</td>
+                                       </tr>
+                                       <tr>
+                                          <td>{{newtest.parent_srf.partyID}}</td>
+                                       </tr>
+                                       <!-- <tr>
+                                          <td>{{certifi.draft.uucForCalibration.uuc_condtion}}</td>
+                                          </tr>
+                                          <tr>
+                                          <td>{{certifi.draft.uucForCalibration.serial_no}}</td>
+                                          </tr>
+                                          <tr>
+                                          <td>{{certifi.draft.uucForCalibration.id_mark}}</td>
+                                          </tr> -->
+                                       <tr>
+                                          <td>{{newtest.location}}</td>
+                                       </tr>
+                                    </table>
+                                 </div>
+                              </td>
+                           </tr>
+                        </table>
+                        <!-- <div style="min-height:150px;height:150px;"> -->
+                        <div style="" >
+                           <table width="90%" align="center" border="1" cellpadding="2" cellspacing="0" id="insTable">
+                              <tr>
+                                 <td colspan="7" align="center" style="font-size:14px; font-weight:bold;border-top: 0px !important;">Master Equipment / Standard Used</td>
+                              </tr>
+                              <tr>
+                                 <td align="center" style="font-size:13px; font-weight:bold;">Sr.No.</td>
+                                 <td align="center" style="font-size:13px; font-weight:bold;">Nomenclature</td>
+                                 <td align="center" style="font-size:13px; font-weight:bold;">Make &amp; Model</td>
+                                 <td align="center" style="font-size:13px; font-weight:bold;">Serial No. / I/D Mark</td>
+                                 <td align="center" style="font-size:13px; font-weight:bold;">Calibrated From</td>
+                                 <td align="center" style="font-size:13px; font-weight:bold;">Certificate No.</td>
+                                 <td align="center" style="font-size:13px; font-weight:bold;">Due Date of Calibration</td>
+                              </tr>
+
+                              {% for item in newtest.uucForCalibration.procedure_master.master_equipment.all %}
+                              <tr>
+                                 <td align="center" style="font-size:13px;">{{forloop.counter}}.</td>
+                                 <td align="center" style="font-size:13px;">{{item.instrument_name}}</td>
+                                 <td align="center" style="font-size:13px;">{{item.make}}</td>
+                                 <td align="center" style="font-size:13px;">{{item.serial_no}}</td>
+                                 <td align="center" style="font-size:13px;">pending</td>
+                                 <td align="center" style="font-size:13px;">{{i.draft.uucForCalibration.procedure_master.master_equipment.first.cert_no}}</td>
+                                 <td align="center" style="font-size:13px;">{{ item.calibration_due_date }}</td>
+                              </tr>
+                              {% endfor %}
+
+                           </table>
+                        </div>
+                        <!-- <h5 class="spaceTable3"></h5> -->
+                        <h6 class="spaceTable2"></h6>
+                        <table width="90%" align="center" cellpadding="8" cellspacing="0">
+                           <tr>
+                              <td style="font-size:14px;">Standard used for calibration are traceable to National Standards through unbroken chain of calibration.</td>
+                           </tr>
+                        </table>
+                        <table width="90%" align="center" border="1" cellpadding="1" cellspacing="0">
+                           <tr>
+                              <td width="25%">
+                                 <table style="font-size:13px;font-weight:bold;" width="100%">
+                                    <tr>
+                                       <td style="font-size:13px;">Calibration Performed at</td>
+                                    </tr>
+                                    <tr>
+                                       <td style="font-size:13px;">Calibration Procedure No.</td>
+                                    </tr>
+                                    <tr>
+                                       <td style="font-size:13px;">Reference Standard / Guideline</td>
+                                    </tr>
+                                    <!-- <tr>
+                                       <td>Sub Heading</td>
+                                       </tr>
+                                       <tr>
+                                       <td>Sub Heading</td>
+                                       </tr> -->
+                                 </table>
+                              </td>
+                              <td width="25%">
+                                 <table width="100%" style="font-size:13px;">
+
+                                    <tr>
+                                       <td style="font-size:14px;">{{newtest.calibration_performed_at}}</td>
+                                    </tr>
+                                    <tr>
+                                       <td style="font-size:14px;">{{newtest.uucForCalibration.procedure_master.section_no}}</td>
+                                    </tr>
+                                    <tr>
+                                       <td style="font-size:14px">{{newtest.uucForCalibration.procedure_master.ref_standard}}</td>
+                                    </tr>
+                                 </table>
+                              </td>
+                              <td width="25%">
+                                 <table style="font-weight:bold;" width="100%" style="font-size:13px;">
+                                    <tr>
+                                       <td style="font-size:13px;">Environmental </td>
+                                    </tr>
+                                    <tr>
+                                       <td style="font-size:13px;">Condition(s)</td>
+                                    </tr>
+                                    <tr>
+                                       <td></td>
+                                    </tr>
+                                    <tr>
+                                       <td></td>
+                                    </tr>
+                                    <tr>
+                                       <td></td>
+                                    </tr>
+                                 </table>
+                              </td>
+                              <td width="25%">
+                                 <table width="100%" style="font-size:14px;">
+                                    <tr>
+                                       <td>Temperature = 20 ± 2 °C</td>
+                                    </tr>
+                                    <tr>
+                                       <td>Humidity = 50 ± 10 % RH</td>
+                                    </tr>
+                                    <!-- <tr>
+                                       <td>{{certifi.draft.uucForCalibration.procedure_master.environmental_condition_temp}}</td>
+                                       </tr>
+                                       <tr>
+                                       <td>{{certifi.draft.uucForCalibration.procedure_master.environmental_condition_humidity}}</td>
+                                       </tr> -->
+                                    <tr>
+                                       <td></td>
+                                    </tr>
+                                    <tr>
+                                       <td></td>
+                                    </tr>
+                                    <tr>
+                                       <td></td>
+                                    </tr>
+                                 </table>
+                              </td>
+                           </tr>
+                        </table>
+                        <section class="spaceTable"></section>
+                        <div style="min-height:1353px !important;">
+                           <table width="90%" align="center" cellpadding="1" cellspacing="0" id="myTable2">
+                              <thead>
+                                 <tr>
+                                    <td colspan="11" style="font-size:14px; font-weight:bold;border-left: 1px solid #000; border-right: 1px solid #000;border-top: 1px solid #000;" height="18px">Mechanical Calibration</td>
+                                 </tr>
+                                 <tr style="display: none;">
+                                    <td colspan="3" style="font-size:14px; font-weight:bold;">ULR Number - CDFDG123124214</td>
+                                    <!-- <td width="20%" align="center" style="font-size:13px; font-weight:bold;"  height="18px" class="page-number"></td> -->
+                                 </tr>
+                                 <tr>
+                                    <td align="center" colspan="11" style="font-size:14px; font-weight:bold;border-left:1px solid #000 !important;border-right:1px solid #000 !important;border-top:1px solid #000 !important;">CALIBRATION RESULTS</td>
+                                 </tr>
+                                 <tr>
+                                    <td align="center" rowspan="3" style="font-size:14px; font-weight:bold;border-left:1px solid #000;border-top:1px solid #000;border-bottom:1px solid #000;">Sr. No.</td>
+                                    <td align="center" rowspan="2" style="font-size:14px; font-weight:bold;border-left:1px solid #000;border-top:1px solid #000;border-bottom:1px solid #000;">Value on UUC (M)
+                                    </td>
+                                    <td align="center" colspan="6" style="font-size:14px; font-weight:bold;border-left:1px solid #000;border-top:1px solid #000;border-bottom:1px solid #000;">Actual observation value (Std. Value) in increasing & Decreasing
+                                    </td>
+
+                                    </td>
+                                    <td align="center" rowspan="2" style="font-size:14px; font-weight:bold;border-left:1px solid #000;border-top:1px solid #000;border-bottom:1px solid #000;">Average</td>
+                                    <td align="center" rowspan="2" style="font-size:14px; font-weight:bold;border-left:1px solid #000;border-top:1px solid #000;border-bottom:1px solid #000;">Average after conversion</td>
+                                    <td align="center" rowspan="2" style="font-size:14px; font-weight:bold;border-left:1px solid #000;border-right:1px solid #000;border-top:1px solid #000;border-bottom:1px solid #000;">Error (UUC – Std.)
+                                    </td>
+                                 </tr>
+                                 <tr>
+                                     <td align="center" style="font-size: 14px;font-weight: bold; border-bottom: 1px solid #000;border-left: 1px solid #000;">Increase</td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-bottom: 1px solid #000;border-left: 1px solid #000;">Decrease</td>
+                                    <td align="center" style="font-size: 14px;font-weight: bold; border-bottom: 1px solid #000;border-left: 1px solid #000;">Increase</td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-bottom: 1px solid #000;border-left: 1px solid #000;">Decrease</td>
+                                    <td align="center" style="font-size: 14px;font-weight: bold; border-bottom: 1px solid #000;border-left: 1px solid #000;">Increase</td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-bottom: 1px solid #000;border-left: 1px solid #000;">Decrease</td>
+
+
+
+                                 </tr>
+                                 <tr>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">kg / cm<sup>2</sup></td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">X1</td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">X2</td>
+                                    <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">X3</td>
+                                    <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">X4</td>
+                                    <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">X5</td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">X6</td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">kg / cm<sup>2</sup></td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-bottom: 1px solid #000;">kg / cm<sup>2</sup></td>
+                                     <td align="center" style="font-size: 14px;font-weight: bold;border-left: 1px solid #000;border-right: 1px solid #000;border-bottom: 1px solid #000;">kg / cm<sup>2</sup></td>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                              {% for item in newtest.et_observation.first.etItem.all|dictsort:"type" %}
+                                 <tr>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">1</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">
+                                    </td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">{{item.observation_1}}</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">{{item.observation_2}}</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">{{item.observation_3}}</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">{{item.observation_4}}</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">{{item.observation_5}}</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">{{item.observation_6}}</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">0.000</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;">0.000</td>
+                                    <td align="center" style="font-size:14px;border-left:1px solid #000;border-right: 1px solid #000;">0.12</td>
+                                 </tr>
+                              {% endfor %}
+
+
+                              </tbody>
+                              <tfoot style="margin-bottom: -30px;">
+                                 <tr style="margin-bottom: -30px;">
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+                                    <td  style="border-top:1px solid #000;margin-top: -30px;"></td>
+
+
+                                 </tr>
+                                 <tr>
+                                    <!-- <td>
+                                       <div id="pageFooter">Page </div>
+
+                                       </td> -->
+                                 </tr>
+                              </tfoot>
+                           </table>
+                           <table>
+                           </table>
+                           <br>
+                           <br>
+                           <table id="myTable" width="90%" align="center" cellpadding="0" cellspacing="0">
+                              <tbody>
+                                 <tr>
+                                    <td></td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                     </div>
+                  </td>
+               </tr>
+            </tbody>
+            <tfoot>
+               <td>
+               </td>
+               <td>
+                  <div class="page-footer-space" ></div>
+               </td>
+               </tr>
+            </tfoot>
+         </table>
+      </div>
+   </body>
+   <script>
+      $( document ).ready(function() {
+          $('#myTable tr:last').after('<tr><td colspan="4" class="f30"> UUC - Unit Under Calibration <br>Std. - Standard Instrument<br>Uncertainty of Measurement(at approx 95 % Confidence Level with Coverage factor k =2) = ± 0.15 kg/cm²</td></tr>');
+      });
+
+   </script>
+   <script>
+      $(document).ready(function(){
+
+          var rowCount = $("#bigTable tr").length;
+          // alert(rowCount);
+
+      });
+   </script>
+   <script>
+      $(document).ready(function(){
+
+          var rowCount = $("#insTable tr").length;
+
+          if(rowCount == 14 ){
+              $("section").addClass("spaceTable");
+              $("h6").removeClass("spaceTable2");
+          }else if(rowCount == 12 || rowCount == 11 || rowCount == 13 || rowCount == 15 ){
+              $("section").addClass("spaceTable");
+              $("h6").removeClass("spaceTable2");
+          }else if(rowCount >= 18 || rowCount == 17){
+              $("h6").addClass("spaceTable2");
+              $("section").removeClass("spaceTable");
+          }
+          else{
+              $("section").removeClass("spaceTable");
+              $("h6").removeClass("spaceTable2");
+              $("h5").removeClass("spaceTable3");
+          }
+
+      });
+   </script>
+   <!-- <script>
+      $( document ).ready(function display() {
+            window.print();
+         });
+      </script> -->
+   <script type="text/javascript">
+      $( document ).ready(function() {
+              window.print();
+              // PrintPanel()
+
+               });
+
+       function PrintPanel() {
+              var panel = document.getElementById("content");
+              var printWindow = window.open('', '', 'height=900,width=1000');
+              printWindow.document.write('<html><head><title></title>');
+              printWindow.document.write('</head><body >');
+              printWindow.document.write(panel.innerHTML);
+              printWindow.document.write('</body></html>');
+              printWindow.document.close();
+              setTimeout(function () {
+                  printWindow.print();
+                  printWindow.close();
+              }, 500);
+              return false;
+          }
+
+   </script>
+<script type="text/javascript">
+   window.onload = addPageNumbers;
+
+   function addPageNumbers() {
+
+     var totalPages = Math.ceil(document.body.scrollHeight / 1123);  //842px A4 pageheight for 72dpi, 1123px A4 pageheight for 96dpi,
+     for (var i = 1; i <= totalPages; i++) {
+       var pageNumberDiv = document.createElement("div");
+       var pageNumber = document.createTextNode("Page " + i + " of " + totalPages);
+       pageNumberDiv.style.position = "absolute";
+       pageNumberDiv.style.top = "calc((" + i + " * (297mm - 0.5px)) - 906px)"; //297mm A4 pageheight; 0,5px unknown needed necessary correction value; additional wanted 40px margin from bottom(own element height included)
+       console.log('pageNumberDiv',   pageNumberDiv.style.top )
+       pageNumberDiv.style.height = "16px";
+       console.log('pageNumberDiv',   pageNumberDiv.style.height )
+       pageNumberDiv.appendChild(pageNumber);
+       document.body.insertBefore(pageNumberDiv, document.getElementById("content"));
+       pageNumberDiv.style.left = "calc(100% - (" + pageNumberDiv.offsetWidth + "px + 150px))";
+     }
+   //   window.print();
+   }
+</script>
+</html>

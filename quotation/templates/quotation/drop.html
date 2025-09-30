@@ -1,0 +1,12 @@
+
+
+
+
+<label for="sel1">Calibration Address:</label>
+<select class="form-control" id="id_calibration_address">
+  <option value="">---------</option>
+  {% for city in cities %}
+  <option value="{{ city.pk }}">{{ city }}</option>
+  {% endfor %}
+
+</select>

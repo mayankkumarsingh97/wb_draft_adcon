@@ -1,0 +1,348 @@
+{% extends 'home/base.html' %}
+
+
+{% block menu %}
+  <div class="navbar-wrapper">
+    <ul class="navbar-nav">
+<li class="nav-item dropdown">
+  <a class="nav-link" href="{% url 'quotation:newQuotation' %}" id="navbarDropdownMenuLink"  aria-haspopup="true" aria-expanded="false">
+    <i class="material-icons">add</i> New Quotation   <b class="caret"></b>
+    <!-- <span class="notification">5</span> -->
+
+  </a>
+  <div class="dropdown-menu dropdown-menu-left" aria-labelledby="navbarDropdownMenuLink">
+    <a class="dropdown-item" href="{% url 'srf:newSRF' %}">Create SRF</a>
+
+
+  </div>
+</li>
+
+
+
+
+
+</ul>
+</div>
+{% endblock %}
+
+
+{% block content %}
+{% load static %}
+      <div class="content">
+        <div class="content">
+          <div class="container-fluid">
+            <div class="row">
+              <!-- <input type="button" value="+" onclick="addRow()">
+
+<div id="content">
+
+</div> -->
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-warning card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">weekend</i>
+                    </div>
+                    <p class="card-category">Sent Quotes</p>
+                    <h3 class="card-title">{{sent}}</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <!-- <i class="material-icons text-danger">warning</i>
+                      <a href="#pablo">Get More Space...</a> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">equalizer</i>
+                    </div>
+                    <p class="card-category">Approved</p>
+                    <h3 class="card-title">{{sent}}</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <!-- <i class="material-icons">local_offer</i> Tracked from Google Analytics -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-success card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">store</i>
+                    </div>
+                    <p class="card-category">Rejected</p>
+                    <h3 class="card-title">{{sentN}}</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <!-- <i class="material-icons">date_range</i> Last 24 Hours -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-info card-header-icon">
+                    <div class="card-icon">
+                      <i class="fa fa-twitter"></i>
+                    </div>
+                    <p class="card-category">Current Opened Jobs</p>
+                    <h3 class="card-title">{{openjob}}</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <!-- <i class="material-icons">update</i> Just Updated -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card card-chart">
+                  <div class="card-header card-header-rose" data-header-animation="true">
+                    <div class="ct-chart" id="websiteViewsChart"></div>
+                  </div>
+                  <div class="card-body">
+                    <div class="card-actions">
+                      <button type="button" class="btn btn-danger btn-link fix-broken-card">
+                        <i class="material-icons">build</i> Fix Header!
+                      </button>
+                      <button type="button" class="btn btn-info btn-link" rel="tooltip" data-placement="bottom" title="Refresh">
+                        <i class="material-icons">refresh</i>
+                      </button>
+                      <button type="button" class="btn btn-default btn-link" rel="tooltip" data-placement="bottom" title="Change Date">
+                        <i class="material-icons">edit</i>
+                      </button>
+                    </div>
+                    <h4 class="card-title">Types Of Quotes</h4>
+                    <!-- <p class="card-category">Last Campaign Performance</p> -->
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <!-- <i class="material-icons">access_time</i> campaign sent 2 days ago -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="col-md-4">
+                <div class="card card-chart">
+                  <div class="card-body">
+                    <h4 class="card-title">List Of Quotes</h4>
+                    <p class="card-category">
+                      <ul class="list-group">
+                        <li class="list-group-item card-title">Quotation 1</li>
+                        <li class="list-group-item card-title">Quotation 2</li>
+                        <li class="list-group-item card-title">Quotation 3</li>
+                        <li class="list-group-item card-title">Morbi leo risus</li>
+                        <li class="list-group-item card-title">Morbi leo risus</li>
+                      </ul>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                    </div>
+                  </div>
+                </div>
+              </div> -->
+              <div class="col-md-6">
+                <div class="card card-chart">
+                  <div class="card-header card-header-info" data-header-animation="true">
+                    <div class="ct-chart" id="completedTasksChart"></div>
+                  </div>
+                  <div class="card-body">
+                    <div class="card-actions">
+                      <button type="button" class="btn btn-danger btn-link fix-broken-card">
+                        <i class="material-icons">build</i> Fix Header!
+                      </button>
+                      <button type="button" class="btn btn-info btn-link" rel="tooltip" data-placement="bottom" title="Refresh">
+                        <i class="material-icons">refresh</i>
+                      </button>
+                      <button type="button" class="btn btn-default btn-link" rel="tooltip" data-placement="bottom" title="Change Date">
+                        <i class="material-icons">edit</i>
+                      </button>
+                    </div>
+                    <h4 class="card-title">Open Quotation</h4>
+                    <!-- <p class="card-category">Last Campaign Performance</p> -->
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <!-- <i class="material-icons">access_time</i> campaign sent 2 days ago -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header card-header-primary card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">assignment</i>
+                    </div>
+                    <h4 class="card-title">Workorder Send/Create</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="toolbar">
+                      <!--        Here you can write extra buttons/actions for the toolbar              -->
+                    </div>
+                    <div class="material-datatables">
+                      <table id="datatables" class="table table-striped table-no-bordered table-hover" cellspacing="0" width="100%" style="width:100%">
+                        <thead>
+                          <tr>
+                            <th>S.No.</th>
+                            <th>Ref. No.</th>
+
+                            <th>Party Name</th>
+                            <th>Items</th>
+                            <th>Date</th>
+                            <th>Contact Person</th>
+
+                            <th class="disabled-sorting text-right">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for item in active_quote %}
+                          <tr>
+                            <td>{{forloop.counter}}.</td>
+                            <td>{{item.ref_no}}</td>
+                            <td>{{item.account.company_name}}</td>
+                            <td>
+                            {% for i in item.quotationItem.all %}
+                              {{forloop.counter}}. {{ i.qty }} {{i.itemName}}<br>
+                            {% endfor %}
+                          </td>
+
+
+                            <td>{{item.work_date|date:"j/F/Y"}}</td>
+                            <td>{{item.contact_name}}</td>
+
+                            <td class="text-right">
+                              {% if item.ready_for_approval == True or request.user.is_admin == True %}
+                              <a href="{% url 'quotation:sendquotation' item.id %}" target="_self" class="btn btn-link btn-warning btn-just-icon like"><i class="material-icons">get_app</i></a>
+                              {% endif %}
+                              <a href="{% url 'quotation:viewQuotation' item.id %}" target="_self" class="btn btn-link btn-info btn-just-icon like"><i class="material-icons">remove_red_eye</i></a>
+                              <a href="{% url 'quotation:updateQuotation' item.id %}" target="_self" class="btn btn-link btn-primary btn-just-icon edit"><i class="material-icons">mode_edit</i></a>
+                              <a href="{% url 'quotation:deleteQuotation' item.id %}" class="btn btn-link btn-danger btn-just-icon remove"><i class="material-icons">close</i></a>
+                              <a href="{% url 'quotation:pushquotationtoworkorder' item.id %}" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">forward</i></a>
+                            {% if item.ready_for_approval == True or request.user.is_admin == True %}
+                              <a href="{% url 'quotation:sendquotation1' item.id %}" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">share</i></a>
+                             {% endif %}
+
+                            </td>
+                          </tr>
+                          {% endfor %}
+
+                        </tbody>
+                      </table>
+
+                    </div>
+                  </div>
+                  <!-- end content-->
+                </div>
+                <!--  end card  -->
+              </div>
+              <!-- end col-md-12 -->
+            </div>
+
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header card-header-primary card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">assignment</i>
+                    </div>
+                    <h4 class="card-title">Quotation</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="toolbar">
+                      <!--        Here you can write extra buttons/actions for the toolbar              -->
+                    </div>
+                    <div class="material-datatables">
+                      <table id="datatables" class="table table-striped table-no-bordered table-hover" cellspacing="0" width="100%" style="width:100%">
+                        <thead>
+                          <tr>
+                            <th>S.No.</th>
+                            <th>Ref. No.</th>
+
+                            <th>Party Name</th>
+                            <th>Items</th>
+                            <th>Date</th>
+                            <th>Contact Person</th>
+
+                            <th class="disabled-sorting text-right">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for item in quote %}
+                          <tr>
+                            <td>{{forloop.counter}}.</td>
+                            <td>{{item.ref_no}}</td>
+                            <td>{{item.account.company_name}}</td>
+                            <td>
+                            {% for i in item.quotationItem.all %}
+                              {{forloop.counter}}. {{ i.qty }} {{i.itemName}}<br>
+                            {% endfor %}
+                          </td>
+
+
+                            <td>{{item.work_date|date:"j/F/Y"}}</td>
+                            <td>{{item.contact_name}}</td>
+
+                            <td class="text-right">
+                              <a href="{% url 'quotation:sendquotation' item.id %}" target="_self" class="btn btn-link btn-warning btn-just-icon like"><i class="material-icons">get_app</i></a>
+                              <a href="{% url 'quotation:viewQuotation' item.id %}" target="_self" class="btn btn-link btn-info btn-just-icon like"><i class="material-icons">remove_red_eye</i></a>
+<!--                              <a href="{% url 'quotation:updateQuotation' item.id %}" target="_self" class="btn btn-link btn-primary btn-just-icon edit"><i class="material-icons">mode_edit</i></a>-->
+<!--                              <a href="{% url 'quotation:deleteQuotation' item.id %}" class="btn btn-link btn-danger btn-just-icon remove"><i class="material-icons">close</i></a>-->
+<!--                              <a href="{% url 'quotation:pushquotationtoworkorder' item.id %}" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">forward</i></a>-->
+
+                              <a href="{% url 'quotation:sendquotation1' item.id %}" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">share</i></a>
+
+                            </td>
+                          </tr>
+                          {% endfor %}
+
+                        </tbody>
+                      </table>
+
+                    </div>
+                  </div>
+                  <!-- end content-->
+                </div>
+                <!--  end card  -->
+              </div>
+              <!-- end col-md-12 -->
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+      {% endblock %}
+      {% block script %}
+      <script>
+
+
+      $(document).ready(function() {
+        $('#datatables').DataTable({
+          "pagingType": "full_numbers",
+          "lengthMenu": [
+            [10, 25, 50, -1],
+            [10, 25, 50, "All"]
+          ],
+          responsive: true,
+
+        });
+
+      });
+      </script>
+      {% endblock %}

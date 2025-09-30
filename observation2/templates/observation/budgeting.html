@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+      <!-- <script src =
+         "https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js">
+             </script>  -->
+      <link href="//db.onlinewebfonts.com/c/31ed0189fe1ff1e740a652e0f75b77dc?family=Snell+Roundhand" rel="stylesheet" type="text/css"/>
+      <title>Observation</title>
+
+      <style>
+         #myStyledTable td {
+         padding: 50px;
+         }
+     @media print{@page {size: landscape}}
+      </style>
+   </head>
+   <body>
+      <div>
+        <table width="100%" celllspacing="0" cellpadding="3" border="0" style="border-collapse: collapse;margin-top: 50px;">
+            <tr>
+               <td colspan="2" rowspan="4" style="border:1px solid #000">DC Voltage</td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;text-align: center;">% of output+µV
+            </td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;text-align: center;">Uncertainty</td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">29 to 329.99 micA</td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 3.299mA</td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">50 µA
+               </td>
+               <td style="border:1px solid #000;">0.140%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 3.299mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.1+0.15
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">100 µA
+               </td>
+               <td style="border:1px solid #000;">0.080%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">3.3mA to 32.999mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.04+2
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">300 µA
+               </td>
+               <td style="border:1px solid #000;">0.020%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">33 to 329.999mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.04+20
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">3 mA
+               </td>
+               <td style="border:1px solid #000;">0.015%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.05+100
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">10 mA
+               </td>
+               <td style="border:1px solid #000;">0.015%
+               </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 mA
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+             <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 mA
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+             <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 mA
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+
+         </table>
+         <table class="myStyledTable" style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1" style="">
+            <tr>
+               <td rowspan="4">
+                  DC Voltage 0 to 300 mV
+               </td>
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td rowspan="7">
+                  DC Voltage <br>1V to 30V <br>1V to 30V <br>1V to 30V <br>1V to 30V
+               </td>
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td rowspan="4">
+                  DC Voltage <br>300 V to 1000V <br>300 V to 1000V
+               </td>
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+         </table>
+         <table width="100%" celllspacing="0" cellpadding="3" border="0" style="border-collapse: collapse;margin-top: 50px;">
+            <tr>
+               <td colspan="2" rowspan="4" style="border:1px solid #000">AC Voltage</td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;text-align: center;">% of output+µA</td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;text-align: center;">Uncertainty</td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">29 to 329.99 micA</td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 3.299mA</td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">50 µA
+               </td>
+               <td style="border:1px solid #000;">0.140%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 3.299mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.1+0.15
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">100 µA
+               </td>
+               <td style="border:1px solid #000;">0.080%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">3.3mA to 32.999mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.04+2
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">300 µA
+               </td>
+               <td style="border:1px solid #000;">0.020%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">33 to 329.999mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.04+20
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">3 mA
+               </td>
+               <td style="border:1px solid #000;">0.015%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.05+100
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">10 mA
+               </td>
+               <td style="border:1px solid #000;">0.015%
+               </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 mA
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+             <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 mA
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+             <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 mA
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+
+         </table>
+         <table style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1">
+            <tr>
+               <td rowspan="5">
+                AC Voltage <br>
+                40 to 300 mA <br>
+                40 to 300 mA <br>
+                40 to 300 mA <br>
+                40 to 300 mA <br>
+
+
+
+               </td>
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+               <td rowspan="2">
+                  AC Voltage
+               </td>
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+            <tr>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+
+            <tr>
+                <td rowspan="2">
+                   AC Voltage
+                </td>
+                <td>Value</td>
+                <td>LC</td>
+                <td>Acc</td>
+                <td>Uncer</td>
+                <td>x1</td>
+                <td>x2</td>
+                <td>x2</td>
+                <td>x3</td>
+                <td>x4</td>
+                <td>x5</td>
+                <td>Average</td>
+                <td>UB1</td>
+                <td>UB2</td>
+                <td>UB3</td>
+                <td>UB4</td>
+                <td>UC</td>
+                <td>Ue</td>
+                <td>Uncertainty</td>
+             </tr>
+             <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+             </tr>
+
+
+
+         </table>
+         <table style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1">
+            <tr>
+               <td rowspan="5">DC Current</td>
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+            <tr>
+                <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+                <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+                <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+            <tr>
+                <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+               <td>0.01</td>
+            </tr>
+
+            </table>
+            <table width="100%" celllspacing="0" cellpadding="3" border="0" style="border-collapse: collapse;margin-top: 50px;">
+                <tr>
+                   <td colspan="2" rowspan="4" style="border:1px solid #000">AC Current</td>
+                   <td></td>
+                   <td></td>
+                   <td colspan="2" style="border:1px solid #000;text-align: center;">% of output+µA </td>
+                   <td></td>
+                   <td></td>
+                   <td colspan="2" style="border:1px solid #000;"></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td colspan="2" style="border:1px solid #000;text-align: center;">Uncertainty</td>
+                </tr>
+                <tr>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;text-align: center;">50 µA                </td>
+                   <td style="border:1px solid #000;text-align: center;">0.33 to 3.299µA</td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;">50 µA
+                   </td>
+                   <td style="border:1px solid #000;">0.140%
+                   </td>
+                </tr>
+                <tr>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;text-align: center;">0.33 to 3.299µA
+                   </td>
+                   <td style="border:1px solid #000;text-align: center;">0.1+0.15
+                   </td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;">100 Ω
+                   </td>
+                   <td style="border:1px solid #000;">0.080%
+                   </td>
+                </tr>
+                <tr>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;text-align: center;">3.3mA to 32.999mA
+                   </td>
+                   <td style="border:1px solid #000;text-align: center;">0.04+2
+                   </td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;">300 Ω
+                   </td>
+                   <td style="border:1px solid #000;">0.020%
+                   </td>
+                </tr>
+                <tr>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;text-align: center;">33 to 329.999mA
+                   </td>
+                   <td style="border:1px solid #000;text-align: center;">0.04+20
+                   </td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;">3 Ω
+                   </td>
+                   <td style="border:1px solid #000;">0.015%
+                   </td>
+                </tr>
+                <tr>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                   </td>
+                   <td style="border:1px solid #000;text-align: center;">0.05+100
+                   </td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td style="border:1px solid #000;"></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td style="border:1px solid #000;">10 Ω
+                   </td>
+                   <td style="border:1px solid #000;">0.015%
+                   </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                    </td>
+                    <td style="border:1px solid #000;text-align: center;">0.05+100
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;"></td>
+                    <td style="border:1px solid #000;"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;">10 Ω
+                    </td>
+                    <td style="border:1px solid #000;">0.015%
+                    </td>
+                 </tr>
+                 <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                    </td>
+                    <td style="border:1px solid #000;text-align: center;">0.05+100
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;"></td>
+                    <td style="border:1px solid #000;"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;">10 Ω
+                    </td>
+                    <td style="border:1px solid #000;">0.015%
+                    </td>
+                 </tr>
+                 <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                    </td>
+                    <td style="border:1px solid #000;text-align: center;">0.05+100
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;"></td>
+                    <td style="border:1px solid #000;"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="border:1px solid #000;">10 Ω
+                    </td>
+                    <td style="border:1px solid #000;">0.015%
+                    </td>
+                 </tr>
+
+             </table>
+             <table style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1">
+                <tr>
+                   <td rowspan="5">
+                    AC Voltage <br>
+                    40 to 300 mA <br>
+                    40 to 300 mA <br>
+                    40 to 300 mA <br>
+                    40 to 300 mA <br>
+
+
+
+                   </td>
+                   <td>Value</td>
+                   <td>LC</td>
+                   <td>Acc</td>
+                   <td>Uncer</td>
+                   <td>x1</td>
+                   <td>x2</td>
+                   <td>x2</td>
+                   <td>x3</td>
+                   <td>x4</td>
+                   <td>x5</td>
+                   <td>Average</td>
+                   <td>UB1</td>
+                   <td>UB2</td>
+                   <td>UB3</td>
+                   <td>UB4</td>
+                   <td>UC</td>
+                   <td>Ue</td>
+                   <td>Uncertainty</td>
+                </tr>
+                <tr>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                </tr>
+                <tr>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                </tr>
+                <tr>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                </tr>
+                <tr>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                </tr>
+                <tr>
+                   <td rowspan="2">
+                      AC Voltage
+                   </td>
+                   <td>Value</td>
+                   <td>LC</td>
+                   <td>Acc</td>
+                   <td>Uncer</td>
+                   <td>x1</td>
+                   <td>x2</td>
+                   <td>x2</td>
+                   <td>x3</td>
+                   <td>x4</td>
+                   <td>x5</td>
+                   <td>Average</td>
+                   <td>UB1</td>
+                   <td>UB2</td>
+                   <td>UB3</td>
+                   <td>UB4</td>
+                   <td>UC</td>
+                   <td>Ue</td>
+                   <td>Uncertainty</td>
+                </tr>
+                <tr>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                   <td>0.01</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="2">
+                       AC Voltage
+                    </td>
+                    <td>Value</td>
+                    <td>LC</td>
+                    <td>Acc</td>
+                    <td>Uncer</td>
+                    <td>x1</td>
+                    <td>x2</td>
+                    <td>x2</td>
+                    <td>x3</td>
+                    <td>x4</td>
+                    <td>x5</td>
+                    <td>Average</td>
+                    <td>UB1</td>
+                    <td>UB2</td>
+                    <td>UB3</td>
+                    <td>UB4</td>
+                    <td>UC</td>
+                    <td>Ue</td>
+                    <td>Uncertainty</td>
+                 </tr>
+                 <tr>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                    <td>0.01</td>
+                 </tr>
+
+
+
+             </table>
+         <table width="100%" celllspacing="0" cellpadding="3" border="0" style="border-collapse: collapse;margin-top: 50px;">
+            <tr>
+               <td colspan="2" rowspan="4" style="border:1px solid #000">Resistance</td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;text-align: center;">% of out put	            </td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td colspan="2" style="border:1px solid #000;text-align: center;">Uncertainty</td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">29 to 329.99 micA</td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 3.299mA</td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">50 µA
+               </td>
+               <td style="border:1px solid #000;">0.140%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 3.299mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.1+0.15
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">100 Ω
+               </td>
+               <td style="border:1px solid #000;">0.080%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">3.3mA to 32.999mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.04+2
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">300 Ω
+               </td>
+               <td style="border:1px solid #000;">0.020%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">33 to 329.999mA
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.04+20
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">3 Ω
+               </td>
+               <td style="border:1px solid #000;">0.015%
+               </td>
+            </tr>
+            <tr>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+               </td>
+               <td style="border:1px solid #000;text-align: center;">0.05+100
+               </td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;"></td>
+               <td style="border:1px solid #000;"></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td></td>
+               <td style="border:1px solid #000;">10 Ω
+               </td>
+               <td style="border:1px solid #000;">0.015%
+               </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 Ω
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+             <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 Ω
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+             <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;text-align: center;">0.33 to 1.09999A
+                </td>
+                <td style="border:1px solid #000;text-align: center;">0.05+100
+                </td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000;"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="border:1px solid #000;">10 Ω
+                </td>
+                <td style="border:1px solid #000;">0.015%
+                </td>
+             </tr>
+
+         </table>
+         <table style="width: 100%;margin-top: 50px;" align="center" cellspacing="0" cellpadding="3" border="1">
+            <tr>
+               <td rowspan="2">
+               </td>
+               <td>Value</td>
+               <td>LC</td>
+               <td>Acc</td>
+               <td>Uncer</td>
+               <td>x1</td>
+               <td>x2</td>
+               <td>x2</td>
+               <td>x3</td>
+               <td>x4</td>
+               <td>x5</td>
+               <td>Average</td>
+               <td>UB1</td>
+               <td>UB2</td>
+               <td>UB3</td>
+               <td>UB4</td>
+               <td>UC</td>
+               <td>Ue</td>
+               <td>Uncertainty</td>
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td rowspan="9">
+                </td>
+                <td>Value</td>
+                <td>LC</td>
+                <td>Acc</td>
+                <td>Uncer</td>
+                <td>x1</td>
+                <td>x2</td>
+                <td>x2</td>
+                <td>x3</td>
+                <td>x4</td>
+                <td>x5</td>
+                <td>Average</td>
+                <td>UB1</td>
+                <td>UB2</td>
+                <td>UB3</td>
+                <td>UB4</td>
+                <td>UC</td>
+                <td>Ue</td>
+                <td>Uncertainty</td>
+             </tr>
+             <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+
+            <tr>
+                <td rowspan="10">
+                </td>
+                <td>Value</td>
+                <td>LC</td>
+                <td>Acc</td>
+                <td>Uncer</td>
+                <td>x1</td>
+                <td>x2</td>
+                <td>x2</td>
+                <td>x3</td>
+                <td>x4</td>
+                <td>x5</td>
+                <td>Average</td>
+                <td>UB1</td>
+                <td>UB2</td>
+                <td>UB3</td>
+                <td>UB4</td>
+                <td>UC</td>
+                <td>Ue</td>
+                <td>Uncertainty</td>
+             </tr>
+             <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+            <tr>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+                <td>0.01</td>
+
+            </tr>
+
+
+
+         </table>
+      </div>
+   </body>
+   <script type="text/javascript">
+      $( document ).ready(function() {
+              window.print();
+              // PrintPanel()
+
+               });
+   </script>
+</html>

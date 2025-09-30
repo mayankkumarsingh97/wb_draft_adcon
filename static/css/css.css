@@ -1,0 +1,71 @@
+.bg_white{
+background: #ffffff;
+}
+.border{
+border-radius: 5px;
+border:1px solid black;
+}
+.mt-1{
+    margin-top: 10px;
+}
+p{
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+.page-header, .page-header-space {
+height: 230px;
+}
+.page-footer, .page-footer-space {
+height: 100px;
+}
+.page-header {
+position: fixed;
+top: 10mm;
+width: 100%;
+}
+.page-footer {
+position: fixed;
+bottom: 0mm;
+/* left: 5mm; */
+width: 100%;
+}
+td{
+    font-size: 16px;
+    height: 16px;
+}
+@page {
+   @bottom-center
+{
+content: "Page " counter(page) " of " counter(pages);
+font-family: ConfluenceInstalledFont, Helvetica, Arial, sans-serif;
+font-size: 8pt;
+}
+
+size: A4 portrait;
+}
+@media print {
+thead {display: table-header-group;}
+tbody {display: table-row-group;}
+tfoot {display: table-footer-group;}
+/* .page-number:before{
+counter-increment: page;
+content: "Page " counter(page);
+} */
+.page-body {
+/* margin-bottom:10px; */
+page-break-after: always;
+/* border-bottom: 1px solid #000 !important; */
+}
+@page {
+margin: 0mm;
+size: A4 portrait;
+}
+}
+body{
+size: A4 portrait;
+}
+
+.page-body {
+page-break-after: always;
+/* border-bottom: 1px solid #000 !important; */
+}

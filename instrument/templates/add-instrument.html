@@ -1,0 +1,165 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+<div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-8 col-12 mr-auto ml-auto">
+              <form method="POST">
+                {% csrf_token %}
+                <div class="card ">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">mail_outline</i>
+                    </div>
+                    <h4 class="card-title">Add  new lead here</h4>
+                  </div>
+
+                <div class="card-body ">
+                  <div class="col-12">
+                      <!-- <p class="card-title">Add your new lead here</p> -->
+                  </div>
+                    <div class="row">
+
+
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                      {{ form.instrument_name|as_crispy_field }}
+
+
+                    </div>
+                    </div>
+
+                    <div class="col-sm-4 ">
+                    <div class="form-group">
+                        {{ form.size|as_crispy_field }}
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+                        {{ form.units|as_crispy_field }}
+                  </div>
+                    </div>
+
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+dd                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                    <div class="form-group">
+dd
+                    </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+dd                      </div>
+                    </div>
+                    <div class="col-sm-12">
+
+                      <div class="form-group">
+dd                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+ddd                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+dd                      </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                      <div class="form-group">
+dd                      </div>
+                      </div>
+
+                    <div class="col-sm-3">
+
+                      <div class="form-group">
+ll                      </div>
+                  </div>
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+dd                    </div>
+                  </div>
+                  <div class="col-sm-5">
+
+                    <div class="form-group">
+ff                    </div>
+                  </div>
+                  <div class="col-sm-12">
+
+                    <div class="form-group">
+ff                    </div>
+                  </div>
+
+                  <div class="col-sm-6">
+
+                    <div class="form-group">
+f                    </div>
+                  </div>
+
+
+                  <div class="col-sm-6">
+
+                    <div class="form-group">
+ff                    </div>
+                  </div>
+
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+ff                    </div>
+                  </div>
+                  <div class="col-sm-3">
+
+                    <div class="form-group">
+ff                      <!-- <a id="contacts" href=""  ><i class="material-icons">add</i></a> -->
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+
+                    <div class="form-group">
+ff                    </div>
+                  </div>
+
+                    </div>
+
+
+
+                  <div class="card-footer text-right">
+
+                    <button type="submit" class="btn btn-rose">submit</button>
+                  </div>
+                </div>
+
+                </div>
+              </form>
+            </div>
+            </div>
+            </div>
+            </div>
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+
+  <script>
+      $(document).ready(function() {
+        // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+        demo.initCharts();
+        });
+  </script>
+
+{% endblock %}

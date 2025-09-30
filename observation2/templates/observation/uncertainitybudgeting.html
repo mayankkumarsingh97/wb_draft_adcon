@@ -1,0 +1,807 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+      <!-- <script src =
+         "https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js">
+             </script>  -->
+      <link href="//db.onlinewebfonts.com/c/31ed0189fe1ff1e740a652e0f75b77dc?family=Snell+Roundhand" rel="stylesheet" type="text/css"/>
+      <title>{{ newtest.uucForCalibration }}</title>
+      <style>
+         .page-header, .page-header-space {
+         height: 230px;
+         }
+         .page-footer, .page-footer-space {
+         height: 120px;
+         }
+         .page-header {
+         position: fixed;
+         top: 3mm;
+         width: 100%;
+         }
+         .page-footer {
+         position: fixed;
+         bottom: 1mm;
+         left: 5mm;
+         width: 100%;
+         }
+         .f500{
+         font-weight: 600;
+         }
+         .page-header2, .page-header2-space {
+         height: 26px;
+         }
+         .page-body {
+         page-break-after: always;
+         /* border-bottom: 1px solid #000 !important; */
+         }
+         @page {
+         @bottom-center
+         {
+         content: "Page " counter(page) " of " counter(pages);
+         /* font-family: ConfluenceInstalledFont, Helvetica, Arial, sans-serif; */
+         font-size: 8pt;
+         }
+         margin: 10%;
+         size: A4 portrait;
+         }
+         body{
+         size: A4 portrait;
+         font-family: 'Poppins', sans-serif;
+         }
+         h3{
+         margin-bottom: 0px;
+         margin-top: 8px;
+         font-weight: 500;
+         font-size: 20px;
+         }
+         .head1{
+         margin-top: 5px;
+         margin-bottom: 5px;
+         }
+         .f1{
+         font-size: 22px;
+         }
+         .f2{
+         font-size: 20px;
+         }
+         .foot{
+         font-size: 12px;
+         /* width: 33.33%; */
+         text-align: center;
+         }
+         .info{
+         font-size: 12px;
+         margin-top: 5px;
+         margin-bottom: 6px;
+         }
+         .pinfor{
+         margin-top: 5px;
+         margin-bottom: 5px;
+         font-size: 13px;
+         }
+         td{
+         font-size: 12px;
+         }
+         th{
+         font-size: 12px;
+         line-height: 1.3;
+         }
+         /* @media screen{
+         .page-number:before {
+         counter-increment: page;
+         content: "Page " counter(page);
+         }
+         } */
+         @media print {
+         thead {display: table-header-group;}
+         tbody {display: table-row-group;}
+         tfoot {display: table-footer-group;}
+         /* .page-number:before{
+         counter-increment: page;
+         content: "Page " counter(page);
+         } */
+         .page-body {
+         /* margin-bottom:10px; */
+         page-break-after: always;
+         /* border-bottom: 1px solid #000 !important; */
+         }
+         @page {
+         margin: 0mm;
+         size: A4 portrait;
+         }
+         .f30{
+         font-size: 14px;
+         margin-top:20px;
+         }
+         .brdbottom{
+         border-top:1px solid #000;
+         }
+         #pageNum:before
+         {
+         content: counter(page);
+         }
+         .spaceTable{
+         min-height: 600px;
+         }
+         .spaceTable2{
+         min-height: 100px;
+         }
+         .spaceTable3{
+         min-height: 200px;
+         }
+         }
+      </style>
+   </head>
+   <body>
+      <div class="page-header">
+      </div>
+      <div class="page-footer">
+      </div>
+      <div id="content">
+         <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr width="100%">
+               <td style="text-align: center;width: 100%;">
+                  <h1 class="head1 f1">Uncertainty Measurement Sheet   </h1>
+               </td>
+               <td style="width: 20%;">
+               </td>
+            </tr>
+         </table>
+         <table width="100%"  align="center" border="0">
+            <tbody width="100%">
+               <tr>
+                  <td>
+                     <div class="page-body" style="font-size:16px;padding-left: 18px;padding-right: 18px;margin-top: -3%;">
+                        <table cellspacing="0" width="100%">
+                           <tr>
+                              <td style="width: 50%; text-align: left;padding: 20px;">
+                                 <p class="pinfor f500">Job No:- {{ newtest.parent_srf.id }}</p>
+                                 <p class="pinfor f500">UUC  : {{ newtest.uucForCalibration }}</p>
+                                 <p class="pinfor "><span class="f500">Serial No. = </span><span>  {{ newtest.parent_srf.mfrno }} </span></p>
+                              </td>
+                              <td style="width: 50%;text-align: left;padding: 20px;">
+                                 <p class="pinfor"><span class=" f500">Mode : Measure</span> </p>
+                                 <p class="pinfor"><span class=" f500">Max. Offset Temp. During calibration =  21.4  Deg. C</span></p>
+                              </td>
+                           </tr>
+                        </table>
+
+
+
+
+                        <table style="font-size: 15px;margin-top: 10px;" align="left" cellpadding="5" cellspacing="0" width="100%" id="insTable">
+                           <thead>
+                              <th colspan="4" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Unit Under Calibration Detail</th>
+                           </thead>
+                           <tr>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Item Name :	</td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{ newtest.uucForCalibration }}</td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">I/D Mark
+                              </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ newtest.parent_srf.partyID }}</td>
+                           </tr>
+                           <tr>
+                             <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Least Count : </td>
+                             <td style="border-top: 1px solid #000;border-left: 1px solid #000;"> {{ newtest.parent_srf.least_count }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">S.No.</td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ newtest.parent_srf.mfrno }}</td>
+                           </tr>
+                           <tr>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Calibration range / Value</td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;"> {{ newtest.parent_srf.range }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Make</td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ newtest.parent_srf.make_model }}</td>
+                           </tr>
+
+                           </tbody>
+                           <tfoot style="margin-top: -30px;">
+                              <tr>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                              </tr>
+                           </tfoot>
+                        </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <br>
+                    <br>
+
+                        {% for item in parameters %}
+
+
+                     <h1> {{ item }} </h1>
+
+
+
+
+                                                 {% for items in newtest.uucForCalibration.procedure_master.master_equipment.all %}
+
+
+                                             <table style="font-size: 15px;margin-top: 10px;" align="left" cellpadding="5" cellspacing="0" width="100%" id="insTable">
+                                                <thead>
+                                                   <th colspan="4" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Master Instruments Detail</th>
+                                                </thead>
+                                                <tr>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Item Name :		</td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;"> {{ items.instrument_name }} </td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">I/D Mark	</td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;"> {{ items.id_mark }} </td>
+                                                </tr>
+                                                <tr>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Range in Particuler Parameter	</td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;"> Multiple </td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">S.No.</td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ items.serial_no }} </td>
+                                                </tr>
+                                                <tr>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Calibration range / Value	</td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;">Multiple</td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Make	</td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;"> {{ items.make }} </td>
+                                                </tr>
+                                                <tr>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Least Count :
+                                                   </td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;">Multiple
+                                                   </td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;" class="f500">Calibrated By
+                                                   </td>
+                                                   <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ items.calibrated_by }}
+                                                   </td>
+                                                </tr>
+                                                </tbody>
+                                                <tfoot style="margin-top: -30px;">
+                                                   <tr>
+                                                      <td style="border-top: 1px solid #000;"></td>
+                                                      <td style="border-top: 1px solid #000;"></td>
+                                                      <td style="border-top: 1px solid #000;"></td>
+                                                      <td style="border-top: 1px solid #000;"></td>
+                                                   </tr>
+                                                </tfoot>
+                                             </table>
+
+
+                                             {% endfor %}
+
+
+
+<div class="container">
+
+                        <table cellpadding="2"  cellspacing="0" width="100%" border="1" style="text-align: center;">
+                           <tr>
+                              <td colspan="2">Accuracy</td>
+                           </tr>
+                           <tr>
+                              <td colspan="2">{{ item }} ± (%Measurement + %of Range)</td>
+                           </tr>
+
+
+
+
+                           {% for items in newtest.uucForCalibration.procedure_master.master_equipment.all %}
+
+                           {% if items.etaccessorys.all %}
+
+                           {% for itemd in items.etaccessorys.all %}
+
+                           {% if item == itemd.parameters %}
+
+
+
+
+
+
+                           <tr>
+                              <td>{{ itemd.to_range }} {{ itemd.range_unit }}</td>
+                              <td>{{ itemd.a_uncertainity }} {{ itemd.a_uncertainity_unit }} + {{ itemd.b_uncertainity }}  {{ itemd.b_uncertainity_unit }}</td>
+                           </tr>
+                           {% endif %}
+
+
+                           {% endfor %}
+                           {% endif %}
+
+                           {% endfor %}
+
+
+
+
+
+
+
+
+
+
+                        </table>
+                        <table cellpadding="3" cellspacing="0" width="100%" border="1" style="text-align: center;margin-top: 10px; ">
+                           <tr>
+                              <td colspan="3">Uncertainty </td>
+                           </tr>
+                           <tr>
+                              <td colspan="3">{{ item }} Calibration:</td>
+                           </tr>
+                           <tr>
+                              <td>Range </td>
+                              <td>Set Value on Standard</td>
+                              <td>Expanded Uncertainty ± (in %) </td>
+                           </tr>
+
+
+
+
+                           {% for items in newtest.uucForCalibration.procedure_master.master_equipment.all %}
+
+                           {% if items.etaccessorys.all %}
+
+
+
+                           {% for itemde in items.instrument_certificate.first.instru_cert_item.all %}
+
+
+
+                             {% if item == itemde.parameter %}
+
+
+                             {% if itemde.type  %}
+                             <tr>
+                                <td colspan="3">Frequency @  {{ itemde.type }} Hz:</td>
+                             </tr>
+
+                             {% endif %}
+
+
+
+
+                             <tr>
+                                <td >{{ itemde.range }} {{ itemde.range_unit }}</td>
+                                <td>{{ itemde.value_std }}  {{ itemde.value_std_unit }}</td>
+                                <td>{{ itemde.uncertain }} </td>
+                             </tr>
+
+
+
+
+
+
+
+
+                           {% endif %}
+
+                           {% endfor %}
+                           {% endif %}
+
+                           {% endfor %}
+
+
+
+
+
+
+
+
+
+
+
+                        </table>
+
+</div>
+
+
+                        <table style="font-size: 15px;margin-top: 136px" align="left" cellpadding="5" cellspacing="0" width="100%" id="insTable">
+                           <thead>
+                              <th colspan="18" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Uncertainty Evaluated By Type A Method :</th>
+                           </thead>
+                           <tr>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">UUC Value in {{ items.instru_range_unit }} </td>
+                              <td colspan="5" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">Actual Value Observed on Standard (in {{ items.instru_range_unit }})</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">Average {{ items.instru_range_unit }}</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">Up</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Stnd. Devia.</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Ua</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Ub1</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Ub2</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Ub3</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Ub4</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Uc</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Veff</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Ue</td>
+                              <td rowspan="2" class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">Action</td>
+                           </tr>
+
+                           <tr>
+                              <td class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">X1</td>
+                              <td class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">X2</td>
+                              <td class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">X3</td>
+                              <td class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">X4</td>
+                              <td class="f500" style="border-top: 1px solid #000;border-left: 1px solid #000;">X5</td>
+                           </tr>
+
+
+
+
+                    <!--
+                          <tr>
+                             <td>{{items.nominal_value}}</td>
+                             <td>{{items.least_count}}</td>
+                             <td>---</td>
+                             <td>{{items.etItemUncertainty.U|floatformat:2}}</td>
+                             <td>{{items.observation_1}}</td>
+                             <td>{{items.observation_2}}</td>
+                             <td>{{items.observation_3}}</td>
+                             <td>{{items.observation_4}}</td>
+                             <td>{{items.observation_5}}</td>
+                             <td>{{items.average}}</td>
+                             <td>{{items.etItemUncertainty.ub1}}</td>
+                             <td>{{items.etItemUncertainty.ub2}}</td>
+                             <td>{{items.etItemUncertainty.ub3}}</td>
+                             <td>{% if items.etItemUncertainty.ub4 %} {{items.etItemUncertainty.ub4}} {% else %} 0 {% endif %} </td>
+                             <td>{{items.etItemUncertainty.uc}}</td>
+                             <td>{{  items.etItemUncertainty.U }}</td>
+                             <td>{{items.etItemUncertainty.Up}}</td>
+                          </tr> -->
+
+
+
+
+                          {% for items in newtest.et_observation.first.etItem.all %}
+              {% if items.type == item %}
+                           <tr>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{items.nominal_value}}</td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{items.observation_1}}</td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{items.observation_2}} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{items.observation_3}}  </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{items.observation_4}}   </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{items.observation_5}}</td>
+
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{ items.average }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;">{{ items.etItemUncertainty.Up }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;"> {{ items.get_standard_dev }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000; border-right: 1px solid #000;">{{ items.etItemUncertainty.ua }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ items.etItemUncertainty.ub1 }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ items.etItemUncertainty.ub2 }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ items.etItemUncertainty.ub3 }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{% if items.etItemUncertainty.ub4 %}{{ items.etItemUncertainty.ub4 }}{% else %}0 {% endif %} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ items.etItemUncertainty.uc }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ items.etItemUncertainty.veff }} </td>
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;">{{ items.etItemUncertainty.Ue }} </td>
+
+                              <td style="border-top: 1px solid #000;border-left: 1px solid #000;border-right: 1px solid #000;"> <a target="_blank" href="{% url 'observation:detailetuncertanitys' items.id %}">Print </a> </td>
+
+                           </tr>
+                           {% endif %}
+                            {% endfor %}
+
+
+
+                           </tbody>
+                           <tfoot style="margin-top: -30px;">
+                              <tr>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+                                 <td style="border-top: 1px solid #000;"></td>
+
+                              </tr>
+                           </tfoot>
+                        </table>
+                        <table style="font-size: 15px;" align="left" cellpadding="5" cellspacing="0" width="100%">
+                           <tr>
+                              <td>
+                                 <!-- <p>Uncertainty Evaluated by Type A =  <span>
+
+
+    {{ items.etItemUncertainty.ua }}
+
+
+                                 </span></p> -->
+                              </td>
+                           </tr>
+                        </table>
+
+
+
+
+
+                        <table style="font-size: 15px;" align="left" cellpadding="5" cellspacing="0" width="100%">
+                           <thead>
+                              <th colspan="2" style="text-align: center ;">Uncertainty Evaluated by Type B </th>
+                           </thead>
+
+
+
+                           <tr>
+                              <td>
+                                 <p class="info">Ua =</p>
+                              </td>
+                              <td>
+                                 <p class="info">Uncertainty evaluated by random measurement </p>
+
+                              </td>
+                           </tr>
+
+                           <tr>
+                              <td>
+                                 <p class="info">Ub1 =</p>
+                              </td>
+                              <td>
+                                 <p class="info">Uncertainty due to accuracy of master instrument as per manufacturer guide line </p>
+                                 <!-- <p class="info">Accuracy = {{ items.etItemUncertainty.accuracydict }} </p>
+                                 <p class="info">therefore Ub2 = {{ items.etItemUncertainty.ub1 }}</p> -->
+                              </td>
+                           </tr>
+                           <tr>
+                              <td><p class="info">Ub2 =</p></td>
+                              <td>
+                                 <p class="info">Uncertainty due to uncertainty reported in Cal. Certificate of master instrument</p>
+                                 <!-- <p class="info">Uncert = {{ items.etItemUncertainty.master_uncertainity }}</p>
+                                 <p class="info">therefore Ub2 = {{ items.etItemUncertainty.ub2 }}</p> -->
+                              </td>
+                           </tr>
+                           <tr>
+                              <td><p class="info">Ub3 =  </p></td>
+                              <td>
+                                 <p class="info">Uncertainty due to Least Count of unit under calibration </p>
+                                 <!-- <p class="info">Least Count = {{ items.least_count }} {{ items.calculation_unit }}</p>
+                                 <p class="info">therefore Ub3 = {{ items.etItemUncertainty.ub3 }}</p> -->
+                              </td>
+                           </tr>
+                           <tr>
+                              <td><p class="info">Ub4 = </p></td>
+                              <td>
+                                 <p class="info">Uncertainty due to Stability of master instrument as per experimental details </p>
+                                 <!-- <p class="info">Accuracy = 0 mV(AC) </p>
+                                 <p class="info">therefore Ub4 = {% if items.etItemUncertainty.ub4 %}  {{ items.etItemUncertainty.ub4 }} {% else %} 0 {% endif %} </p> -->
+                              </td>
+                           </tr>
+                           <tr>
+                              <td><p class="info"> </p>Uc</td>
+                              <td>
+                                 <!-- <p class="info">(Uc) =  {{ items.etItemUncertainty.uc }} </p> -->
+                                 Combined Uncertainty
+                              </td>
+                           </tr>
+                           <tr>
+                              <td><p class="info"> </p>Veff = </td>
+                              <td>
+                                Effective Degree of Freedom
+                                 <!-- <p class="info">{{ items.etItemUncertainty.veff }}</p> -->
+                              </td>
+                           </tr>
+                           <tr>
+                              <td><p class="info">Ue =  </p></td>
+                              <td>
+                                Expanded Uncertainty (Uc x k)
+                                 <!-- <p class="info">(Ue) = {{ items.etItemUncertainty.U }}</p> -->
+                                 <!-- <p class="info">(Ue) =  {{ items.etItemUncertainty.Up }}</p> -->
+                              </td>
+                           </tr>
+                        </table>
+
+                        <!-- <table border="1" cellpadding="2" cellspacing="0" width="100%" style="text-align: center;">
+                           <thead>
+                              <th>Source of Uncertainty Xi</th>
+                              <th>Estimate Xi</th>
+                              <th>Limits ± Xi </th>
+                              <th>Probability Distribution</th>
+                              <th>Standard Uncertainty ±</th>
+                              <th>Sensitivity Coefficient</th>
+                              <th>Uncertainty Contribution ±  </th>
+                              <th>Degree of Freedom  </th>
+                           </thead>
+                           <tr>
+                              <td>Ua</td>
+                              <td> {{ items.nominal_value }} {{items.calculation_unit}} </td>
+                              <td>N = 5</td>
+                              <td>Normal Type A </td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>{{ items.etItemUncertainty.ua }}</td>
+                              <td>4</td>
+
+                           </tr>
+                           <tr>
+                              <td>Ub1</td>
+                                <td> {{ items.nominal_value }} {{items.calculation_unit}} </td>
+                              <td>{{ items.etItemUncertainty.accuracydict }} {{items.calculation_unit}}</td>
+                              <td>Rectangular Type B 0.577 </td>
+                              <td> {{ items.etItemUncertainty.ub1 }} {{items.calculation_unit}}</td>
+                              <td>1 </td>
+                              <td>{{ items.etItemUncertainty.ub1 }} {{items.calculation_unit}}</td>
+                              <td>∞ </td>
+
+                           </tr>
+                           <tr>
+                              <td>Ub2</td>
+                              <td> {{ items.nominal_value }} {{items.calculation_unit}} </td>
+                              <td> {{ items.etItemUncertainty.master_uncertainty }} {{items.calculation_unit}}  </td>
+                              <td>Normal Type B 0.5</td>
+                              <td>{{ items.etItemUncertainty.ub2 }} {{items.calculation_unit}}</td>
+                              <td>1 </td>
+                              <td>{{ items.etItemUncertainty.ub2 }} {{items.calculation_unit}}</td>
+                              <td>∞ </td>
+
+                           </tr>
+                           <tr>
+                              <td>Ub3</td>
+                                <td> {{ items.least_count }} {{ items.calculation_unit }} </td>
+                              <td>{{ items.least_count }} {{ items.calculation_unit }}</td>
+                              <td>Rectangular Type B 0.577 </td>
+                              <td> {{ items.etItemUncertainty.ub3 }} {{items.calculation_unit}} / 2</td>
+                              <td>1 </td>
+                              <td>{{ items.etItemUncertainty.ub3 }} {{items.calculation_unit}}</td>
+                              <td>∞ </td>
+
+                           </tr>
+
+                           <tr>
+                              <td>Ub4</td>
+                              <td> {{ items.nominal_value }} {{ items.calculation_unit }} </td>
+                            <td>{{ items.least_count }} {{ items.calculation_unit }}</td>
+                              <td>Rectangular Type B 0.577</td>
+                              <td>{{ items.etItemUncertainty.ub4 }} {{ items.calculation_unit }}</td>
+                              <td>1 </td>
+                              <td>{{ items.etItemUncertainty.ub4 }} {{ items.calculation_unit }}</td>
+                              <td>∞ </td>
+
+                           </tr>
+                           <tr>
+                              <td>Uc</td>
+                              <td>{{ items.etItemUncertainty.uc }}</td>
+                              <td colspan="4">At Veff. =	{{ items.etItemUncertainty.veff }}</td>
+                              <td>{{ items.etItemUncertainty.uc }}</td>
+                              <td>{{ items.calculation_unit }}</td>
+
+                           </tr>
+                           <tr>
+                              <td>Ue </td>
+                              <td>{{ items.etItemUncertainty.U }}  {{ items.calculation_unit }}</td>
+                              <td colspan="4">at approx 95 % Confidence level at coverage factor k = 2
+                              </td>
+                              <td>{{ items.etItemUncertainty.U }}  {{ items.calculation_unit }}</td>
+                              <td> {{ items.calculation_unit }}  </td>
+
+                           </tr>
+
+                        </table>
+ -->
+
+
+
+                        {% endfor %}
+                        <!-- <div style="min-height:150px;height:150px;"> -->
+                        <div>
+
+
+                        </div>
+                     </div>
+                  </td>
+               </tr>
+            </tbody>
+         </table>
+
+      </div>
+
+      </div>
+   </body>
+   <script>
+      $( document ).ready(function() {
+          $('#myTable tr:last').after('<tr><td colspan="4" class="f30"> UUC - Unit Under Calibration <br>Std. - Standard Instrument<br>Uncertainty of Measurement(at approx 95 % Confidence Level with Coverage factor k =2) = ± 0.15 kg/cm²</td></tr>');
+      });
+
+   </script>
+   <script>
+      $(document).ready(function(){
+
+          var rowCount = $("#bigTable tr").length;
+          // alert(rowCount);
+
+      });
+   </script>
+   <script>
+      $(document).ready(function(){
+
+          var rowCount = $("#insTable tr").length;
+      //   alert(rowCount)
+          if(rowCount == 23 ){
+              $("section").addClass("spaceTable");
+              $("h6").removeClass("spaceTable2");
+          }else if(rowCount == 12 || rowCount == 11 || rowCount == 13 || rowCount == 15 ){
+              $("section").addClass("spaceTable");
+              $("h6").removeClass("spaceTable2");
+          }else if(rowCount >= 18 || rowCount == 17){
+              $("h6").addClass("spaceTable2");
+              $("section").removeClass("spaceTable");
+          }
+          else{
+              $("section").removeClass("spaceTable");
+              $("h6").removeClass("spaceTable2");
+              $("h5").removeClass("spaceTable3");
+          }
+
+      });
+   </script>
+   <!-- <script>
+      $( document ).ready(function display() {
+            window.print();
+         });
+      </script> -->
+   <script type="text/javascript">
+      $( document ).ready(function() {
+              window.print();
+              // PrintPanel()
+
+               });
+
+      //    function PrintPanel() {
+      //           var panel = document.getElementById("content");
+      //           var printWindow = window.open('', '', 'height=900,width=1000');
+      //           printWindow.document.write('<html><head><title></title>');
+      //           printWindow.document.write('</head><body >');
+      //           printWindow.document.write(panel.innerHTML);
+      //           printWindow.document.write('</body></html>');
+      //           printWindow.document.close();
+      //           setTimeout(function () {
+      //               printWindow.print();
+      //               printWindow.close();
+      //           }, 500);
+      //           return false;
+      //       }
+
+   </script>
+<script type="text/javascript">
+   // window.onload = addPageNumbers;
+   //
+   // function addPageNumbers() {
+   //
+   //   var totalPages = Math.ceil(document.body.scrollHeight / 1123);  //842px A4 pageheight for 72dpi, 1123px A4 pageheight for 96dpi,
+   //   for (var i = 1; i <= totalPages; i++) {
+   //     var pageNumberDiv = document.createElement("div");
+   //     var pageNumber = document.createTextNode("Page " + i + " of " + totalPages);
+   //     pageNumberDiv.style.position = "absolute";
+   //     pageNumberDiv.style.top = "calc((" + i + " * (269mm - 0.5px)) - 906px)"; //297mm A4 pageheight; 0,5px unknown needed necessary correction value; additional wanted 40px margin from bottom(own element height included)
+   //     console.log('pageNumberDiv',   pageNumberDiv.style.top )
+   //     pageNumberDiv.style.height = "16px";
+   //     console.log('pageNumberDiv',   pageNumberDiv.style.height )
+   //     pageNumberDiv.appendChild(pageNumber);
+   //     document.body.insertBefore(pageNumberDiv, document.getElementById("content"));
+   //     pageNumberDiv.style.left = "calc(100% - (" + pageNumberDiv.offsetWidth + "px + 150px))";
+   //   }
+   // //   window.print();
+   // }
+</script>
+</html>

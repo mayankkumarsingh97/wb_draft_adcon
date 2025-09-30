@@ -1,0 +1,601 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<style>
+    table { width: 70%; }
+    table, th, td { border: solid 1px #DDD;
+        border-collapse: collapse; padding: 2px 3px; text-align: center;
+    }
+</style>
+<div class="content">
+
+       <div class="container-fluid">
+         <div class="row">
+
+           <div class="col-md-11 col-12 mr-auto ml-auto">
+             <form method="POST" enctype="multipart/form-data">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Equipment Logbook</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.equipment_name|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.instrument_name|as_crispy_field }}
+                   </div>
+                   </div>
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.mfrs_sr_no|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.make|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.condition|as_crispy_field }}
+                   </div>
+                   </div>
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.date_of_purchase|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.date_of_placement_in_service|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.operational_manual|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.identification_no|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.size|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.location|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.name_of_service_agency|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.contact_person|as_crispy_field }}
+                   </div>
+                   </div>
+
+                   <div class="col-sm-4">
+                   <div class="form-group">
+                     {{ form.contact_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.calibration_record|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+<!--                   <div class="col-sm-4">-->
+<!--                   <div class="form-group">-->
+<!--                     {{ form.maintenance_record|as_crispy_field }}-->
+<!--                   </div>-->
+<!--                   </div>-->
+
+                   <div class="col-sm-8">
+                   <div class="form-group">
+                     {{ form.acceptance_criteria|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+
+                     </div>
+                   <div class="col-md-12">
+
+                      <div class="card-body ">
+                                        <div class="well clearfix">
+                                           <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>
+                                        <h3 class="text-center">Maintenance Record</h3>
+                                         </div>
+
+
+                                           <table class="table table-bordered" id="tbl_posts">
+                                             <thead>
+                                               <tr>
+                                                 <th>S.No.</th>
+                                                 <th>Date</th>
+                                                 <th >Details Of Work Done</th>
+                                                 <th>Valid Upto</th>
+                                                 <th>Sign. And Date</th>
+                                                 <th>Action</th>
+                                               </tr>
+                                             </thead>
+                                             <tfoot>
+
+                     </tfoot>
+                                             <tbody id="tbl_posts_body">
+
+                                               <tr id="rec-{{forloop.counter}}" class="item item4">
+                                                 <td><span class="sn">1</span>.</td>
+                                                 <td>
+                                                   {{form1.date|as_crispy_field }}
+                                               </td>
+                                               <td>{{form1.details_of_work_done|as_crispy_field}}</td>
+                                               <td>{{form1.valid_upto}}</td>
+                                               <td>{{form1.sign}}</td>
+
+
+                                                 <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>
+
+                                               </tr>
+
+
+
+
+
+
+                                             </tbody>
+                                           </table>
+                                         </div>
+                       <div style="display:none;">
+                                           <table id="sample_table">
+                                             <tr id="" class="item">
+                                              <td><span class="sn"></span>.</td>
+                                              <td>{{form1.date|as_crispy_field }}</td>
+                                              <td>{{form1.details_of_work_done|as_crispy_field}}</td>
+                                              <td>{{form1.valid_upto}}</td>
+                                               <td>{{form1.sign}}</td>
+                                              <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                                               </tr>
+                                          </table>
+                                         </div>
+
+
+
+                                       </div>
+
+                   </div>
+                   <div class="col-md-12">
+
+                      <div class="card-body ">
+                                        <div class="well clearfix">
+                                           <a class="btn pull-right add1-record btn-success text-white" data-added="0">Add Instrument</a>
+                                        <h3 class="text-center">Calibration Record</h3>
+                                         </div>
+
+
+                                           <table class="table table-bordered" id="tbl1_posts">
+                                             <thead>
+                                               <tr>
+                                                 <th>S.No</th>
+                                                 <th>Date Of Calibration</th>
+                                                 <th>Calibration Certificate No.</th>
+                                                 <th>Calibrated By</th>
+                                                 <th>Calibration Valid Up To</th>
+                                                 <th>Acceptance Criteria Matched</th>
+                                                 <th>Date In Place At Service</th>
+                                                 <th>Approved By</th>
+                                                 <th>Action</th>
+                                               </tr>
+                                             </thead>
+                                             <tfoot>
+
+                     </tfoot>
+                                             <tbody id="tbl1_posts_body">
+
+                                               <tr id="rec-{{forloop.counter}}" class="item1 item5">
+                                                 <td><span class="sn">1</span>.</td>
+
+                                               <td>{{form2.date_of_calibration|as_crispy_field}}</td>
+                                               <td>
+                                                   {{form2.calibration_certificate_no|as_crispy_field }}
+                                               </td>
+                                                   <td>{{form2.calibrated_by}}</td>
+                                               <td>{{form2.calibration_valid_upto}}</td>
+
+<!--                                               <td>{{form2.acceptance_criteria_matched}}</td>-->
+                                                   <td>    <select class="form-control acceptance" id="exampleFormControlSelect1">
+      <option>Yes</option>
+      <option>No</option>
+
+    </select></td>
+
+                                               <td>{{form2.date_in_place_at_service}}</td>
+                                               <td>{{form2.approved_by}}</td>
+
+
+                                                 <td><a class="btn btn-xs delete1-record btn-rose btn-link" data-id={{forloop.counter}}>X</a></td>
+
+                                               </tr>
+
+
+
+
+
+
+                                             </tbody>
+                                           </table>
+                                         </div>
+                       <div style="display:none;">
+                                           <table id="sample1_table">
+                                             <tr id="" class="item123">
+                                              <td><span class="sn"></span>.</td>
+                                                 <td>{{form2.date_of_calibration|as_crispy_field}}</td>
+                                              <td>{{form2.calibration_certificate_no|as_crispy_field }}</td>
+
+<!--                                              <td>{{form2.calibrated_by}}</td>-->
+                                                 <td>  <select name="calibrated_by" type="select" class="form-select calibrated_by  form-control bg-white" data-style="select-with-transition" data-live-search="true" id="id_calibrated_by">
+
+                                                  {% for item in users %}
+                                                      <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                      {% endfor %}
+                                                    </select>
+
+                                                  </td>
+                                               <td>{{form2.calibration_valid_upto}}</td>
+
+<!--                                               <td>{{form2.acceptance_criteria_matched}}</td>-->
+                                                  <td>    <select class="form-control acceptance" id="exampleFormControlSelect1">
+      <option>Yes</option>
+      <option>No</option>
+
+    </select></td>
+
+
+
+
+
+                                               <td>{{form2.date_in_place_at_service}}</td>
+<!--                                               <td>{{form2.approved_by}}</td>-->
+                                                 <td>  <select name="approved_by" type="select" class="form-select approved_by  form-control bg-white" data-style="select-with-transition" data-live-search="true" id="id_approved_by">
+
+                                                  {% for item in users %}
+                                                      <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                      {% endfor %}
+                                                    </select>
+
+                                                  </td>
+                                              <td><a class="btn btn-xs delete1-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                                               </tr>
+                                          </table>
+                                         </div>
+
+
+
+                                       </div>
+
+
+
+
+                 <div class="card-footer text-right">
+
+                   <button id="subMButt" type="button" class="btn btn-rose">submit</button>
+                 </div>
+               </div>
+
+               </div>
+             <!-- </form> -->
+           </div>
+           </div>
+           </div>
+           <!-- </div> -->
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+
+
+
+ <script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             e.preventDefault();
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+               // var abc = $('#valu1').clone()
+               // alert(abc);
+               var content = jQuery('#sample_table tr'),
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item item4 sumT');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+               });
+         </script>
+          <script>
+
+                   jQuery(document).delegate('a.add-new-record', 'click', function(e) {
+                     e.preventDefault();
+
+                     $('#tbl_posts').append($('#step_table tr:last td:last').html());
+                       // var abc = $('#valu1').clone()
+                       // alert(abc);
+                       var content = jQuery('#tbl_posts_body tr');
+                       size = jQuery('#tbl_posts >tbody >tr').length + 1,
+                       element = null,
+                       element = content.clone(true);
+                       element.attr('id', 'rec-'+size);
+                       element.attr('class', ' sumTT');
+
+                       element.find('.delete-record').attr('data-id', size);
+                       element.appendTo('#tbl_posts_body');
+                       element.find('.sn').html(size);
+
+                       });
+                 </script>
+         <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+                     //alert(index);
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+         </script>
+
+
+<script>
+
+           jQuery(document).delegate('a.add1-record', 'click', function(e) {
+             e.preventDefault();
+
+             $('#tbl1_posts').append($('#step_table tr:last td:last').html());
+               // var abc = $('#valu1').clone()
+               // alert(abc);
+               var content = jQuery('#sample1_table tr'),
+               size = jQuery('#tbl1_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item123 item5 sumT');
+
+               element.find('.delete1-record').attr('data-id', size);
+               element.appendTo('#tbl1_posts_body');
+               element.find('.sn').html(size);
+
+               });
+         </script>
+          <script>
+
+                   jQuery(document).delegate('a.add1-new-record', 'click', function(e) {
+                     e.preventDefault();
+
+                     $('#tbl_posts').append($('#step_table tr:last td:last').html());
+                       // var abc = $('#valu1').clone()
+                       // alert(abc);
+                       var content = jQuery('#tbl1_posts_body tr');
+                       size = jQuery('#tbl1_posts >tbody >tr').length + 1,
+                       element = null,
+                       element = content.clone(true);
+                       element.attr('id', 'rec-'+size);
+                       element.attr('class', ' item123 ');
+
+                       element.find('.delete1-record').attr('data-id', size);
+                       element.appendTo('#tbl1_posts_body');
+                       element.find('.sn').html(size);
+
+                       });
+                 </script>
+         <script>
+            jQuery(document).delegate('a.delete1-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl1_posts_body tr').each(function(index) {
+                     //alert(index);
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+
+
+
+
+
+
+
+
+
+
+            var switchStatus = false;
+            $("#togBtn, #togBtn1, #togBtn2, #togBtn3 ").on('change', function() {
+                if ($(this).is(':checked')) {
+                    switchStatus = $(this).is(':checked');
+                    alert(switchStatus);// To verify
+                }
+                else {
+                   switchStatus = $(this).is(':checked');
+                   alert(switchStatus);// To verify
+                }
+            });
+
+
+
+
+            $("#subMButt").click(function( event ) {
+    alert('hi')
+            var arrayOI = []
+            var arrayOI2 = []
+
+
+            $("#tbl_posts_body").find('tr.item4').each(function() {
+              var dictOI = {};
+              // alert($(this).find('#id_calibratedBy').val());
+              // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+              dictOI["date"] = $(this).find('.date').val();
+              alert($(this).find('.date').val())
+              dictOI["details_of_work_done"] = $(this).find("input.details_of_work_done").val();
+              dictOI["valid_upto"] = $(this).find(".valid_upto").val();
+              if(dictOI["date"] != '' && dictOI["details_of_work_done"]!= '' && dictOI["valid_upto"]!=''){
+              arrayOI.push(dictOI);
+              //alert('shiva')
+            }
+
+              });
+
+                     var arrayOI2 = []
+            $("#tbl1_posts_body").find("tr.item5").each(function() {
+              var dictOI2 = {};
+              // alert($(this).find('#id_calibratedBy').val());
+              // dictOI2["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+              dictOI2["calibration_certificate_no"] = $(this).find("input.calibration_certificate_no").val();
+              dictOI2["date_of_calibration"] = $(this).find(".date_of_calibration").val();
+              dictOI2["calibration_valid_upto"] = $(this).find(".calibration_valid_upto").val();
+              //dictOI2["calibrated_by"] = $(this).find("input.calibrated_by").attr('selected', true);
+              dictOI2["calibrated_by"] = $(this).find(".calibrated_by option:selected").val()
+              dictOI2["acceptance_criteria_matched"] = $(this).find(".acceptance option:selected").text();
+
+
+
+              //dictOI2["acceptance_criteria_matched"] = switchStatus
+              dictOI2["date_in_place_at_service"] = $(this).find(".date_in_place_at_service").val();
+              dictOI2["approved_by"] = $(this).find(".approved_by option:selected").val();
+              if(dictOI2["calibration_certificate_no"] != '' && dictOI2["date_of_calibration"]!= '' && dictOI2["calibrated_by"]!=''
+              && dictOI2["acceptance_criteria_matched"]!= '' && dictOI2["date_in_place_at_service"]!= '' && dictOI2["approved_by"]!= '' && dictOI2["calibration_valid_upto"]!='' ){
+              arrayOI2.push(dictOI2);
+            }
+
+              });
+              alert("Submit call")
+              alert(JSON.stringify(arrayOI2))
+
+                $.ajax({
+                      type:'POST',
+                      url:'{% url "instrument:addequipmentlogbook" %}',
+                      data:{
+                          instrument_name:$('#id_instrument_name').val(),
+                          operational_manual:$('#id_operational_manual').val(),
+                          location:$('#id_location').val(),
+                          date_of_placement_in_service:$('#id_date_of_placement_in_service').val(),
+                          condition:$('#id_condition').val(),
+
+
+                          name_of_service_agency:$('#id_name_of_service_agency').val(),
+                          contact_person:$('#id_contact_person').val(),
+                          contact_no: $('#id_contact_no').val(),
+                          acceptance_criteria: $('#id_acceptance_criteria').val(),
+
+
+                          'arrayOID[]':  JSON.stringify(arrayOI),
+                           'arrayOID2[]':  JSON.stringify(arrayOI2),
+
+                          csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                          action: 'post'
+                      },
+                      data_type : 'html',
+                      success: function (data) {
+                          window.location.href='{% url 'instrument:instrumentdashboard'  %}'
+                      },
+                      error: function (data) {
+                          console.log("Got an error dude " + data);
+                      }
+                  });
+
+            // alert( "Handler for .submit() called." );
+          });
+
+
+
+         </script>
+
+
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,470 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<style>
+    table { width: 70%; }
+    table, th, td { border: solid 1px #DDD;
+        border-collapse: collapse; padding: 2px 3px; text-align: center;
+    }
+</style>
+<div class="content">
+
+       <div class="container-fluid">
+         <div class="row">
+
+           <!-- <div class="col-md-4 col-12 mr-auto ml-auto"> -->
+             <div class="col-md-5">
+                <div class="card">
+                  <div class="card-header card-header-primary card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">assignment</i>
+                    </div>
+                    <h4 class="card-title">Previous Quotations</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="toolbar">
+                      <!--        Here you can write extra buttons/actions for the toolbar              -->
+                    </div>
+                    <div class="material-datatables">
+                      <table id="datatables" class="table table-striped table-no-bordered table-hover" cellspacing="0" width="100%" style="width:100%">
+                        <thead>
+                          <tr>
+                            <th>S.No.</th>
+                            <th>Party Name</th>
+                            <th>Ref No.</th>
+
+                          </tr>
+                        </thead>
+
+                        <tbody>
+                  {% for item in quolist %}
+                          <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{item.opportunity}} </td>
+                            <td>{{item.jobitems}}</td>
+
+                          </tr>
+                          <!-- <tr>
+                            <td>2</td>
+                            <td>Cedric Kelly </td>
+                            <td>MY256078</td>
+
+                          </tr> -->
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <!-- end content-->
+                </div>
+                <!--  end card  -->
+              </div>
+              <!-- end col-md-12 -->
+           <!-- </div> -->
+
+
+           <div class="col-md-7 col-12 mr-auto ml-auto">
+             <form method="POST">
+               {% csrf_token %}
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Add New Quotation Here</h4>
+                 </div>
+
+               <div class="card-body ">
+                   <div class="row">
+
+                   <div class="col-sm-5">
+                   <div class="form-group">
+                     {{ form.ref_no|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+                   <div class="col-sm-6">
+                   <div class="form-group">
+                     {{ form.opportunity|as_crispy_field }}
+
+                   </div>
+                   </div>
+                   <div class="col-sm-5">
+                   <div class="form-group">
+                     {{ form.date|as_crispy_field }}
+                   </div>
+                   </div>
+
+
+
+                   <div class="col-sm-6">
+                   <div class="form-group">
+                     {{ form.contact_person|as_crispy_field }}
+
+                   </div>
+                   </div>
+
+                   <div class="col-md-12">
+
+                     <!-- <div class="card-body ">
+                                       <div class="well clearfix">
+                                          <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>
+                                        </div>
+
+
+                                          <table id="satish" class="table table-bordered" id="tbl_posts">
+                                            <thead>
+                                              <tr>
+                                                <th>S.No.</th>
+                                                <th>Item Name</th>
+                                                <th >Qty(Units)</th>
+                                                <th>Unit Price</th>
+                                                <th>Total Price</th>
+                                                <th>Action</th>
+                                              </tr>
+                                            </thead>
+                                            <tfoot>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">SUBTOTAL</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">Discount</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">GST 18%</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">GRAND TOTAL</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                                            <tbody id="">
+
+                                              <tr id="rec-1">
+                                                <td><span class="sn">1</span>.</td>
+                                                <td class="instr" width="35%"> {{form.instrument|as_crispy_field }}</td>
+                                                <td>
+
+                                                   <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1" min="1" max="100">
+
+
+                                              </td>
+                                                <td>{{ form1.charges|as_crispy_field }}</td>
+                                                <td>{{ form1.total|as_crispy_field }}</td>
+                                                <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                              </tr>
+                                              <tr id="rec-1">
+                                                <td><span class="sn">1</span>.</td>
+                                                <td class="instr" width="35%"> {{form.instrument|as_crispy_field }}</td>
+                                                <td>
+
+                                                   <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1" min="1" max="100">
+
+                                              </td>
+                                                <td>{{ form1.charges|as_crispy_field }}</td>
+                                                <td>{{ form1.total|as_crispy_field }}</td>
+                                                <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                              </tr>
+                                              <tr id="rec-1">
+                                                <td><span class="sn">1</span>.</td>
+                                                <td class="instr" width="35%"> {{form.instrument|as_crispy_field }}</td>
+                                                <td>
+
+                                                   <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1" min="1" max="100">
+
+                                              </td>
+                                                <td>{{ form1.charges|as_crispy_field }}</td>
+                                                <td>{{ form1.total|as_crispy_field }}</td>
+                                                <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                              </tr>
+                                              <tr id="rec-1">
+                                                <td><span class="sn">1</span>.</td>
+                                                <td class="instr" width="35%"> {{form.instrument|as_crispy_field }}</td>
+                                                <td>
+
+                                                   <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1" min="1" max="100">
+
+
+                                              </td>
+                                                <td>{{ form1.charges|as_crispy_field }}</td>
+                                                <td>{{ form1.total|as_crispy_field }}</td>
+                                                <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                              </tr>
+
+
+
+
+
+
+                                            </tbody>
+                                          </table>
+                                        </div> -->
+
+<!-- 
+                                        <div id="formset_container">
+                    {% include 'formset.html' %}
+                </div> -->
+                <button type="button" class="btn btn-info" data-target-url="{{ request.path }}" id="addNewRow">add new row</button>
+  <button type="button" class="btn btn-warning" data-target-url="{{ request.path }}" id="remLastRow" disabled="disabled">delete last row</button>
+
+  <!-- <button type="submit" class="btn btn-success">submit</button> -->
+
+                                      </div>
+
+
+
+
+
+                     </div>
+                   <!-- <div class="col-sm-6">
+
+                     <div class="form-group">
+                       {{ form.jobitems|as_crispy_field }}
+                     </div>
+                     <a href="" id="jobitems">  <i class="material-icons">add</i></a>
+
+                   </div> -->
+                   <!-- <div class="col-sm-4">
+
+                     <div class="form-group">
+                       {{ form.is_approved|as_crispy_field }}
+                     </div>
+                   </div> -->
+
+<div class="row">
+                     <div class=" col-md-6">
+                         <div class="form-group">
+                             <input type="text" class="form-control" id="form-input-col-xs-3" placeholder="Discount" />
+                             <!-- <span class="input-group-addon"><i class="glyphicon glyphicon-th"></i></span> -->
+                         </div>
+                         </div>
+                         <div class=" col-md-6">
+                             <div class="form-group">
+                                 <input type="text" class="form-control" id="form-input-col-xs-3" placeholder="Total" />
+                                 <!-- <span class="input-group-addon"><i class="glyphicon glyphicon-th"></i></span> -->
+                             </div>
+                             </div>
+                             </div>
+                   <div class="col-sm-12">
+
+                     <div class="form-group">
+                       {{ form.comment|as_crispy_field }}
+                     </div>
+                   </div>
+
+
+
+                   </div>
+
+                   <!-- <div class="row"> -->
+                   <!-- </div> -->
+
+
+                 <div class="card-footer text-right">
+
+                   <button type="submit" class="btn btn-rose">submit</button>
+                 </div>
+               </div>
+
+               </div>
+             <!-- </form> -->
+           </div>
+           </div>
+           </div>
+           <!-- </div> -->
+
+
+
+
+
+
+{% endblock %}
+{% block script %}
+ <script>
+   $(document).ready(function() {
+     $('#datatables').DataTable({
+       "pagingType": "full_numbers",
+       "lengthMenu": [
+         [10, 25, 50, -1],
+         [10, 25, 50, "All"]
+       ],
+       responsive: true,
+
+     });
+
+     var table = $('#datatables').DataTable();
+
+     // Edit record
+
+
+
+     $('#jobitems').click(function() {
+
+
+       window.open ("{% url 'leads:addjobitems' %}",
+       "myteamwindow","toolbar=no,location=no,status=no,scrollbars=yes,resizable=yes,menubar=1,resizable=1,width=500,height=500");
+     });
+
+   });
+ </script>
+
+   <!-- <script>
+   var temp = '<div class="row form-group" id="child_div_append"><hr><div class="col-xs-12 col-lg-3"><div class="input-group" style=""><select class="form-control " id="employeetype"><option value="" disabled="" selected=""  >Select Job Type</option><option value="10">1</option><option value="10">2</option><option value="10">3</option> </select></div></div><div class="col-xs-12 col-lg-3" ><div class="input-group" ><input type="text" class="form-control" id="form-input-col-xs-3" placeholder="DD/MM/YYYY" /><span class="input-group-addon"><i class="glyphicon glyphicon-th"></i></span></div></div><div class="col-xs-12 col-lg-3"><div class="input-group" ><input type="text" class="form-control" id="form-input-col-xs-4" placeholder=".00" /><span class="input-group-addon"><i class="glyphicon glyphicon-usd">2</i></span></div></div><button  onclick="remove(this)" type="button">Remove</button></div>';
+   document.getElementById("create_button").onclick = function() {
+        document.getElementById("parent_div1").innerHTML = document.getElementById("parent_div1").innerHTML + temp;
+   }
+   function remove(e) {
+       e.parentNode.remove();
+   }
+   </script> -->
+
+   <script>
+          // var temp = '<tr class="form-group" id="child_div_append"><hr><td><div class="input-group" style=""><select class="form-control w-100" id="employeetype"><option value="" disabled="" selected=""  >Instrument</option><option value="10">1</option><option value="10">2</option><option value="10">3</option> </select></div></td><td><div class="input-group" ><input type="text" class="form-control" id="form-input-col-xs-3" placeholder="DD/MM/YYYY" /><span class="input-group-addon"><i class="glyphicon glyphicon-th"></i></span></div></td><td><div class="input-group" ><input type="text" class="form-control" id="form-input-col-xs-4" placeholder=".00" /><span class="input-group-addon"><i class="material-icons">2</i></span></div></td><button  onclick="remove(this)" class="btn btn-rose" type="button">X</button></tr>';
+          // document.getElementById("create_button").onclick = function() {
+          //      document.getElementById("parent_div1").innerHTML = document.getElementById("parent_div1").innerHTML + temp;
+          // }
+          // function remove(e) {
+          //     e.parentNode.remove();
+          // }
+
+
+
+
+
+
+          </script>
+
+ <script>
+     $(document).ready(function() {
+       // Javascript method's body can be found in assets/assets-for-demo/js/demo.js
+       demo.initCharts();
+       });
+ </script>
+ <script>
+
+
+//    $(document).delegate('a.add-record', 'click', function(e) {
+//
+//
+//      abc = $("#satish").find(' tbody tr:first').find('td.instr').html();
+// alert(abc);
+// var newRowContent = '<tr class="grtVal" id="addRow" onclick="addRow()"><td class="td-priyanka">1</td></td><td class="td-name td-vasu">' + abc +  '</td><td>50</td><td class="th-description"><small>&#x20AC;</small>549</td><td class="td-number">1</td><input type="button" name="" value="+" class="btn btn-rose"><input type="button" name="" value="-" class="btn btn-warning"></tr>';
+//
+// // $("#satish tbody").append(newRowContent);
+// $(newRowContent).appendTo($("#satish"));
+// });
+
+
+           // jQuery(document).delegate('a.add-record', 'click', function(e) {
+           //     e.preventDefault();
+           //     var content = jQuery('#sample_table tr'),
+           //     size = jQuery('#tbl_posts >tbody >tr').length + 1,
+           //     element = null,
+           //     element = content.clone();
+           //     element.attr('id', 'rec-'+size);
+           //     element.find('.delete-record').attr('data-id', size);
+           //     element.appendTo('#tbl_posts_body');
+           //     element.find('.sn').html(size);
+           //     });
+         </script>
+         <!-- <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+                     //alert(index);
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+         </script> -->
+         <script>
+                $(document).ready(function(){
+
+   var quantitiy=0;
+      $('.quantity-right-plus').click(function(e){
+           // Stop acting like a button
+           e.preventDefault();
+           // Get the field name
+           var quantity = parseInt($('#quantity').val());
+           // If is not undefined
+               $('#quantity').val(quantity + 1);
+
+               // Increment
+       });
+
+        $('.quantity-left-minus').click(function(e){
+           // Stop acting like a button
+           e.preventDefault();
+           // Get the field name
+           var quantity = parseInt($('#quantity').val());
+           // If is not undefined
+               // Increment
+               if(quantity>0){
+               $('#quantity').val(quantity - 1);
+               }
+       });
+   });
+             </script>
+
+             <script>
+
+                       jQuery(document).delegate('a.add-record', 'click', function(e) {
+                         e.preventDefault();
+
+                         $('#tbl_posts').append($('#step_table tr:last td:last').html());
+                           // var abc = $('#valu1').clone()
+                           // alert(abc);
+                           var content = jQuery('#sample_table tr'),
+                           size = jQuery('#tbl_posts >tbody >tr').length + 1,
+                           element = null,
+                           element = content.clone(true);
+                           element.attr('id', 'rec-'+size);
+                           element.attr('class', 'item');
+
+                           element.find('.delete-record').attr('data-id', size);
+                           element.appendTo('#tbl_posts_body');
+                           element.find('.sn').html(size);
+
+                           });
+                     </script>
+                     <script>
+                        jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                              e.preventDefault();
+                              var didConfirm = confirm("Are you sure You want to delete");
+                              if (didConfirm == true) {
+                                 var id = jQuery(this).attr('data-id');
+                                 var targetDiv = jQuery(this).attr('targetDiv');
+                                 jQuery('#rec-' + id).remove();
+
+                              //regnerate index number on table
+                              $('#tbl_posts_body tr').each(function(index) {
+                                 //alert(index);
+                                 $(this).find('span.sn').html(index+1);
+                              });
+                              return true;
+                           } else {
+                              return false;
+                           }
+                           });
+                     </script>
+
+{% endblock %}

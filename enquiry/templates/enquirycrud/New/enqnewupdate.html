@@ -1,0 +1,620 @@
+
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content">
+       <div class="container-fluid">
+         <div class="row">
+           <div class="col-md-8 col-12 mr-auto ml-auto">
+             <form method="POST" action="{% url 'enquiry:enqnewupdate' enquiry.id %}">
+            {% csrf_token %}
+               <!-- <input type="hidden" name="csrfmiddlewaretoken" value="g6yVv4gA6Tuvf2Y1g8b3GfXEAS4VjeoYMB1Wg67Pxvtwemi4FqT0pcLy2xqBgado"> -->
+
+               <div class="card ">
+                 <div class="card-header card-header-rose card-header-icon">
+                   <div class="card-icon">
+                     <i class="material-icons">mail_outline</i>
+                   </div>
+                   <h4 class="card-title">Add your new enquiry here</h4>
+                 </div>
+
+                 <div class="card-body ">
+                      <div class="row">
+
+                      <div class="col-sm-4">
+                      <div class="form-group">
+
+
+
+       <div id="div_id_company_name" class="control-group">
+
+               <label for="id_company_name" class="control-label requiredField">
+                   Company Name<span class="asteriskField">*</span>
+               </label>
+
+               <div class="controls">
+
+                       <input type="text" name="company_name" class="form-control textinput textInput" value="{{enquiry.company_name}}" required id="id_company_name">
+                                    </div>
+
+       </div>
+
+
+                      </div>
+                      </div>
+
+
+                      <div class="col-sm-4">
+                      <div class="form-group">
+
+
+
+       <div id="div_id_email" class="control-group">
+
+               <label for="id_email" class="control-label ">
+                   Email
+               </label>
+
+               <div class="controls">
+
+                       <input type="email" name="email" class="form-control textinput textInput" value="{{enquiry.email}}" id="id_email">
+                                    </div>
+
+       </div>
+
+
+
+                      </div>
+                      </div>
+                      <div class="col-sm-4">
+                      <div class="form-group">
+
+
+
+       <div id="div_id_phone" class="control-group">
+
+               <label for="id_phone" class="control-label ">
+                   Phone
+               </label>
+
+               <div class="controls">
+
+                       <input type="text" name="phone" class="form-control textinput textInput" value="{{enquiry.phone}}" id="id_phone">
+                                    </div>
+
+       </div>
+
+
+                      </div>
+                      </div>
+
+                      <div class="col-sm-12">
+
+                        <div class="form-group">
+
+
+
+       <div id="div_id_address_line" class="control-group">
+
+               <label for="id_address_line" class="control-label ">
+                   Address line
+               </label>
+
+               <div class="controls">
+
+                       <input type="text" name="address_line" class="form-control textinput textInput"  value="{{enquiry.address_line}}" id="id_address_line">
+                                    </div>
+
+       </div>
+
+
+                        </div>
+                      </div>
+                      <div class="col-sm-4">
+
+                        <div class="form-group">
+
+
+
+       <div id="div_id_street" class="control-group">
+
+               <label for="id_street" class="control-label ">
+                   Street
+               </label>
+
+               <div class="controls">
+
+                       <input type="text" name="street" class="form-control textinput textInput" value="{{enquiry.street}}" id="id_street">
+                                    </div>
+
+       </div>
+
+
+                        </div>
+                      </div>
+                      <div class="col-sm-4">
+
+                        <div class="form-group">
+
+
+
+       <div id="div_id_city" class="control-group">
+
+               <label for="id_city" class="control-label ">
+                   City
+               </label>
+
+               <div class="controls">
+
+                       <input type="text" name="city"  value="{{enquiry.city}}" class="form-control textinput textInput" id="id_city">
+                                    </div>
+
+       </div>
+
+
+                        </div>
+                      </div>
+                      <div class="col-sm-4">
+
+                        <div class="form-group">
+
+
+
+       <div id="div_id_state" class="control-group">
+
+               <label for="id_state" class="control-label ">
+                   State
+               </label>
+
+               <div class="controls">
+
+                       <input type="text" name="state"  value="{{enquiry.state}}" class="form-control textinput textInput" id="id_state">
+                                    </div>
+
+       </div>
+
+
+                        </div>
+                        </div>
+
+                      <div class="col-sm-3">
+
+                        <div class="form-group">
+
+
+
+       <div id="div_id_postcode" class="control-group">
+
+               <label for="id_postcode" class="control-label ">
+                   Postcode
+               </label>
+
+               <div class="controls">
+
+                       <input type="text" name="postcode"  value="{{enquiry.postcode}}" class="form-control textinput textInput" id="id_postcode">
+                                    </div>
+
+       </div>
+
+
+                        </div>
+                    </div>
+<!--                    <div class="col-sm-4">-->
+
+<!--                      <div class="form-group">-->
+
+
+
+<!--       <div id="div_id_country" class="control-group">-->
+
+<!--               <label for="select-source" class="control-label ">-->
+<!--                   Country-->
+<!--               </label>-->
+
+<!--               <div class="controls">-->
+
+<!--                       <select name="country" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" data-size="10" id="select-source" data-live-search="true">-->
+<!--                         {% for key, value in country %}-->
+
+<!--                         {% if key in lead.country %}-->
+<!--                         <option value="{{key}}" selected>{{value}}</option>-->
+<!--                         {% else %}-->
+<!--                         <option value="{{key}}">{{value}}</option>-->
+
+<!--                         {% endif %}-->
+<!--                         {% endfor %}-->
+
+
+<!--   </select>-->
+<!--                </div>-->
+
+<!--       </div>-->
+
+
+<!--                      </div>-->
+<!--                    </div>-->
+
+                          <div class="col-sm-4">
+
+                    <div class="form-group">
+                      {{ form.country|as_crispy_field }}
+                    </div>
+                  </div>
+                    <!-- <div class="col-sm-4">
+                    <div class="form-group">
+
+
+
+       <div id="div_id_JobItems" class="control-group">
+
+               <label for="select-source" class="control-label requiredField">
+                   Jobitems<span class="asteriskField">*</span>
+               </label>
+
+               <div class="controls">
+
+                       <select name="JobItems" type="select" class="selectpicker form-control bg-white" data-style="select-with-transition" id="select-source" data-live-search="true" multiple="multiple">
+
+                         {%for item in jobs %}
+                         {% if item in enquiry.jobitems.all  %}
+                         <option value="{{item.id}}" selected>{{item}}</option>
+                           {% else %}
+                             <option value="{{item.id}}">{{item}}</option>
+                           {% endif %}
+
+
+                         {% endfor %}
+   </select>
+                </div>
+
+       </div>
+
+
+                      <a href="" id="jobitems">  <i class="material-icons">add</i></a>
+
+                    </div>
+                    </div> -->
+
+                    <div class="col-sm-4">
+                    <div class="form-group">
+
+
+
+       <div id="div_id_is_active" class="control-group">
+
+               <label for="id_is_active" class="control-label ">
+                   Is active
+               </label>
+
+               <div class="controls">
+
+                       <input type="checkbox" name="is_active" checked={{enquiry.is_active}} class="textinput textInput" id="id_is_active">
+                                    </div>
+
+       </div>
+
+
+
+                    </div>
+                    </div>
+                      </div>
+
+                      <!-- <div class="row"> -->
+                      <!-- </div> -->
+
+
+
+
+
+
+                                         <div class="col-md-12">
+
+                   <div class="card-body ">
+                                     <div class="well clearfix">
+                                        <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Instrument</a>
+                                      </div>
+
+
+                                        <table class="table table-bordered" id="tbl_posts">
+                                          <thead>
+                                            <tr>
+                                              <th>S.No.</th>
+                                              <th>Item Name</th>
+                                              <th >Qty(Units)</th>
+                                              <th>Unit Price</th>
+                                              <th>Total Price</th>
+                                              <th>Action</th>
+                                            </tr>
+                                          </thead>
+                                          <tfoot>
+
+                  </tfoot>
+                                          <tbody id="tbl_posts_body">
+                                            {% for item in instru %}
+                                            <tr id="rec-1" class="item">
+                                              <td><span class="sn">{{ forloop.counter }}</span>.</td>
+                                              <td class="instr" width="35%">
+
+                                            <p data-id="{{item.itemName.id}}">   {{ item.itemName }} </p>
+
+                                              </td>
+                                              <td class="qtyC">
+
+                                                  <p> {{ item.qty }} </p>
+
+                                            </td>
+                                            <td class="unitC">
+
+                                                             <p>  {{ item.unit_price }} </p>
+
+                                            </td>
+                                            <td class="totalE"> <p> </p> </td>
+
+
+                                              <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+                                            </tr>
+    {% endfor %}
+
+
+
+
+
+                                          </tbody>
+                                        </table>
+                                      </div>
+
+                                      <div style="display:none;">
+                                        <table id="sample_table">
+                                          <tr id="" class="item2">
+                                           <td><span class="sn"></span>.</td>
+                                           <td>  <select name="itemName" type="select" class="form-select wo_uuc  form-control bg-white" data-style="select-with-transition" data-live-search="true" id="id_itemName">
+
+                                               {% for item in ints %}
+                                                   <option value="{{ item.id }}">{{item}}</option>
+
+
+                                                   {% endfor %}
+                                                 </select>
+
+                                               </td>
+                                           <td>{{form1.qty|as_crispy_field}}</td>
+                                           <td>{{form1.unit_price|as_crispy_field}}</td>
+                                         <td><input type="number" disabled class="totalE form-control" value=0> </input></td>
+                                           <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+
+
+                                            </tr>
+                                       </table>
+                                      </div>
+
+
+                                    </div>
+
+                                  <div class="card-footer text-right">
+
+                            <button type="button" id="subMButt"  class="btn btn-rose" >submit</button>
+                        </div>
+
+
+
+
+
+
+                  </div>
+
+                  </div>
+                </form>
+              </div>
+              </div>
+              </div>
+              </div>
+
+
+
+
+{% endblock %}
+{% block script %}
+ <script>
+   $(document).ready(function() {
+     $('#datatables').DataTable({
+       "pagingType": "full_numbers",
+       "lengthMenu": [
+         [10, 25, 50, -1],
+         [10, 25, 50, "All"]
+       ],
+       responsive: true,
+
+
+
+     });
+
+
+
+     var table = $('#datatables').DataTable();
+
+
+
+     // Edit record
+
+
+
+     $('#subMButt').click(function() {
+
+
+
+
+
+
+
+
+
+   });
+ </script>
+ <script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             e.preventDefault();
+
+             $('#tbl_posts').append($('#step_table tr:last td:last').html());
+               // var abc = $('#valu1').clone()
+               // alert(abc);
+               var content = jQuery('#sample_table tr'),
+               size = jQuery('#tbl_posts >tbody >tr').length + 1,
+               element = null,
+               element = content.clone(true);
+               element.attr('id', 'rec-'+size);
+               element.attr('class', 'item2');
+
+               element.find('.delete-record').attr('data-id', size);
+               element.appendTo('#tbl_posts_body');
+               element.find('.sn').html(size);
+
+               });
+         </script>
+         <script>
+            jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                     var id = jQuery(this).attr('data-id');
+                     var targetDiv = jQuery(this).attr('targetDiv');
+                     jQuery('#rec-' + id).remove();
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+                     //alert(index);
+                     $(this).find('span.sn').html(index+1);
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+         </script>
+ <script>
+
+
+
+              $( ".qtyE" ).change(function() {
+
+                abc = $(this).val();
+                valPr = $(this).closest("tr").find(".upE").val()
+                valTotal = parseInt(abc)*parseInt(valPr);
+
+                $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+
+   });
+
+   $( ".upE" ).change(function() {
+
+    abc = $(this).val();
+    valPr = $(this).closest("tr").find(".qtyE").val()
+    valTotal = parseInt(abc)*parseInt(valPr);
+
+    $(this).closest("tr").find(".totalE").val(valTotal);
+
+
+
+   });
+
+              $("#subMButt").click(function( event ) {
+
+              var arrayOI = []
+
+               $("tr.item2").each(function() {
+              var dictOI = {};
+              // alert($(this).find('#id_calibratedBy').val());
+              // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+              dictOI["itemName"] = $(this).find('.wo_uuc option:selected').val();
+
+              dictOI["qty"] = $(this).find("input.qtyE").val();
+
+              dictOI["unit_price"] = $(this).find("input.upE").val();
+
+              if(dictOI["itemName"] != '' && dictOI["qty"]!= '' && dictOI["unit_price"]!=''){
+                arrayOI.push(dictOI);
+
+            }
+          });
+
+
+
+
+              $("tr.item").each(function() {
+                var dictOI = {};
+                // alert($(this).find('#id_calibratedBy').val());
+                // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+               dictOI["itemName"] = $(this).find('td.instr').find('p').data('id');
+                dictOI["qty"] = $(this).find('td.qtyC').find('p').text()
+                dictOI["unit_price"] =  $(this).find('td.unitC').find('p').text()
+                if(dictOI["itemName"] != '' && dictOI["qty"]!= '' && dictOI["unit_price"]!=''){
+                arrayOI.push(dictOI);
+              }
+
+                });
+                //alert(JSON.stringify(arrayOI));
+                // alert($("#id_name").val())
+                  $.ajax({
+                        type:'POST',
+                        url:'{% url "enquiry:enqnewupdate" enquiry.id %}',
+                        data:{
+                            name:$('#id_name').val(),
+                            company_name:$('#id_company_name').val(),
+                            email:$('#id_email').val(),
+                            phone:$('#id_phone').val(),
+                            street:$('#id_street').val(),
+                            city:$('#id_city').val(),
+                            state:$('#id_state').val(),
+                            postcode:$('#id_postcode').val(),
+                            country:$('#id_country').val(),
+                            address_line:$('#id_address_line').val(),
+
+                            'arrayOID[]':  JSON.stringify(arrayOI),
+
+                            csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                            action: 'post'
+                        },
+                        data_type : 'html',
+                        success: function (data) {
+                             window.location.href='{% url 'enquiry:enquirydashboard'  %}'
+                        },
+                        error: function (data) {
+                             window.location.href='{% url 'dashboard:dashboard'  %}'
+                        }
+                    });
+
+              // alert( "Handler for .submit() called." );
+            });
+
+
+
+
+
+                         $('tr.item').each(function(index) {
+
+                abc = $(this).find('td.qtyC').find("p").text();
+                valPr = $(this).find('td.unitC').find("p").text();
+
+<!--                valPr = $(this).closest("tr").find(".upE").val()-->
+                valTotal = parseInt(abc)*parseInt(valPr);
+
+                $(this).closest("tr").find("td.totalE").find("p").text(valTotal);
+
+
+
+   });
+
+ </script>
+
+
+
+
+
+{% endblock %}
+
+
+

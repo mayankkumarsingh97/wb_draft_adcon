@@ -1,0 +1,208 @@
+{% extends 'home/base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+<div class="content" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+       <div class="container-fluid">
+         <div id="printableArea" class="row">
+
+           <div class="col-lg-4 col-md-7">
+        <div class="card">
+          <div class="card-header p-3 pb-0">
+            <h6 class="mb-0">UUC Details</h6>
+            <p class="text-sm mb-0 text-capitalize font-weight-normal">The Details of Instrument Under Calibration</p>
+          </div>
+          <div class="card-body border-radius-lg p-3">
+
+            <div class="d-flex mt-0">
+              <div>
+                <div class="icon icon-shape bg-gradient-dark icon-md text-center border-radius-md shadow-none">
+                  <i class="material-icons text-white opacity-10" aria-hidden="true">task</i>
+                </div>
+              </div>
+              <div class="ms-3">
+                <div class="numbers">
+                  <!-- <h6 class="mb-1 text-dark text-sm">Calibration Observation No </h6> -->
+                  <span class="text-sm">{{ form.cal_observation_number|as_crispy_field }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex mt-4">
+              <div>
+                <div class="icon icon-shape bg-gradient-dark icon-md text-center border-radius-md shadow-none">
+                  <i class="material-icons text-white opacity-10" aria-hidden="true">savings</i>
+                </div>
+              </div>
+              <div class="ms-3">
+                <div class="numbers">
+                  <h6 class="mb-1 text-dark text-sm">Instrument Name</h6>
+                  <span class="text-sm">{{ srfN.instrument.instrument_name }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex mt-4">
+              <div>
+                <div class="icon icon-shape bg-gradient-dark icon-md text-center border-radius-md shadow-none">
+                  <i class="material-icons text-white opacity-10" aria-hidden="true">notifications_active</i>
+                </div>
+              </div>
+              <div class="ms-3">
+                <div class="numbers">
+                  <h6 class="mb-1 text-dark text-sm">Serial No.</h6>
+                  <span class="text-sm">{{ srfN.mfrno }}</span>
+                </div>
+              </div>
+            </div>
+
+
+
+
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="col-lg-4 col-md-7">
+   <div class="card">
+     <div class="card-header p-3 pb-0">
+       <h6 class="mb-0">More Details</h6>
+       <p class="text-sm mb-0 text-capitalize font-weight-normal">The Details of Instrument Under Calibration</p>
+     </div>
+     <div class="card-body border-radius-lg p-3">
+       <div class="d-flex mt-0">
+         <div>
+           <div class="icon icon-shape bg-gradient-dark icon-md text-center border-radius-md shadow-none">
+             <i class="material-icons text-white opacity-10" aria-hidden="true">task</i>
+           </div>
+         </div>
+         <div class="ms-3">
+           <div class="numbers">
+             <h6 class="mb-1 text-dark text-sm">Make/Model No</h6>
+             <span class="text-sm">{{ srfN.make_model }}</span>
+           </div>
+         </div>
+       </div>
+
+
+       <div class="d-flex mt-4">
+         <div>
+           <div class="icon icon-shape bg-gradient-dark icon-md text-center border-radius-md shadow-none">
+             <i class="material-icons text-white opacity-10" aria-hidden="true">task</i>
+           </div>
+         </div>
+         <div class="ms-3">
+           <div class="numbers instru">
+             <h6 class="mb-1 text-dark text-sm">Equipment Used </h6>
+
+                  {% for item in instruList %}
+               <select class="instruselect form-control"  id="instruselect_id">
+                   <option value="" disabled selected>{{item}}</option>
+                {% for items in item.i_blueprint.all %}
+                   <option value="{{items.id}}">{{items}}</option>
+                   {% endfor %}
+               </select>
+               {% endfor %}
+           </div>
+         </div>
+       </div>
+
+
+
+       <div class="d-flex mt-4">
+         <div>
+           <div class="icon icon-shape bg-gradient-dark icon-md text-center border-radius-md shadow-none">
+             <i class="material-icons text-white opacity-10" aria-hidden="true">task</i>
+           </div>
+         </div>
+         <div class="ms-3">
+           <div class="numbers">
+             <h6 class="mb-1 text-dark text-sm">Procedure No</h6>
+             <span class="text-sm">{{ srfN.instrument.procedure_master.section_no }}</span>
+           </div>
+         </div>
+       </div>
+
+     </div>
+   </div>
+ </div>
+
+
+
+       <div class="col-lg-4 col-md-7">
+    <div class="card">
+      <div class="card-header pt-3 pb-0">
+        <h6 class="mb-0">Enter Details</h6>
+        <!-- <p class="text-sm mb-0 text-capitalize font-weight-normal">The Details of Instrument Under Calibration</p> -->
+      </div>
+      <div class="card-body border-radius-lg p-3">
+
+        <div class="col-md-12 mt-4 mb-2">
+      <div class="input-group input-group-outline my-3">
+        <label class="form-label">Range</label>
+        <input type="email" class="form-control" value="{{srfN.range}}">
+      </div>
+    </div>
+
+
+    <div class="col-md-12 mt-4 mb-2">
+  <div class="input-group input-group-outline my-3">
+    <label class="form-label">Operating Range</label>
+    <input type="email" class="form-control">
+  </div>
+</div>
+
+
+<div class="col-md-12 mt-4 mb-2">
+<div class="input-group input-group-outline my-3">
+{{ form.calibration_performed_at|as_crispy_field }}
+</div>
+</div>
+        </br>
+
+      </div>
+    </div>
+  </div>
+
+
+
+
+                         <input type="hidden" name="hiddenvalue" value="{{srfN.instrument.instrument_name}}">
+                      {% if check_source_measure == "Source Mode" %}
+                         {% with "cert_obs/"|add:uucForCalibration.material_type|add:".html" as template %}
+                          {% include template %}
+                         {% endwith %}
+                      {% else  %}
+                         {% with "MeasureMode/"|add:uucForCalibration.material_type|add:".html" as template %}
+                         {% include template %}
+                         {% endwith %}
+                      {% endif %}
+
+
+
+
+<input type="button" onclick="printDiv('printableArea')" value="Print thiss!" />
+
+
+         </div>
+         </div>
+         </div>
+
+<script type="text/javascript">
+  function printDiv(divName) {
+     var printContents = document.getElementById(divName).innerHTML;
+     var originalContents = document.body.innerHTML;
+
+     document.body.innerHTML = printContents;
+
+     window.print();
+
+     document.body.innerHTML = originalContents;
+}
+</script>
+
+
+
+
+{% endblock %}

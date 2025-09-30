@@ -1,0 +1,466 @@
+{% extends 'home/base.html' %}
+{% block menu %}
+  <div class="navbar-wrapper">
+    <ul class="navbar-nav">
+<li class="nav-item dropdown">
+  <a class="nav-link" href="{% url 'srf:newSRF' %}" id="navbarDropdownMenuLink"  aria-haspopup="true" aria-expanded="false">
+    <i class="material-icons">add</i> Add New SRF  <b class="caret"></b>
+    <!-- <span class="notification">5</span> -->
+
+  </a>
+<!--  <div class="dropdown-menu dropdown-menu-left" aria-labelledby="navbarDropdownMenuLink">-->
+<!--    <a class="dropdown-item" href="{% url 'srf:newSRF' %}">Create SRF</a>-->
+
+
+<!--  </div>-->
+</li>
+
+
+
+
+
+</ul>
+</div>
+{% endblock %}
+
+
+{% block content %}
+{% load static %}
+      <div class="content">
+        <div class="content">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-warning card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">article</i>
+                    </div>
+                    <p class="card-category">Pending Jobs</p>
+                    <h3 class="card-title">{{ jobbacklogC }}</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <i class="material-icons">monetization_on</i> {{cJobBack}} items at Rs {{ cJobPr }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">equalizer</i>
+                    </div>
+                    <p class="card-category">Open Jobs</p>
+                    <h3 class="card-title">{{ passingJobC }}</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+
+  <i class="material-icons">monetization_on</i> {{pJobBack}} items at Rs {{ pJobPr }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-info card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">sticky_note_2</i>
+                    </div>
+                    <p class="card-category">Jobs Completed</p>
+                    <h3 class="card-title">{{ jobcompleteC }}</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <i class="material-icons">monetization_on</i> {{mJobBack}} items at Rs {{ mJobPr }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-success card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">check_circle</i>
+                    </div>
+                    <p class="card-category">Total SRF</p>
+                    <h3 class="card-title">{{ srfTC }}</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                      <i class="material-icons">update</i> Just Updated
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="row">
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-warning card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">fact_check</i>
+                    </div>
+                    <p class="card-category"><b>Quote in Queue</b></p>
+                    <ul class="list-group">
+                      <li class="list-group-item card-title">Quotation 1</li>
+                      <li class="list-group-item card-title">Quotation 2</li>
+
+                    </ul>
+                  </div>
+
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-rose card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">edit_note</i>
+                    </div>
+                    <p class="card-category">Created SRF</p>
+                    <h3 class="card-title">75</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-info card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">assignment</i>
+                    </div>
+                    <p class="card-category">Allocated SRF</p>
+                    <h3 class="card-title">245</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                  <div class="card-header card-header-success card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">task</i>
+                    </div>
+                    <p class="card-category">Completed SRF</p>
+                    <h3 class="card-title">245</h3>
+                  </div>
+                  <div class="card-footer">
+                    <div class="stats">
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header card-header-primary card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">assignment</i>
+                    </div>
+                    <h4 class="card-title">SRF</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="toolbar">
+                      <!--        Here you can write extra buttons/actions for the toolbar              -->
+                    </div>
+                    <div class="material-datatables">
+                      <table id="datatables" class="table table-striped table-no-bordered table-hover" cellspacing="0" width="100%" style="width:100%">
+                        <thead>
+                          <tr>
+                            <th>S.No.</th>
+                            <th>Party Name</th>
+                            <th>SRF No.</th>
+                            <th>Validity Upto</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+
+                            <th class="disabled-sorting text-right">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for item in srf %}
+                          <tr>
+                            <td>{{ forloop.counter }}.</td>
+                            <td>{{item.customer}} </td>
+                            <td>{{item.srfno}}</td>
+                            <td>{{item.validity_of_calibration}}</td>
+                            <td>{{item.status}} </td>
+                            <td>{{item.priorities}} </td>
+
+                            <td class="text-right">
+                              <a href="{% url 'srf:sendsrf' item.id %}" target="_self" class="btn btn-link btn-warning btn-just-icon like"><i class="material-icons">get_app</i></a>
+                              <a href="{% url 'srf:viewSRF' item.id %}" target="_self" class="btn btn-link btn-info btn-just-icon like"><i class="material-icons">remove_red_eye</i></a>
+                              <a href="{% url 'srf:updateSRF' item.id %}" target="_self" class="btn btn-link btn-primary btn-just-icon edit"><i class="material-icons">mode_edit</i></a>
+                              <a href="{% url 'srf:deleteSRF' item.id %}" target="_self" class="btn btn-link btn-danger btn-just-icon remove"><i class="material-icons">close</i></a>
+                              <a href="{% url 'observation:observationDashboard'  %}" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">forward</i></a>
+                              <a href="{% url 'srf:sendsrf1' item.id %}" target="_self" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">share</i></a>
+
+                            </td>
+                          </tr>
+                          {% endfor %}
+
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <th>S.No.</th>
+                            <th>Party Name</th>
+                            <th>SRF No.</th>
+                            <th>Validity Upto</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+
+                            <th class="disabled-sorting text-right">Actions</th>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                  </div>
+                  <!-- end content-->
+                </div>
+                <!--  end card  -->
+              </div>
+              <!-- end col-md-12 -->
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header card-header-primary card-header-icon">
+                    <div class="card-icon">
+                      <i class="material-icons">assignment</i>
+                    </div>
+                    <h4 class="card-title">Pending Work Orders</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="toolbar">
+                      <!--        Here you can write extra buttons/actions for the toolbar              -->
+                    </div>
+                    <div class="material-datatables">
+                      <table id="datatables2" class="table table-striped table-no-bordered table-hover" cellspacing="0" width="100%" style="width:100%">
+                        <thead>
+                          <tr>
+                            <th>S.No.</th>
+                            <th>Customer</th>
+                            <!-- <th>Email</th>
+                            <th>Address</th> -->
+                            <th>Status</th>
+                            <th>Priority</th>
+
+                            <th class="disabled-sorting text-right">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for item in pending_workorder %}
+                          <tr>
+                            <td>{{forloop.counter}}.</td>
+
+                            <td>{{ item.account }}</td>
+                            <!-- <td>{{ item.email }}</td>
+                            <td>{{ item.address }}</td> -->
+
+                            <td>{{ item.working_status }}</td>
+                            <td>{{ item.priorities }}</td>
+
+
+                            <td class="text-right">
+                              <a href="{% url 'workorder:viewworkorder' item.id %}" target="_self" class="btn btn-link btn-info btn-just-icon like"><i class="material-icons">remove_red_eye</i></a>
+                              <a href="{% url 'workorder:updateworkorder' item.id %}" target="_self" class="btn btn-link btn-primary btn-just-icon edit"><i class="material-icons">mode_edit</i></a>
+                              <a href="{% url 'workorder:deleteworkorder' item.id %}"  target="_self" class="btn btn-link btn-danger btn-just-icon remove"><i class="material-icons">close</i></a>
+                              <a href="{% url 'workorder:pushtosrf' item.id %}" class="btn btn-link btn-success btn-just-icon like"><i class="material-icons">forward</i></a>
+
+                            </td>
+                          </tr>
+                          {% endfor %}
+
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <th>S.No.</th>
+                            <th>Customer</th>
+                            <!-- <th>Email</th>
+                            <th>Address</th> -->
+                            <th>Status</th>
+                            <th>Priority</th>
+
+                            <th class="disabled-sorting text-right">Actions</th>
+                          </tr>
+                        </tfoot>
+
+
+                      </table>
+                    </div>
+                  </div>
+                  <!-- end content-->
+                </div>
+                <!--  end card  -->
+              </div>
+              <!-- end col-md-12 -->
+            </div>
+
+          </div>
+        </div>
+      </div>
+      {% endblock %}
+      {% block script %}
+     <script>
+      $(document).ready(function() {
+      // Javascript method's body can be found in dashboard/js/demos.js
+      md.initDashboardPageCharts();
+
+      });
+      // $(".punchin").click(function() {
+      // alert("hello")
+      //
+      // swal({
+      //   title: "Are you sure?",
+      //   text: "You will not be able to recover this imaginary file!",
+      //   type: "warning",
+      //   showCancelButton: true,
+      //   confirmButtonClass: "btn-danger",
+      //   confirmButtonText: "Yes, delete it!",
+      //   cancelButtonText: "No, cancel plx!",
+      //   closeOnConfirm: false,
+      //   closeOnCancel: false
+      // },
+      // function(isConfirm) {
+      //   if (isConfirm) {
+      //     swal("Deleted!", "Your imaginary file has been deleted.", "success");
+      //   } else {
+      //     swal("Cancelled", "Your imaginary file is safe :)", "error");
+      //   }
+      // });
+      //
+      //
+      // swal("Thank you!", "You have successfully punched in!", "success");
+      //
+      // });
+      // $(".punchout").click(function() {
+      // alert("by")
+      //
+      // swal({
+      // title: "Are you sure?",
+      // text: "You will not be able to recover this imaginary file!",
+      // type: "warning",
+      //
+      // showCancelButton: true,
+      // confirmButtonClass: "btn-danger",
+      // confirmButtonText: "Yes, punch me out!",
+      // cancelButtonText: "No, cancel plx!",
+      // closeOnConfirm: false,
+      // closeOnCancel: false
+      // },
+      // function(isConfirm) {
+      // if (isConfirm) {
+      //   swal("Thank you!", "You have successfully punched out!", "success");
+      //
+      // } else {
+      //   swal("Cancelled", "Your imaginary file is safe ", "error");
+      // }
+      // });
+      //
+      //
+      // // swal("Thank you!", "You have successfully punched out!", "success")
+      //
+      //
+      // });
+
+
+
+      $(document).ready(function() {
+        $('#datatables').DataTable({
+          "pagingType": "full_numbers",
+          "lengthMenu": [
+            [10, 25, 50, -1],
+            [10, 25, 50, "All"]
+          ],
+          responsive: true,
+          dom: 'Bfrtip',
+          buttons: [
+          {
+         extend: 'copy',
+         text: 'Copy',
+         className: 'btn btn-primary',
+         exportOptions: {
+             columns: 'th:not(:last-child)'
+         }
+      },   {
+              extend: 'excel',
+              text: 'Excel',
+              className: 'btn btn-default',
+              exportOptions: {
+                  columns: ':not(.notexport)'
+              }
+          },  {
+          extend: 'pdf',
+          text: 'PDF',
+          className: 'btn btn-primary',
+          exportOptions: {
+              columns: 'th:not(:last-child)'
+          }
+      },
+          ]
+
+        });
+
+
+        $('#datatables2').DataTable({
+          "pagingType": "full_numbers",
+          "lengthMenu": [
+            [10, 25, 50, -1],
+            [10, 25, 50, "All"]
+          ],
+          responsive: true,
+          dom: 'Bfrtip',
+    buttons: [
+    {
+   extend: 'copy',
+   text: 'Copy',
+   className: 'btn btn-primary',
+   exportOptions: {
+       columns: 'th:not(:last-child)'
+   }
+},   {
+        extend: 'excel',
+        text: 'Excel',
+        className: 'btn btn-default',
+        exportOptions: {
+            columns: ':not(.notexport)'
+        }
+    },  {
+    extend: 'pdf',
+    text: 'PDF',
+    className: 'btn btn-primary',
+    exportOptions: {
+        columns: 'th:not(:last-child)'
+    }
+},
+    ]
+
+        });
+
+      });
+
+
+
+
+
+
+
+
+
+
+
+
+      </script>
+      {% endblock %}

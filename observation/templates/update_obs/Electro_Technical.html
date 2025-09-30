@@ -1,0 +1,1221 @@
+{% block content %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+
+<style>
+    input {
+  outline: 0;
+  border-width: 0 0 1px;
+  border-color: #DCDCDC;
+}
+input:focus {
+  border-color: #9c27b0
+}
+</style>
+
+
+<style>
+   table{
+       counter-reset: Serial;
+   }
+
+   .apMe tr.item td:first-child:before
+{
+  counter-increment: Serial;      /* Increment the Serial counter */
+  content:  counter(Serial); /* Display the counter */
+}
+
+
+</style>
+
+
+<div class="container-fluid">
+   <div class="row">
+      <div class="col-md-12">
+         <div class="card">
+            <h4 class="card-title font-weight-normal ml-3 mt-3 mb-3"><i class="fa fa-thermometer mr-2" style="font-size:24px"></i>Temprature & Humidity</h4>
+            <div class="card-body">
+               <div class="row">
+            <div class="col-md-6 col-sm-6">
+               <div class="form-group">
+                  {{ form1.temp1|as_crispy_field }}
+               </div>
+            </div>
+            <div class="col-md-6 col-sm-6">
+               <div class="form-group">
+                  {{ form1.rh1 |as_crispy_field }}
+               </div>
+
+            </div>
+         </div>
+                <hr>
+                <a id="addPhase" class="btn pull-left  btn-success text-white" data-added="0">Add Cycle</a>
+            </div>
+      </div>
+   </div>
+</div>
+
+
+
+
+
+<div class="content" id="et-container">
+       <div  class="container-fluid main-et">
+         <div class="row">
+
+
+<div class="col-12 ">
+    <div class="card ">
+        <div class="card-header card-header-rose card-header-icon">
+            <div class="card-icon">
+                <i class="material-icons">mail_outline</i>
+            </div>
+            <h4 class="card-title">Calibration Observation Electro-Technical</h4>
+            <div class="well clearfix">
+<!--                <a id="addPhase" class="btn pull-left  btn-success text-white" data-added="0">Add Cycle</a>-->
+<!--                <a id="deletePhase" class="btn pull-left  deletePhase btn-danger text-white" data-added="0">Delete Cycle</a>-->
+            </div>
+        </div>
+        <div class="card-body ">
+            {% for itemT in etLoopItem %}
+            <div class="row">
+            <div class="col">      <a id="deletePhase" class="btn pull-left  deletePhase btn-danger text-white" data-added="0">Delete Cycle</a>
+</div>
+
+        </div>
+
+
+
+            <div class="row mainetIT" id="mainIDTest">
+                <div class="col-md-12 itemTY">
+
+                    <div class="card-body itemTYCard">
+                        <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Observation Record</a>
+                        <div class="row">
+                            <div class="col-6">
+
+                                <tr>
+                                    <td class="text-rose">Least Count.</td>
+                                    <td><div class="form-group form-group-inline"><input type="text" class="form-control lc_duc" name="" value="{{itemT.least_count}}" ></div>
+                                    </td>
+                                </tr>
+                                <div class="form-group">
+                                    <div  class="form-group bmd-form-group addInfo">
+                                        <label  class="bmd-label-static">
+                                            Parameter:  {{ itemT }}
+                                        </label>
+                                        <select class="form-control lc_duc_unit_parameter" data-style="btn btn-link" id="lc_duc_unit_parameter">
+                                              <option   active value="{{ itemT.type }}">{{ itemT.type }}</option>
+                                           {% for n, month in type_clarification %}
+                                            <option {% if item.parameter == n %} active {% endif %} value="{{n}}">{{month}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 mt-4">
+                                <div class="form-group">
+                                    <div  class="form-group bmd-form-group addInfo">
+                                        <label  class="bmd-label-static">
+                                            Additional Info
+                                        </label>
+                                        <div class="">
+                                            <input type="text" name="parameter" class="form-control textinput textInput form-control" label="Parameter" >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <tr>
+                              <td class="text-rose">Accessories Master - </td>
+                              <td>
+                                 
+                                 {% for item in dataR.etItem.all %}
+                                 {% if item.least_count|stringformat:"s" == itemT.least_count|stringformat:"s" and item.type == itemT.type %}
+                                 
+                                 <span class="font-weight-bold"> {{item.accessoriesmaster.first}}</span>
+                                 {% endif %}
+                                 {% endfor %}
+                   
+                             </td>
+                         </tr>
+                         </div>
+                        <br>
+                        <hr>
+                        <br>
+<!--                        <div class="row">-->
+<!--                            <div class="col-sm-6">-->
+<!--                                <div class="form-group">-->
+<!--                                   {{ form1.temp1|as_crispy_field }}-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+<!--                                    {{ form1.temp2|as_crispy_field }}-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+<!--                                    {{ form1.temp3|as_crispy_field }}-->
+<!--                                </div>-->
+<!--                             </div>-->
+<!--                            <div class="col-sm-6">-->
+<!--                                <div class="form-group">-->
+<!--                                    {{ form1.rh1 |as_crispy_field }}-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+<!--                                    {{ form1.rh2 |as_crispy_field }}-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+<!--                                   {{ form1.rh3 |as_crispy_field }}-->
+<!--                                </div>-->
+<!--                             </div>-->
+
+<!--                          </div>-->
+                          <table class="table table-bordered table-responsive apMe" id="tbl_posts">
+                             <thead>
+                                <tr>
+                                   <th>S.No.</th>
+                                    <th>Parameter/Range</th>
+                                    <th>Range Unit</th>
+                                   <th>Nominal Value on <span class="font-weight-bold">Std</span>  </th>
+                                   <th class="text-center">
+                                      Measured/Indicated Value in <span class="font-weight-bold">UUC</span>
+                                   </th>
+                                   <th>Average  </th>
+                                   <th>Unit Used </th>
+                                  <th>Uncertainty Of Standard </th>
+                                    <th>Uncertainty (%) </th>
+                                    <th>Veff.</th>
+                                   <th>Action</th>
+                                </tr>
+                             </thead>
+                             <tfoot>
+                             </tfoot>
+                             <tbody id="tbl_posts_body" class="apMe">
+                             {% for item in dataR.etItem.all %}
+                              {% if item.least_count|stringformat:"s" == itemT.least_count|stringformat:"s" and item.type == itemT.type %}
+
+                                <tr id="rec-1" class="item">
+                                   <td class="sno"><span class="sn"></span>.</td>
+                                    <td><input class="rangeN" value="{{ item.instru_range }}"></td>
+                                    <td>
+                                       <select class="form-control rangeUnit" data-style="btn btn-link" >
+                                          {% for n, month in choice_i_need %}
+                                          {% if n == item.calculation_unit %}
+                                          <option selected value="{{n}}">{{month}}</option>
+                                          {% else %}
+                                          <option value="{{n}}">{{month}}</option>
+                                          {% endif %}
+                                          {% endfor %}
+                                       </select>
+                                    </td>
+                                   <td class="instr" >
+                                      <input class="nomVal" value="{{ item.nominal_value}}">
+                                   </td>
+                                   <td class="obsin">
+                                      <table>
+                                         <tr>
+                                            <td class="table_shell" > <input class="obsN obs1" value="{{ item.observation_1}}"> </td>
+                                            </tr>
+
+                                            <tr>
+                                            <td class="table_shell" > <input class="obsN obs2" value="{{ item.observation_2}}"> </td>
+                                                </tr>
+
+                                                  <tr>
+                                            <td class="table_shell" > <input class="obsN obs3" value="{{ item.observation_3}}"> </td>
+
+                                                </tr>
+                                                  <tr>
+                                            <td class="table_shell" > <input class="obsN obs4" value="{{ item.observation_4}}"> </td>
+
+
+                                                </tr>
+                                                  <tr>
+                                            <td class="table_shell" > <input class="obsN obs5" value="{{ item.observation_5}}"> </td>
+                                         </tr>
+                                      </table>
+                                   </td>
+                                   <td><input class="form-control totalE" disabled value={{item.average}}></td>
+                                    <!-- <td><input class="form-control correctionE"  value="0"></td> -->
+                                      <td><select class="form-control nomValUnit" data-style="btn btn-link" >
+
+
+                                        {% for n, month in choice_i_need %}
+                                        {% if n == item.calculation_unit %}
+                                        <option selected value="{{n}}">{{month}}</option>
+                                        {% else %}
+                                        <option value="{{n}}">{{month}}</option>
+                                        {% endif %}
+                                        {% endfor %}
+
+
+                                              </select></td>
+
+                                         <td> <input type="number"  class="leastE form-control" disabled value={{item.etItemUncertainty.U}}> </input>  </td>
+                                    <td><input type="number"  class="uncertainP form-control" disabled value={{item.etItemUncertainty.Up}}> </input></td>
+                                      <td><input type="text"  class="vEff form-control" disabled value={{item.etItemUncertainty.veff}}> </input></td>
+
+                                   <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                </tr>
+                                {% endif %}
+                             {% endfor %}
+                             </tbody>
+                          </table>
+                          <div class="row">
+                             <div class="col-sm-12">
+                                <div class="form-group bmd-form-group">
+                                   <div id="div_id_remarks" class="control-group">
+                                      <label for="id_remarks" class="control-label ">
+                                      Remarks
+                                      </label>
+                                      <div class="controls">
+                                         <textarea name="remarks" cols="40" rows="10" class="form-control textarea" id="id_remarks"></textarea>
+                                      </div>
+                                   </div>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                       <div class="card-footer text-right">
+                          <div class="col-sm-12">
+
+                             <button type="button" id="fetchButton" class="btn btn-rose fetchButton">fetch</button>
+<!--                             <button type="button" id="subMButt1" class="btn btn-rose">Submit</button>-->
+<!--                             <button type="button" id="saveObs" class="btn btn-rose">Update</button>-->
+                          </div>
+                       </div>
+
+                    </div>
+                 </div>
+
+            {% endfor %}
+              </div>
+           </div>
+
+        </div>
+         </div>
+         </div>
+         </div>
+
+   <div style="display:none;">
+                            <table id="sample_table">
+      <tbody class="apMe">
+         <tr id="" class="item">
+            <td class="sno"><span class="sn"></span>.</td>
+             <td><input class="rangeN" value="{{ observIt.instru_range }}"></td>
+             <td>
+                 <select class="form-control rangeUnit" data-style="btn btn-link" >
+                     {% for n, month in choice_i_need %}
+                     {% if n == 'mV' %}
+                     <option selected value="{{n}}">{{month}}</option>
+                     {% else %}
+                     <option value="{{n}}">{{month}}</option>
+                     {% endif %}
+                     {% endfor %}
+                 </select>
+             </td>
+            <td class="instr" >
+               <input class="nomVal" value="{{ item.nominal_value}}">
+            </td>
+            <td class="obsin">
+               <table>
+                  <tr>
+                     <td> <input class="obsN obs1" value="{{ item.observation_1}}"></td>
+                  </tr>
+                  <tr>
+                     <td> <input class="obsN obs2" value="{{ item.observation_2}}"></td>
+                  </tr>
+                  <tr>
+                     <td> <input class="obsN obs3" value="{{ item.observation_3}}"></td>
+                  </tr>
+                  <tr>
+                     <td> <input class="obsN obs4" value="{{ item.observation_4}}"></td>
+                  </tr>
+                  <tr>
+                     <td> <input class="obsN obs5" value="{{ item.observation_5}}"></td>
+                  </tr>
+               </table>
+            </td>
+            <td><input class="form-control totalE" disabled value="0"></td>
+            <!-- <td><input class="form-control correctionE"  value="0"></td> -->
+            <td>
+               <select class="form-control nomValUnit" data-style="btn btn-link" >
+                  {% for n, month in choice_i_need %}
+                  {% if n == 'mV' %}
+                  <option selected value="{{n}}">{{month}}</option>
+                  {% else %}
+                  <option value="{{n}}">{{month}}</option>
+                  {% endif %}
+                  {% endfor %}
+               </select>
+            </td>
+            <td> <input type="number"  class="leastE totalE form-control" value=0> </input>  </td>
+            <td><input type="number"  class="uncertainP form-control" disabled value=0> </input></td>
+            <td><input type="text"  class="vEff form-control" disabled value=0> </input></td>
+            <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+         </tr>
+      </tbody>
+   </table>
+                       </div>
+   <div class="col-md-12 itemTYT itemTY" style="display:none;">
+                       <div class="card-body itemTYCard">
+                         <div class="row mb-5">
+                             <div class="col-md">
+                                 <a id="deletePhase" class="btn pull-left deletePhase btn-danger text-white" data-added="0">Delete Cycle</a><br>
+                             </div>
+                             <div>
+                                 <a class="btn pull-right add-record btn-success text-white" data-added="0">Add Observation Record</a>
+                             </div>
+                         </div>
+                           <div class="row mt-5">
+                               <div class="col-6">
+
+                             <tr>
+                               <td class="text-rose">Least Count.</td>
+                            <td><div class="form-group form-group-inline"><input type="text" class="form-control lc_duc" name="" value=""></div>
+
+                               </td>
+
+                             </tr>
+
+                             <div class="form-group">
+        <div  class="form-group bmd-form-group addInfo">
+
+                <label  class="bmd-label-static">
+                    Parameter
+                </label>
+                <select class="form-control lc_duc_unit_parameter" data-style="btn btn-link" id="lc_duc_unit_parameter">
+
+
+                  {% for n, month in type_clarification %}
+
+                <option value="{{n}}">{{month}}</option>
+              {% endfor %}
+
+
+                </select>
+        </div>
+                                    </div>
+
+                           </div>
+
+
+
+
+                           <div class="col-6 mt-4">
+                             <div class="form-group">
+        <div  class="form-group bmd-form-group addInfo">
+
+                <label  class="bmd-label-static">
+                    Additional Info
+                </label>
+                    <div class="">
+                        <input type="text" name="parameter" class="form-control textinput textInput form-control" label="Parameter" >
+                    </div>
+        </div>
+      </div>
+
+
+
+
+
+
+<!--
+                                    <div class="form-group">
+               <div  class="form-group bmd-form-group addInfo">
+
+                       <label  class="bmd-label-static">
+                           Accuracy
+                       </label>
+                           <div class="">
+                               <input type="text" name="accuracyE" class="form-control textinput textInput accuracyE form-control" label="Parameter" >
+                           </div>
+               </div>
+                                           </div> -->
+
+                           </div>
+                         </div>
+
+                         <br>
+                         <hr>
+<br>
+
+
+
+<!--                          <div class="row">-->
+<!--                             <div class="col-sm-6">-->
+
+
+<!--                                <div class="form-group">-->
+
+
+
+<!--                                   {{ form1.temp1|as_crispy_field }}-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+
+
+
+<!--                                   {{ form1.temp2|as_crispy_field }}-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+
+
+
+<!--                                   {{ form1.temp3|as_crispy_field }}-->
+<!--                                </div>-->
+<!--                             </div>-->
+<!--                             <div class="col-sm-6">-->
+<!--                                <div class="form-group">-->
+<!--                                   {{ form1.rh1 |as_crispy_field }}-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+<!--                                   {{ form1.rh2 |as_crispy_field }}-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+<!--                                   {{ form1.rh3 |as_crispy_field }}-->
+<!--                                </div>-->
+<!--                             </div>-->
+
+<!--                          </div>-->
+
+
+                          <table class="table table-bordered apMe" id="tbl_posts1">
+                             <thead>
+                                <tr>
+                                   <th>S.No.</th>
+                                    <th>Parameter/Range</th>
+                                    <th>Range Unit</th>
+                                   <th>Nominal Value on  </th>
+                                   <th class="text-center">
+                                      Measured/Indicated Value in
+
+                                          <!-- <select class="form-control obsValUnit" data-style="btn btn-link" id="exampleFormControlSelect1">
+
+
+                                                {% for n, month in choice_i_need %}
+
+                                                {% if n == 'mV' %}
+
+                                                  <option selected value="{{n}}">{{month}}</option>
+
+                                                  {% else %}
+
+                                                    <option value="{{n}}">{{month}}</option>
+
+                                                    {% endif %}
+                                            {% endfor %}
+
+
+                                              </select> -->
+                                      <!-- <table style="border:none; width: 100%;">
+                                         <thead>
+                                            <tr>
+                                               <td>X1</td>
+                                               <td>X2</td>
+                                               <td>X3</td>
+                                               <td>X4</td>
+                                               <td>X5</td>
+                                            </tr>
+                                         </thead>
+                                      </table> -->
+                                   </th>
+                                   <th>Average  </th>
+                                   <th>Unit Used </th>
+                                  <th>Uncertainty Of Standard </th>
+                                    <th>Uncertainty (%) </th>
+                                    <th>Veff.</th>
+                                    <!--  <th>Error UUC-Std </th> -->
+                                   <th>Action</th>
+                                </tr>
+                             </thead>
+                             <tfoot>
+                             </tfoot>
+                             <tbody id="tbl_posts_body" class="apMe">
+                                <tr id="rec-1" class="item">
+                                   <td class="sno"><span class="sn"></span>.</td>
+                                    <td><input class="rangeN" value="{{ observIt.instru_range }}"></td>
+                                    <td>
+                                       <select class="form-control rangeUnit" data-style="btn btn-link" >
+                                          {% for n, month in choice_i_need %}
+                                          {% if n == 'mV' %}
+                                          <option selected value="{{n}}">{{month}}</option>
+                                          {% else %}
+                                          <option value="{{n}}">{{month}}</option>
+                                          {% endif %}
+                                          {% endfor %}
+                                       </select>
+                                    </td>
+                                   <td class="instr" >
+                                      <input class="nomVal" value="{{ item.nominal_value}}">
+                                   </td>
+                                   <td class="obsin">
+                                      <table>
+                                         <tr>
+                                            <td><input class="obsN obs1" value="{{ item.observation_1}}"></td>
+                                            </tr>
+
+                                            <tr>
+                                            <td><input class="obsN obs2" value="{{ item.observation_2}}"></td>
+                                                </tr>
+
+                                                  <tr>
+                                            <td><input class="obsN obs3" value="{{ item.observation_3}}"></td>
+
+                                                </tr>
+                                                  <tr>
+                                            <td><input class="obsN obs4" value="{{ item.observation_4}}"></td>
+
+
+                                                </tr>
+                                                  <tr>
+                                            <td><input class="obsN obs5" value="{{ item.observation_5}}"></td>
+                                         </tr>
+                                      </table>
+                                   </td>
+                                   <td><input class="form-control totalE" disabled value="0"></td>
+                                    <!-- <td><input class="form-control correctionE"  value="0"></td> -->
+                                      <td><select class="form-control nomValUnit" data-style="btn btn-link" >
+
+
+                                                {% for n, month in choice_i_need %}
+                                                {% if n == 'mV' %}
+
+                                                  <option selected value="{{n}}">{{month}}</option>
+
+                                                  {% else %}
+
+                                                    <option value="{{n}}">{{month}}</option>
+
+                                                    {% endif %}
+                                            {% endfor %}
+
+
+                                              </select></td>
+
+                                         <td> <input type="number"  class="leastE form-control" value=0> </input>  </td>
+                                    <td><input type="number"  class="uncertainP form-control" disabled value=0> </input></td>
+                                      <td><input type="text" class="vEff form-control" disabled value=0> </input></td>
+
+                                   <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                                </tr>
+                             </tbody>
+                          </table>
+                          <div class="row">
+                             <div class="col-sm-12">
+                                <div class="form-group bmd-form-group">
+                                   <div id="div_id_remarks" class="control-group">
+                                      <label for="id_remarks" class="control-label ">
+                                      Remarks
+                                      </label>
+                                      <div class="controls">
+                                         <textarea name="remarks" cols="40" rows="10" class="form-control textarea" id="id_remarks"></textarea>
+                                      </div>
+                                   </div>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                       <div class="card-footer text-right">
+                          <div class="col-sm-12">
+
+                             <button type="button" id="fetchButton" class="btn btn-rose fetchButton">fetch</button>
+<!--                             <button type="button" id="subMButt1" class="btn btn-rose">Submit</button>-->
+<!--                             <button type="button" id="saveObs" class="btn btn-rose">Update</button>-->
+                          </div>
+                       </div>
+                       <div style="display:none;">
+                          <table id="sample_table">
+                            <tr id="" class="item">
+                               <td class="sno"><span class="sn"></span>.</td>
+                                <td><input class="rangeN" value="{{ observIt.instru_range }}"></td>
+                                    <td>
+                                       <select class="form-control rangeUnit" data-style="btn btn-link" >
+                                          {% for n, month in choice_i_need %}
+                                          {% if n == 'mV' %}
+                                          <option selected value="{{n}}">{{month}}</option>
+                                          {% else %}
+                                          <option value="{{n}}">{{month}}</option>
+                                          {% endif %}
+                                          {% endfor %}
+                                       </select>
+                                    </td>
+                               <td class="instr" >
+                                  <input class="nomVal" value="{{ item.nominal_value}}">
+                               </td>
+                               <td class="obsin">
+                                  <table>
+                                     <tr>
+                                        <td><input class="obsN obs1" value="{{ item.observation_1}}"></td>
+                                        </tr>
+
+                                        <tr>
+                                        <td><input class="obsN obs2" value="{{ item.observation_2}}"></td>
+                                            </tr>
+
+                                              <tr>
+                                        <td><input class="obsN obs3" value="{{ item.observation_3}}"></td>
+
+                                            </tr>
+                                              <tr>
+                                        <td><input class="obsN obs4" value="{{ item.observation_4}}"></td>
+
+
+                                            </tr>
+                                              <tr>
+                                        <td><input class="obsN obs5" value="{{ item.observation_5}}"></td>
+                                     </tr>
+                                  </table>
+                               </td>
+                               <td><input class="form-control totalE" disabled value="8"></td>
+                                <!-- <td><input class="form-control correctionE"  value="0"></td> -->
+                                          <td><select class="form-control nomValUnit" data-style="btn btn-link" >
+
+
+                                                {% for n, month in choice_i_need %}
+                                                {% if n == 'mV' %}
+
+                                                  <option selected value="{{n}}">{{month}}</option>
+
+                                                  {% else %}
+
+                                                    <option value="{{n}}">{{month}}</option>
+
+                                                    {% endif %}
+                                            {% endfor %}
+
+
+                                              </select></td>
+
+                                     <td> <input type="number"  class="leastE form-control" value=0> </input>  </td>
+                                <td><input type="number" class="uncertainP form-control" disabled value=0> </input></td>
+                                  <td><input type="text" class="vEff form-control" value=0> </input></td>
+
+                               <td><a class="btn btn-xs delete-record btn-rose btn-link" data-id="1">X</a></td>
+                            </tr>
+                          </table>
+                       </div>
+                    </div>
+                 </div>
+
+<!--<div class="card-footer text-right">-->
+<!--    <div class="col-sm-12">-->
+<!--        <button type="button" id="subMButt1" class="btn btn-rose">Submit</button>-->
+<!--        <button type="button" id="saveObs" class="btn btn-rose">Update</button>-->
+<!--    </div>-->
+<!--</div>-->
+
+<div class="container-fluid mb-1 mt-1">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card-footer text-right">
+               <div class="card-body">
+                  <div class="row">
+                  <div class="col-md-6 col-sm-6">
+                     <div class="form-group">
+                        {{ form1.temp3|as_crispy_field }}
+                     </div>
+                  </div>
+                  <div class="col-md-6 col-sm-6">
+                     <div class="form-group">
+                        {{ form1.rh3 |as_crispy_field }}
+                     </div>
+                  </div>
+               </div>
+
+               </div>
+                <div class="col-sm-12">
+                    <button type="button" id="subMButt1" class="btn btn-rose">Submit</button>
+                    <button type="button" id="saveObs" class="btn btn-rose">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+         <script src="{% static 'js/core/jquery.min.js' %}"></script>
+
+         <script>
+
+
+
+
+              $(document).delegate('.fetchButton', 'click', function(e) {
+$("tr.item").each(function() {
+
+  if($(this).find('.obs1').val()!=''){
+  duc_id='{{ srfN.instrument.id }}';
+
+
+
+   lc_duc = $(this).closest('.itemTYCard').find('.lc_duc').val()
+
+  lc_duc_unit = $(this).closest('.itemTYCard').find('.lc_duc_unit').val()
+
+  lc_duc_unit_parameter = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val()
+
+  cal_point = $(this).find('.nomVal').val()
+  cal_point_unit = $(this).closest('table').find('.nomValUnit option:selected').val()
+
+  // $(this).find('.wo_uuc option:selected').val();
+
+
+  obs_point_unit = $(this).closest('table').find(".obsValUnit option:selected").val()
+
+
+  instru_range = $(this).find('.rangeN').val()
+
+  instru_range_unit = $(this).find('.rangeUnit option:selected').val()
+
+
+
+  obs1 = $(this).find('.obs1').val()
+
+  obs2 = $(this).find('.obs2').val()
+
+  obs3 = $(this).find('.obs3').val()
+
+  obs4 = $(this).find('.obs4').val()
+
+  obs5 = $(this).find('.obs5').val()
+
+
+
+           $.ajax({
+                 type:'POST',
+                 url:'{% url 'observation:etUncertainView' %}',
+                 context: this,
+                 data:{
+                      duc_id: duc_id,
+                      lc_duc: lc_duc,
+                      lc_duc_unit:lc_duc_unit,
+                      lc_duc_unit_parameter: lc_duc_unit_parameter,
+                      cal_point: cal_point,
+                      cal_point_unit: cal_point_unit,
+                      obs_point_unit: obs_point_unit,
+                      obs1: obs1,
+                      obs2: obs2,
+                      obs3: obs3,
+                      obs4: obs4,
+                      obs5: obs5,
+                      instru_range : instru_range,
+                      instru_range_unit : instru_range_unit,
+
+
+
+                     csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+                     action: 'post'
+                 },
+                 data_type : 'html',
+                 success: function (data) {
+                   console.log(data)
+
+
+
+                   unc = $(this).find('.uncertainP').val(JSON.parse(data)["Up"])
+                   unc2 = $(this).find('.leastE').val(JSON.parse(data)["U"])
+                   unc3 = $(this).find('.vEff').val(JSON.parse(data)["veff"])
+
+
+
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+             });
+
+}
+
+});
+});
+
+
+           </script>
+
+
+
+
+ <script>
+     $(document).ready(function() {
+
+$('#et-container').on('change','input.obsN', function () {
+
+         val1 = $(this).closest("table").find(".obs1").val();
+
+         val2 = $(this).closest("table").find(".obs2").val();
+
+         val3 = $(this).closest("table").find(".obs3").val();
+
+         val4 = $(this).closest("table").find(".obs4").val();
+
+         val5 = $(this).closest("table").find(".obs5").val();
+
+         averageVale = (parseFloat(val1) + parseFloat(val2) + parseFloat(val3) + parseFloat(val4) + parseFloat(val5))/5
+
+
+         function round(value, precision) {
+    var multiplier = Math.pow(10, precision || 0);
+    return Math.round(value * multiplier) / multiplier;
+    }
+
+
+    averageVale = round(averageVale, 1)
+        abc = $(this).closest("tr").parent().closest('tr').find(".totalE").val(averageVale);
+
+        initVal = parseFloat($(this).closest("tr").parent().closest('tr').find(".nomVal").val());
+
+        calcVal = (initVal-averageVale)
+
+        // $(this).closest("tr").parent().closest('tr').find(".errorE").val(calcVal);
+
+
+
+
+
+});
+
+
+ });
+ </script>
+
+<script>
+   jQuery(document).delegate('a.delete-record', 'click', function(e) {
+                  e.preventDefault();
+
+
+                  var didConfirm = confirm("Are you sure You want to delete");
+                  if (didConfirm == true) {
+                  countB = 0;
+                   $(this).closest('.itemTY').find('table.apMe').find('tr.item').each(function() {
+
+             countB ++;
+     })
+
+countC = 0
+            $('table.apMe').each(function() {
+
+             countC ++;
+     })
+
+countC--
+                  abc = $(this).closest('.itemTY')
+
+                  if(abc.hasClass('itemTY')){
+                        if (countB == 1){
+                  abc.remove()
+                  }
+                  }
+
+
+
+                  if (countC==1 && countB==1 ) {
+                  alert('You cannot delete the last row')
+                  }else {
+                     $(this).closest('tr').remove()
+                     $('tr.item td:first-child:before').html('')
+                  }
+
+
+
+                  //regnerate index number on table
+                  $('#tbl_posts_body tr').each(function(index) {
+
+<!--                     $(this).find('span.sn').html(index+1);-->
+                  });
+                  return true;
+               } else {
+                  return false;
+               }
+               });
+
+
+
+
+
+jQuery(document).delegate('#addPhase', 'click', function(e) {
+  $('.mainetIT').last().append($('.itemTYT').first().clone().show());
+    });
+
+
+
+jQuery(document).delegate('.deletePhase', 'click', function(e) {
+    alert('Are You Sure?')
+    $(this).closest('.itemTYT').remove()
+
+    });
+
+
+</script>
+
+<script>
+
+           jQuery(document).delegate('a.add-record', 'click', function(e) {
+             e.preventDefault();
+
+                var abc = $("#sample_table").find('tr.item').first().clone()
+                $(this).closest('.itemTY').find('table.apMe tbody.apMe').append(abc)
+
+               });
+         </script>
+
+
+<script>
+
+
+    $(document).delegate('#subMButt2', 'click', function(e) {
+
+
+
+
+    arrayOI = []
+
+    $("tr.item").each(function() {
+
+      // alert(iNeed)
+
+
+    if($(this).find('.obs1').val()!=''){
+
+
+
+
+    sfn_id= '{{ srfN.id }}';
+    id_calibration_performed_at = $("#id_calibration_performed_at").val()
+    cal_observation_no = $("#id_cal_observation_number").val()
+    remarks =$("#id_remarks").val()
+    button_clicked = 'Submit'
+    temp1 = $(this).closest('.itemTYCard').find('.temp1').val();
+    temp2 = $(this).closest('.itemTYCard').find('.temp2').val();
+    temp3 = $(this).closest('.itemTYCard').find('.temp3').val();
+    rh1 = $(this).closest('.itemTYCard').find('.rh1').val();
+    rh2 = $(this).closest('.itemTYCard').find('.rh2').val();
+    rh3 = $(this).closest('.itemTYCard').find('.rh3').val();
+
+
+ var dictOI = {};
+                 // alert($(this).find('#id_calibratedBy').val());
+                 // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                 dictOI['sn'] = $(this).find('.sn').text();
+                 dictOI["duc_id"] = '{{ srfN.instrument.id }}';
+                 dictOI["lc_duc"] = $(this).closest('.itemTYCard').find('.lc_duc').val();
+                 dictOI["lc_duc_unit"] = $(this).closest('.itemTYCard').find('.lc_duc_unit').val();
+                 dictOI["lc_duc_unit_parameter"] = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val();
+                 dictOI["cal_point"] = $(this).find('.nomVal').val();
+                 dictOI["cal_point_unit"] = $(this).closest('table').find('.nomValUnit option:selected').val();
+                 dictOI["obs_point_unit"] = $(this).closest('table').find(".obsValUnit option:selected").val();
+                 dictOI["obs1"] = $(this).find('.obs1').val();
+                 dictOI["obs2"] = $(this).find('.obs2').val();
+                 dictOI["obs3"] = $(this).find('.obs3').val();
+                 dictOI["obs4"] = $(this).find('.obs4').val();
+                 dictOI["obs5"] = $(this).find('.obs5').val();
+                 if(dictOI["lc_duc"] != '' && dictOI["obs_point_unit"]!= '' && dictOI["obs1"]!='' && dictOI["obs2"]!='' && dictOI["obs3"]!='' && dictOI["obs4"]!='' && dictOI["obs5"]!=''){
+                 arrayOI.push(dictOI);
+
+               }
+
+    }
+
+    });
+
+    $.ajax({
+    type: 'POST',
+    url : '{% url 'observation:etitemtestView' %}',
+    context: this,
+
+    data:{
+    button_clicked : button_clicked,
+    sfn_id : sfn_id,
+    id_calibration_performed_at: id_calibration_performed_at,
+    cal_observation_no : cal_observation_no,
+    remarks:remarks,
+    temp1:temp1,
+    temp2:temp2,
+    temp3:temp3,
+    rh1:rh1,
+    rh2:rh2,
+    rh3:rh3,
+
+     'arrayOID[]':  JSON.stringify(arrayOI),
+    csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+    action: 'post',
+    },
+    data_type : 'html',
+         success: function (data) {
+                   console.log(data)
+                   window.location.href='{% url 'observation:observationDashboard'  %}'
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+    });
+
+
+      });
+
+</script>
+
+
+
+
+<script>
+
+
+    $(document).delegate('#saveObs', 'click', function(e) {
+    arrayOI = []
+
+    $("tr.item").each(function() {
+    if($(this).find('.obs1').val()!=''){
+
+
+    sfn_id= '{{ srfN.id }}';
+    id_calibration_performed_at = $("#id_calibration_performed_at").val()
+    cal_observation_no = $("#id_cal_observation_number").val()
+    remarks =$("#id_remarks").val()
+    button_clicked = 'Save'
+
+
+ var dictOI = {};
+                 // alert($(this).find('#id_calibratedBy').val());
+                 // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                 dictOI['sn'] = $(this).find('.sn').text();
+                 dictOI["duc_id"] = '{{ srfN.instrument.id }}';
+                 dictOI["lc_duc"] = $(this).closest('.itemTYCard').find('.lc_duc').val();
+                 dictOI["lc_duc_unit"] = $(this).closest('.itemTYCard').find('.lc_duc_unit').val();
+                 dictOI["lc_duc_unit_parameter"] = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val();
+                 dictOI["cal_point"] = $(this).find('.nomVal').val();
+                 dictOI["cal_point_unit"] = $(this).closest('table').find('.nomValUnit option:selected').val();
+                 dictOI["obs_point_unit"] = $(this).closest('table').find(".obsValUnit option:selected").val();
+                 dictOI["obs1"] = $(this).find('.obs1').val();
+                 dictOI["obs2"] = $(this).find('.obs2').val();
+                 dictOI["obs3"] = $(this).find('.obs3').val();
+                 dictOI["obs4"] = $(this).find('.obs4').val();
+                 dictOI["obs5"] = $(this).find('.obs5').val();
+                 dictOI["instru_range"] = $(this).find('.rangeN').val();
+                 dictOI["instru_range_unit"] = $(this).find('.rangeUnit option:selected').val();
+                 if(dictOI["lc_duc"] != '' && dictOI["obs_point_unit"]!= '' && dictOI["obs1"]!=undefined && dictOI["obs2"]!='' && dictOI["obs3"]!='' && dictOI["obs4"]!='' && dictOI["obs5"]!='' && dictOI["instru_range"]!='' && dictOI["instru_range_unit"]!=''){
+                 arrayOI.push(dictOI);
+
+               }
+
+    }
+
+    });
+
+<!--    alert(JSON.stringify(arrayOI))-->
+
+
+
+    $.ajax({
+    type: 'POST',
+    url : '{% url 'observation:updateET' ordered_obser.id %}',
+    context: this,
+
+    data:{
+    button_clicked : button_clicked,
+    sfn_id : sfn_id,
+    id_calibration_performed_at: id_calibration_performed_at,
+    cal_observation_no : cal_observation_no,
+    remarks:remarks,
+
+     'arrayOID[]':  JSON.stringify(arrayOI),
+    csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+    action: 'post',
+    },
+    data_type : 'html',
+         success: function (data) {
+                   console.log(data)
+                   window.location.href='{% url 'observation:observationDashboard'  %}'
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+    });
+
+
+      });
+
+</script>
+
+
+
+
+
+<script>
+
+
+    $(document).delegate('#subMButt1', 'click', function(e) {
+    arrayOI = []
+
+    $("tr.item").each(function() {
+    if($(this).find('.obs1').val()!=''){
+
+
+    sfn_id= '{{ srfN.id }}';
+    id_calibration_performed_at = $("#id_calibration_performed_at").val()
+    cal_observation_no = $("#id_cal_observation_number").val()
+    remarks =$("#id_remarks").val()
+    button_clicked = 'Submit'
+
+
+ var dictOI = {};
+                 // alert($(this).find('#id_calibratedBy').val());
+                 // dictOI["itemName"] = $(this).find(".wo_uuc").attr('selected', true);
+                 dictOI['sn'] = $(this).find('.sn').text();
+                 dictOI["duc_id"] = '{{ srfN.instrument.id }}';
+                 dictOI["lc_duc"] = $(this).closest('.itemTYCard').find('.lc_duc').val();
+                 dictOI["lc_duc_unit"] = $(this).closest('.itemTYCard').find('.lc_duc_unit').val();
+                 dictOI["lc_duc_unit_parameter"] = $(this).closest('.itemTYCard').find('.lc_duc_unit_parameter').val();
+                 dictOI["cal_point"] = $(this).find('.nomVal').val();
+                 dictOI["cal_point_unit"] = $(this).closest('table').find('.nomValUnit option:selected').val();
+                 dictOI["obs_point_unit"] = $(this).closest('table').find(".obsValUnit option:selected").val();
+                 dictOI["obs1"] = $(this).find('.obs1').val();
+                 dictOI["obs2"] = $(this).find('.obs2').val();
+                 dictOI["obs3"] = $(this).find('.obs3').val();
+                 dictOI["obs4"] = $(this).find('.obs4').val();
+                 dictOI["obs5"] = $(this).find('.obs5').val();
+                 dictOI["instru_range"] = $(this).find('.rangeN').val();
+                 dictOI["instru_range_unit"] = $(this).find('.rangeUnit option:selected').val();
+                 if(dictOI["lc_duc"] != '' && dictOI["obs_point_unit"]!= '' && dictOI["obs1"]!=undefined && dictOI["obs2"]!='' && dictOI["obs3"]!='' && dictOI["obs4"]!='' && dictOI["obs5"]!='' && dictOI["instru_range"]!='' && dictOI["instru_range_unit"]!=''){
+                 arrayOI.push(dictOI);
+
+               }
+
+    }
+
+    });
+
+<!--    alert(JSON.stringify(arrayOI))-->
+
+
+
+    $.ajax({
+    type: 'POST',
+    url : '{% url 'observation:updateET' ordered_obser.id %}',
+    context: this,
+
+    data:{
+    button_clicked : button_clicked,
+    sfn_id : sfn_id,
+    id_calibration_performed_at: id_calibration_performed_at,
+    cal_observation_no : cal_observation_no,
+    remarks:remarks,
+
+     'arrayOID[]':  JSON.stringify(arrayOI),
+    csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+    action: 'post',
+    },
+    data_type : 'html',
+         success: function (data) {
+                   console.log(data)
+                   window.location.href='{% url 'observation:observationDashboard'  %}'
+                 },
+                 error: function (data) {
+                     console.log("Got an error dude " + data);
+                 }
+    });
+
+
+      });
+
+</script>
+
+
+{% endblock %}

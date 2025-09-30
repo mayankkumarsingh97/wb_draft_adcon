@@ -1,0 +1,241 @@
+{% extends 'home/base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+{% load static %}
+<div class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-8 col-12 mr-auto ml-auto">
+        <form method="POST">
+          {% csrf_token %}
+          <div class="card ">
+            <div class="card-header card-header-rose card-header-icon">
+              <div class="card-icon">
+                <i class="material-icons">mail_outline</i>
+              </div>
+              <h4 class="card-title">Update your  profile here</h4>
+            </div>
+
+            <div class="card-body ">
+              <div class="row">
+
+              <div class="col-sm-6">
+              <div class="form-group">
+
+
+
+<div id="div_id_title" class="control-group">
+
+      <label for="id_title" class="control-label requiredField">
+          Useranme<span class="asteriskField">*</span>
+      </label>
+      <div class="controls">
+
+              <input type="text" name="title" class="form-control textinput textInput" value="{{user.username}}" required id="id_title" disabled>
+
+      </div>
+
+</div>
+
+
+              </div>
+              </div>
+              <div class="col-sm-6">
+              <div class="form-group">
+
+
+
+<div id="div_id_first_name" class="control-group">
+
+      <label for="id_first_name" class="control-label requiredField">
+          First name<span class="asteriskField">*</span>
+      </label>
+      <div class="controls">
+
+              <input type="text" name="first_name" class="form-control textinput textInput" value="{{user.first_name}}" required id="id_first_name">
+
+      </div>
+
+</div>
+</div>
+              </div>
+              <div class="col-sm-6">
+              <div class="form-group">
+
+
+
+<div id="div_id_last_name" class="control-group">
+
+      <label for="id_last_name" class="control-label requiredField">
+          Last name<span class="asteriskField">*</span>
+      </label>
+      <div class="controls">
+
+              <input type="text" name="last_name" class="form-control textinput textInput" value="{{user.last_name}}" required id="id_last_name">
+
+      </div>
+
+</div>
+
+
+              </div>
+              </div>
+              <!-- </div>
+
+              <div class="row "> -->
+              <div class="col-sm-6">
+              <div class="form-group">
+
+
+
+<div id="div_id_email" class="control-group">
+
+      <label for="id_email" class="control-label ">
+          Email
+      </label>
+      <div class="controls">
+
+              <input type="email" name="email" class="form-control textinput textInput"  value="{{user.email}}"  id="id_email">
+      </div>
+
+</div>
+
+
+
+              </div>
+              </div>
+
+              <!-- </div>
+
+              <div class="row "> -->
+
+              <div class="col-sm-6">
+              <div class="form-group">
+
+
+
+<div id="div_id_source" class="control-group">
+
+      <label for="id_source" class="control-label ">
+          Empcode
+      </label>
+
+
+      <div class="controls">
+
+              <input type="text" name="source" class="form-control textinput textInput" value="{{user.empcode}}" id="id_source">
+
+
+      </div>
+
+</div>
+              </div>
+              </div>
+
+
+              <div class="col-sm-6">
+
+                <div class="form-group">
+
+
+
+<div id="div_id_street" class="control-group">
+
+      <label for="id_street" class="control-label ">
+          Role
+      </label>
+      <div class="controls">
+
+              <input type="text" name="street" class="form-control textinput textInput" id="id_street" value="{{user.role}}">
+
+      </div>
+
+</div>
+
+
+                </div>
+              </div>
+
+
+
+
+
+            <div class="col-sm-12">
+
+              <div class="form-group">
+
+
+
+<div id="div_id_description" class="control-group">
+
+      <label for="id_description" class="control-label ">
+          Introduction
+      </label>
+
+      <div class="controls">
+
+              <textarea name="description" cols="40" rows="5" class="form-control textarea" id="id_description" value="{{user.short_introduction}}">
+</textarea>
+
+      </div>
+
+</div>
+
+
+              </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+              </div>
+
+              <!-- <div class="row"> -->
+              <!-- </div> -->
+
+
+            <div class="card-footer text-right">
+
+              <button type="submit" class="btn btn-rose">submit</button>
+            </div>
+          </div>
+
+          </div>
+        </form>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-profile">
+          <div class="card-avatar">
+            <a href="#pablo">
+              {% if user.profile_pic %}
+              <img src="{{ user.profile_pic.url }}" />
+               {% else %}
+              <img src="{% static 'vicky.jpeg' %}" />
+              {% endif %}
+            </a>
+          </div>
+          <div class="card-body">
+            <!-- <h6 class="card-category text-gray">{{user.designation}}</h6> -->
+            <h4 class="card-title">{{user.first_name}} {{user.last_name}}</h4>
+            <p class="card-description">
+            {{user.short_introduction}}
+            </p>
+            <a href="#pablo" class="btn btn-rose btn-round">{{user.designation}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        {% endblock %}
+      {% block script %}
+
+
+
+      {% endblock %}
