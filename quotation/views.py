@@ -477,48 +477,7 @@ from django.core.mail import EmailMultiAlternatives
 #
 #     }
 #
-#     print(quo)
-#
-#     # message = Mail(
-#     # from_email='info@souvenirpublisher.in',
-#     # to_emails='vasu@dreambox.cloud',
-#     # subject='Test Mail',
-#     # html_content='<strong>and easy to do anywhere, even with Python</strong>')
-#     # file_path = quot.csv_file.path
-#     # with open(file_path, 'rb') as f:
-#     #     data = f.read()
-#     #     f.close()
-#     # encoded = base64.b64encode(data).decode()
-#     # attachment = Attachment()
-#     # attachment.file_content = FileContent(encoded)
-#     # attachment.file_type = FileType('application/pdf')
-#     # attachment.file_name = FileName('Quotation')
-#     # attachment.disposition = Disposition('attachment')
-#     # # attachment.add_attachment(file_= abcd, name="sendqut.pdf")
-#     # attachment.content_id = ContentId(file_path)
-#     # message.attachment = quot.csv_file.path
-#     #     # message.add_substitution('-name-',name)
-#     # try:
-#     #     sendgrid_client = sendgrid.SendGridAPIClient(api_key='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')
-#     #     response = sendgrid_client.send(message)
-#     #     print(response.status_code)
-#     #     print(response.body)
-#     #     print(response.headers)
-#     # except Exception as e:
-#     #     pass
-#     #         # print(e.message)
-#
-#     from django.core.mail import EmailMultiAlternatives
-#     kwargs = dict(
-#     to=['shahirahul26@gmail.com'],
-#     from_email='info@souvenirpublisher.in',
-#     subject="New Test Mail",
-#     body='Sample Email for you to test attachment.',
-#     )
-#     message = EmailMultiAlternatives(**kwargs)
-#     abc1 = static('dream-box.png')
-#     message.attach_file(quot.csv_file.path)
-#     message.send()
+
 #
 #
 #
